@@ -344,7 +344,8 @@
         "The deep covered terrace and the Biscayne Bay, Port of Miami and skyline views are features of this residence. Furnished images on the page are virtual staging.",
         "Building amenities, not private features of 3901: Sun & Swim Terrace with pools and cabanas, fitness and wellness center, spa with sauna and steam, sky lounge with private dining and theater, concierge, valet and doorman. The tower was designed by Zaha Hadid Architects.",
         "Building facts published by Zaha Hadid Architects: 709 ft (216 m) tall, 62 levels, 83 residences (4 townhouses, 70 half-floor, 8 full-floor, 1 penthouse), 260 parking spaces, gross area 911,027 sq ft, 2012–2020. Awards include CTBUH Award of Excellence 2020 (Best Tall Building 200–299 m and Structural Engineering), WAN Awards 'Residential' Gold 2021 and The Plan Awards 'Housing' Winner 2021.",
-        "Developer floor plan (half-floor residences, levels 34–42): 4 bedrooms, great room about 31′0″ × 47′8″, kitchen 32′0″ × 21′8″, 4,720 sq ft A/C area plus 730 sq ft of terraces (5,450 sq ft total). The MLS lists 4,635 sq ft of interior area; treat the plan areas as the developer's approximate figures."
+        "Residence 3901 floor plan (approximate): living room 28′5″ × 17′4″, dining room 35′4″ × 18′4″, kitchen 16′6″ × 20′11″, family room 26′9″ × 20′11″, primary bedroom 34′10″ × 17′9″ with a 19′2″ × 12′6″ bath and 14′9″ × 20′1″ closet, bedrooms of 27′1″ × 13′1″, 25′4″ × 12′10″ and 20′8″ × 13′1″ with their own baths, laundry 16′7″ × 13′10″, two balconies.",
+        "A developer plan for the half-floor residences on levels 34–42 is also published; it shows 4,720 sq ft A/C plus 730 sq ft of terraces. The MLS lists 4,635 sq ft of interior area for 3901."
       ],
       "materials": [
         {
@@ -356,6 +357,10 @@
           "href": "assets/one-thousand-museum-3901/floor-plan.pdf"
         },
         {
+          "label": "Developer half-floor plan (PDF)",
+          "href": "assets/one-thousand-museum-3901/floor-plan-developer.pdf"
+        },
+        {
           "label": "Video tour",
           "href": "https://youtu.be/HnMIUGZo1A0"
         },
@@ -365,7 +370,7 @@
         },
         {
           "label": "360° virtual tour",
-          "href": "https://www.homes.com/property/1000-biscayne-blvd-miami-fl-unit-3901/pn2gr78ywj8p1/"
+          "href": "https://www.homes.com/property/1000-biscayne-blvd-miami-fl-unit-3901/pn2gr78ywj8p1/?dk=bfxe2866213w8"
         },
         {
           "label": "Architecture and awards",
@@ -429,9 +434,10 @@
     "neighborhoods-miami-beach.html#local-data",
     "one-thousand-museum-3901.html",
     "one-thousand-museum-3901.html#unit-gallery",
-    "https://www.homes.com/property/1000-biscayne-blvd-miami-fl-unit-3901/pn2gr78ywj8p1/",
+    "https://www.homes.com/property/1000-biscayne-blvd-miami-fl-unit-3901/pn2gr78ywj8p1/?dk=bfxe2866213w8",
     "https://youtu.be/HnMIUGZo1A0",
     "one-thousand-museum-3901.html#building-architecture",
-    "assets/one-thousand-museum-3901/floor-plan.pdf"
+    "assets/one-thousand-museum-3901/floor-plan.pdf",
+    "assets/one-thousand-museum-3901/floor-plan-developer.pdf"
   ]
 }

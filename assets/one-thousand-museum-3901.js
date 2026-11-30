@@ -42,13 +42,24 @@
   });
 })();
 
-document.querySelector('[data-unit-video]').addEventListener('click', event => {
+document.querySelector('[data-unit-video]')?.addEventListener('click', event => {
   const frame = document.createElement('iframe');
   frame.title = 'One Thousand Museum 3901 · Video';
   frame.src = 'https://www.youtube-nocookie.com/embed/HnMIUGZo1A0?autoplay=1&rel=0';
   frame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
   frame.allowFullscreen = true;
   frame.referrerPolicy = 'strict-origin-when-cross-origin';
+  event.currentTarget.parentElement.replaceChildren(frame);
+  frame.focus();
+});
+
+// 360° tour: load the Matterport player only when the visitor presses play
+document.querySelector('[data-tour-360]')?.addEventListener('click', event => {
+  const frame = document.createElement('iframe');
+  frame.title = 'One Thousand Museum 3901 · 360° virtual tour';
+  frame.src = 'https://my.matterport.com/show/?m=bfxAmh9XkQd&play=1&qs=1&brand=0';
+  frame.allow = 'autoplay; fullscreen; web-share; xr-spatial-tracking';
+  frame.allowFullscreen = true;
   event.currentTarget.parentElement.replaceChildren(frame);
   frame.focus();
 });

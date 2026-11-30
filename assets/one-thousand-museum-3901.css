@@ -25,3 +25,7 @@
   .museum-unit .museum-facts {grid-template-columns:repeat(2,minmax(0,1fr))}
   .museum-unit .museum-awards {grid-template-columns:1fr}
 }
+/* 360° tour: same play-button treatment as the video embeds */
+.museum-unit .ph5503-video [data-tour-360]{position:relative;display:block;width:100%;height:100%;padding:0;border:0;background:#161616;cursor:pointer}
+.museum-unit .ph5503-video [data-tour-360]:focus-visible{outline:2px solid #c89733;outline-offset:-4px}
+.museum-unit #unit-tour .ph5503-video{margin-bottom:10px}
