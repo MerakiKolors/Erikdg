@@ -151,6 +151,13 @@
       "summary": "A 64-story residential tower in Miami’s financial district, completed in 2019, with 527 residences. Luis Revuelta designed the curved façade and elliptical terraces. Massimo Iosa Ghini led the interior architecture. Developer: CMC Group.",
       "buildingAmenities": "The project page describes building amenities, including a 64th-floor rooftop with a panoramic pool, cabanas, daybeds and views of Biscayne Bay and the skyline. Those are amenities of the building, not features of an individual residence.",
       "officialSite": "https://cmcgroupmiami.com/projects/brickell-flatiron.html"
+    },
+    {
+      "name": "One Thousand Museum",
+      "area": "Downtown",
+      "page": "one-thousand-museum.html",
+      "summary": "A 62-story residential tower by Zaha Hadid Architects at 1000 Biscayne Blvd, facing Museum Park: 709 ft (216 m), 83 residences (4 townhouses, 70 half-floor, 8 full-floor, 1 penthouse), 260 parking spaces, completed 2019. Concrete exoskeleton; amenities include an aquatic center, sky lounge with private dining and theater, spa, fitness center and the Sun & Swim Terrace with pools and cabanas. Awards include two CTBUH Awards of Excellence (2020). Residence 3901 is published on this website: one-thousand-museum-3901.html.",
+      "officialSite": "https://1000museum.com/"
     }
   ],
   "residences": [
@@ -438,6 +445,9 @@
     "https://youtu.be/HnMIUGZo1A0",
     "one-thousand-museum-3901.html#building-architecture",
     "assets/one-thousand-museum-3901/floor-plan.pdf",
-    "assets/one-thousand-museum-3901/floor-plan-developer.pdf"
+    "assets/one-thousand-museum-3901/floor-plan-developer.pdf",
+    "one-thousand-museum.html",
+    "one-thousand-museum.html#amenidades",
+    "one-thousand-museum.html#unidades"
   ]
 }
