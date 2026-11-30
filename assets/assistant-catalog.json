@@ -322,6 +322,56 @@
           "href": "aria-reserve-3407.html#unit-video"
         }
       ]
+    },
+    {
+      "name": "One Thousand Museum 3901",
+      "alsoCalled": [
+        "3901",
+        "1000 Museum 3901",
+        "1000 Biscayne Blvd 3901"
+      ],
+      "development": "One Thousand Museum",
+      "area": "Downtown Miami",
+      "operation": "for sale",
+      "page": "one-thousand-museum-3901.html",
+      "facts": [
+        "Address published on the residence page: 1000 Biscayne Blvd, 3901, Miami, FL 33132.",
+        "Floor 39 of 62. 4 bedrooms and 5 full bathrooms.",
+        "Listed interior area 4,635 sq ft (the MLS record shows 4,600 sq ft). 3 parking spaces: 1 assigned and 2 valet.",
+        "Published list price: US$6,999,999.",
+        "Published monthly HOA fee: US$9,500. Published property tax: US$122,250 (2025).",
+        "Listed terms on the page: cash, conventional or FHA. Sale condition: as-is, unfurnished. Association approval is required.",
+        "The deep covered terrace and the Biscayne Bay, Port of Miami and skyline views are features of this residence. Furnished images on the page are virtual staging.",
+        "Building amenities, not private features of 3901: Sun & Swim Terrace with pools and cabanas, fitness and wellness center, spa with sauna and steam, sky lounge with private dining and theater, concierge, valet and doorman. The tower was designed by Zaha Hadid Architects.",
+        "Building facts published by Zaha Hadid Architects: 709 ft (216 m) tall, 62 levels, 83 residences (4 townhouses, 70 half-floor, 8 full-floor, 1 penthouse), 260 parking spaces, gross area 911,027 sq ft, 2012–2020. Awards include CTBUH Award of Excellence 2020 (Best Tall Building 200–299 m and Structural Engineering), WAN Awards 'Residential' Gold 2021 and The Plan Awards 'Housing' Winner 2021.",
+        "Developer floor plan (half-floor residences, levels 34–42): 4 bedrooms, great room about 31′0″ × 47′8″, kitchen 32′0″ × 21′8″, 4,720 sq ft A/C area plus 730 sq ft of terraces (5,450 sq ft total). The MLS lists 4,635 sq ft of interior area; treat the plan areas as the developer's approximate figures."
+      ],
+      "materials": [
+        {
+          "label": "3901",
+          "href": "one-thousand-museum-3901.html"
+        },
+        {
+          "label": "Floor plan (PDF)",
+          "href": "assets/one-thousand-museum-3901/floor-plan.pdf"
+        },
+        {
+          "label": "Video tour",
+          "href": "https://youtu.be/HnMIUGZo1A0"
+        },
+        {
+          "label": "Photo gallery",
+          "href": "one-thousand-museum-3901.html#unit-gallery"
+        },
+        {
+          "label": "360° virtual tour",
+          "href": "https://www.homes.com/property/1000-biscayne-blvd-miami-fl-unit-3901/pn2gr78ywj8p1/"
+        },
+        {
+          "label": "Architecture and awards",
+          "href": "one-thousand-museum-3901.html#building-architecture"
+        }
+      ]
     }
   ],
   "links": [
@@ -376,6 +426,12 @@
     "neighborhoods-edgewater.html#local-data",
     "neighborhoods-brickell.html#local-data",
     "neighborhoods-downtown-miami.html#local-data",
-    "neighborhoods-miami-beach.html#local-data"
+    "neighborhoods-miami-beach.html#local-data",
+    "one-thousand-museum-3901.html",
+    "one-thousand-museum-3901.html#unit-gallery",
+    "https://www.homes.com/property/1000-biscayne-blvd-miami-fl-unit-3901/pn2gr78ywj8p1/",
+    "https://youtu.be/HnMIUGZo1A0",
+    "one-thousand-museum-3901.html#building-architecture",
+    "assets/one-thousand-museum-3901/floor-plan.pdf"
   ]
 }

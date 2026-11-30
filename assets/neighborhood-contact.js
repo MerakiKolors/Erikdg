@@ -17,7 +17,10 @@
   const local = (english, spanish) => document.documentElement.lang === 'es' ? spanish : english;
 
   function updateContext() {
-    context.textContent = local(...prompts[interest.selectedIndex]);
+    const option = interest.selectedOptions[0];
+    context.textContent = option.dataset.prompt
+      ? local(option.dataset.enPrompt || option.dataset.prompt, option.dataset.prompt)
+      : local(...prompts[interest.selectedIndex]);
   }
 
   function composeMessage() {

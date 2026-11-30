@@ -1,0 +1,27 @@
+/* One Thousand Museum 3901: the building has no logo file, so the name is set as a wordmark. */
+.museum-unit .listing-header-wordmark,
+.museum-unit .project-wordmark {display:block;font:400 clamp(13px,1.05vw,20px)/1.25 Futura,'Jost',sans-serif;letter-spacing:.32em;text-transform:uppercase;color:#fff}
+.museum-unit .listing-header-wordmark {padding-inline-end:.1em}
+.museum-unit .project-wordmark {margin-bottom:20px;color:#c89733}
+.museum-unit .museum-tour-badge {font:400 18px/1 Futura,'Jost',sans-serif;letter-spacing:.08em}
+@media(max-width:760px) {
+  .museum-unit .listing-header-wordmark {grid-row:1}
+}
+.museum-unit .unit-video {display:block;width:100%;aspect-ratio:16/9;margin:24px 0 10px;background:#161616}
+.museum-unit .video-credit {margin:0 0 22px;font-size:12px;color:#9a9a9a;letter-spacing:.02em}
+/* Architecture: key facts and awards from Zaha Hadid Architects */
+.museum-unit .museum-subhead {margin:46px 0 18px;font:400 13px/1.3 Futura,'Jost',sans-serif;letter-spacing:.24em;text-transform:uppercase;color:#c89733}
+.museum-unit .museum-facts {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin:0;border-top:1px solid #ffffff24}
+.museum-unit .museum-facts > div {display:flex;flex-direction:column-reverse;gap:6px;padding:22px 18px 22px 0;border-bottom:1px solid #ffffff24}
+.museum-unit .museum-facts dd {margin:0;font:400 clamp(30px,3.2vw,48px)/1 'Cormorant Garamond',Georgia,serif;color:#fff}
+.museum-unit .museum-facts dt {font-size:13px;color:#b8b8b8}
+.museum-unit .museum-mix {display:flex;flex-wrap:wrap;gap:10px 28px;margin:22px 0 0;padding:0;list-style:none;font-size:14px;color:#b8b8b8}
+.museum-unit .museum-mix strong {color:#fff;font-weight:400;margin-inline-end:4px}
+.museum-unit .museum-awards {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px;margin:0;padding:0;list-style:none}
+.museum-unit .museum-awards li {display:grid;grid-template-columns:56px 1fr;gap:14px;padding:14px 0;border-bottom:1px solid #ffffff1c;font-size:15px;line-height:1.45}
+.museum-unit .museum-award-year {color:#c89733;font-family:Futura,'Jost',sans-serif;letter-spacing:.06em}
+.museum-unit .museum-architecture .video-credit {margin-top:26px}
+@media(max-width:760px) {
+  .museum-unit .museum-facts {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .museum-unit .museum-awards {grid-template-columns:1fr}
+}
