@@ -2,7 +2,7 @@
 .svc-main{font-size:19px;line-height:1.6}
 .svc-main .project-hero::after{content:'';background:linear-gradient(90deg,#000d 0%,#0009 45%,#0003 100%);z-index:-1}
 .svc-hero h1{font-size:clamp(52px,7vw,104px);line-height:.95;max-width:900px}
-.svc-hero .project-hero-subtitle{max-width:620px}
+.svc-hero .project-hero-subtitle{max-width:640px;font-size:clamp(19px,1.9vw,26px);line-height:1.35}
 .svc-actions{display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px;margin-top:8px}
 .svc-actions .solid{gap:18px;font-size:16px;padding:12px 20px}
 .svc-actions .textlink{font-size:17px}
@@ -64,3 +64,17 @@
   .svc-capabilities li{grid-template-columns:1fr;gap:6px}
   .svc-actions .solid{width:100%;justify-content:space-between}
 }
+
+/* Buscar propiedades (Fase 3) · estados con y sin IDX activo */
+html:not(.idx-live) .idx-on,html.idx-live .idx-off{display:none}
+@media(min-width:901px){.svc-cards.search-cats:has(>a){grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1101px){.svc-cards.search-cats:has(>a){grid-template-columns:repeat(4,minmax(0,1fr))}}
+.search-cats .svc-card img{aspect-ratio:3/2}
+.search-compare{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:#ffffff26;border-top:1px solid var(--gold);margin-top:36px}
+.search-compare-col{background:var(--background,#000);padding:32px 36px 36px 0}
+.search-compare-col+.search-compare-col{padding-left:36px;padding-right:0}
+.search-compare h3{font:400 26px/1.2 Futura,Arial,sans-serif;color:#fff;margin:0 0 16px}
+.search-compare ul{margin:0 0 22px;padding-left:20px;color:#c9c9c9;font-size:18px;line-height:1.6}
+.search-compare li+li{margin-top:6px}
+.search-disclaimer{font-size:15px;color:var(--muted);max-width:900px;margin-bottom:14px}
+@media(max-width:760px){.search-compare{grid-template-columns:1fr}.search-compare-col,.search-compare-col+.search-compare-col{padding:28px 0}.search-compare ul{font-size:17px}}
