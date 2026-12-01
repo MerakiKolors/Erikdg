@@ -88,3 +88,31 @@ html:not(.idx-live) .idx-on,html.idx-live .idx-off{display:none}
 .sig-present li::before{content:'';display:inline-block;width:18px;height:1px;background:var(--gold);vertical-align:middle;margin-right:14px}
 .sig-owners{margin-top:30px;color:#d2d2d2}
 .hero-staging{position:absolute;right:clamp(16px,3vw,32px);bottom:18px;margin:0;padding:6px 12px;background:#000a;color:#e6e6e6;font-size:13px;letter-spacing:.04em}
+
+/* Fase 5 · Market Insights */
+.mi-areas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:36px}
+.mi-area{border-top:1px solid var(--gold);padding-top:18px}
+.mi-area h3{font:400 24px/1.2 Futura,Arial,sans-serif;color:#fff;margin:0 0 14px}
+.mi-area .textlink{display:inline-block;margin-top:16px;font-size:16px}
+.mi-table{width:100%;border-collapse:collapse;font-size:15px}
+.mi-table caption{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.mi-table th,.mi-table td{text-align:left;padding:9px 8px 9px 0;border-bottom:1px solid #ffffff1f;font-weight:400;white-space:nowrap}
+.mi-table thead th{color:#a9a9a9;font-size:13px;white-space:normal;vertical-align:bottom}
+.mi-table tbody th{color:var(--gold)}
+.mi-table td{color:#ececec}
+@media(max-width:1100px){.mi-areas{grid-template-columns:1fr}}
+
+/* Fase 5 · New Developments */
+.dev-feature{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.dev-feature img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+.dev-tag{color:var(--gold);font-size:16px;margin:0 0 12px}
+.dev-feature p:not(.eyebrow):not(.dev-tag){color:#d2d2d2;margin-bottom:22px}
+.dev-tabs{display:flex;flex-wrap:wrap;gap:10px;margin:30px 0 4px}
+.dev-tabs button{background:none;border:1px solid #ffffff40;color:#ddd;padding:10px 18px;font:400 15px Futura,Arial,sans-serif;cursor:pointer}
+.dev-tabs button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#111}
+.dev-tabs button[hidden]{display:none}
+.dev-card[hidden]{display:none}
+.dev-badge{display:inline-block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#111;background:var(--gold);padding:4px 9px;margin-bottom:12px}
+.dev-badge[hidden]{display:none}
+@media(min-width:901px){.svc-cards.dev-grid:has(>a){grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:900px){.dev-feature{grid-template-columns:1fr}}
