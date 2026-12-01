@@ -78,3 +78,13 @@ html:not(.idx-live) .idx-on,html.idx-live .idx-off{display:none}
 .search-compare li+li{margin-top:6px}
 .search-disclaimer{font-size:15px;color:var(--muted);max-width:900px;margin-bottom:14px}
 @media(max-width:760px){.search-compare{grid-template-columns:1fr}.search-compare-col,.search-compare-col+.search-compare-col{padding:28px 0}.search-compare ul{font-size:17px}}
+
+/* Signature Collection (Fase 4) */
+.sig-collection .listing-filters{margin-top:34px}
+.sig-collection .listing-count{margin:22px 0 18px;color:#bdbdbd;font-size:16px}
+.sig-collection .listing-empty{margin-top:26px;font-size:17px}
+.sig-present{list-style:none;margin:0 0 26px;padding:0;border-top:1px solid #ffffff2e}
+.sig-present li{padding:14px 0;border-bottom:1px solid #ffffff22;font-size:18px;color:#e4e4e4}
+.sig-present li::before{content:'';display:inline-block;width:18px;height:1px;background:var(--gold);vertical-align:middle;margin-right:14px}
+.sig-owners{margin-top:30px;color:#d2d2d2}
+.hero-staging{position:absolute;right:clamp(16px,3vw,32px);bottom:18px;margin:0;padding:6px 12px;background:#000a;color:#e6e6e6;font-size:13px;letter-spacing:.04em}
