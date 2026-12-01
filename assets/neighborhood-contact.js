@@ -39,7 +39,7 @@
 
   email.addEventListener('click', () => {
     const subject = local('Real estate inquiry', 'Consulta inmobiliaria') + ' · ' + interest.selectedOptions[0].textContent;
-    email.href = 'mailto:Erik@Parsiani.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(composeMessage());
+    email.href = 'mailto:Erik@Parsiani.com,erik@erikdavidg.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(composeMessage());
   });
 
   name.addEventListener('input', () => name.setCustomValidity(''));

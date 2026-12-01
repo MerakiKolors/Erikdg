@@ -1,0 +1,66 @@
+/* Páginas de servicio (Comprar, Vender, Invertir, Relocation) y Client Experiences */
+.svc-main{font-size:19px;line-height:1.6}
+.svc-main .project-hero::after{content:'';background:linear-gradient(90deg,#000d 0%,#0009 45%,#0003 100%);z-index:-1}
+.svc-hero h1{font-size:clamp(52px,7vw,104px);line-height:.95;max-width:900px}
+.svc-hero .project-hero-subtitle{max-width:620px}
+.svc-actions{display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px;margin-top:8px}
+.svc-actions .solid{gap:18px;font-size:16px;padding:12px 20px}
+.svc-actions .textlink{font-size:17px}
+.svc-actions .project-arrow{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.6}
+
+.svc-section .project-wrap{border-bottom:1px solid var(--line)}
+.svc-split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:start}
+.svc-split h2{margin-bottom:0}
+.svc-copy p{color:#d2d2d2;margin:0 0 18px;max-width:600px}
+.svc-copy p.svc-lead{color:#fff;font-size:22px;line-height:1.5}
+
+.svc-steps{list-style:none;margin:44px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));border-top:1px solid #ffffff2e}
+.svc-steps>li{padding:28px 28px 32px 0;border-bottom:1px solid #ffffff2e}
+@media(min-width:901px){.svc-steps:has(>li:nth-child(6)){grid-template-columns:repeat(3,minmax(0,1fr))}.svc-steps:has(>li:nth-child(5)):not(:has(>li:nth-child(6))){grid-template-columns:repeat(5,minmax(0,1fr))}}
+.svc-step-num{display:block;font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:22px}
+.svc-steps h3{font:400 23px/1.25 Futura,Arial,sans-serif;margin:0 0 10px;color:#fff}
+.svc-steps p{font-size:17px;line-height:1.55;color:#c4c4c4;margin:0}
+
+.svc-capabilities{list-style:none;margin:40px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px}
+.svc-capabilities li{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:20px;padding:18px 0;border-bottom:1px solid #ffffff22}
+.svc-capabilities strong{font-weight:400;color:#fff;font-size:18px}
+.svc-capabilities span{color:#c4c4c4;font-size:17px;line-height:1.5}
+
+.svc-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:22px;margin-top:40px}
+@media(min-width:901px){.svc-cards:has(>a:nth-child(6)){grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:1101px){.svc-cards:has(>a:nth-child(5)):not(:has(>a:nth-child(6))){grid-template-columns:repeat(5,minmax(0,1fr))}}
+.svc-card{display:flex;flex-direction:column;background:#0d0d0d;border:1px solid #ffffff1f;transition:border-color .25s}
+.svc-card:hover,.svc-card:focus-visible{border-color:var(--gold)}
+.svc-card img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+.svc-card div{padding:20px 20px 24px}
+.svc-card .eyebrow{margin-bottom:8px}
+.svc-card h3{font:400 22px/1.25 Futura,Arial,sans-serif;margin:0 0 8px;color:#fff}
+.svc-card p{font-size:16px;line-height:1.5;color:#bdbdbd;margin:0}
+.svc-note{font-size:15px;color:var(--muted);margin-top:22px;max-width:760px}
+
+.svc-closing{font-family:'Cormorant Garamond',Georgia,serif;font-size:clamp(28px,3vw,40px);line-height:1.25;max-width:860px;color:#fff;margin:0 0 30px}
+.svc-closing-row{display:flex;flex-wrap:wrap;align-items:center;gap:18px 30px}
+
+.svc-main .experiences .project-wrap{border-bottom:0}
+.svc-main .experiences .section-top{display:flex;justify-content:space-between;gap:48px;align-items:end;margin-bottom:44px}
+.svc-main .experiences h2{font-family:'Cormorant Garamond',Georgia,serif;margin-bottom:0}
+
+.svc-sublinks{display:flex;flex-wrap:wrap;gap:12px 26px;margin-top:30px;font-size:17px}
+.svc-sublinks a{border-bottom:1px solid #ffffff40;padding-bottom:4px}
+.svc-sublinks a:hover,.svc-sublinks a[aria-current]{border-color:var(--gold);color:#fff}
+
+.footer-contact .footer-email-alt{margin-top:-4px}
+
+@media(max-width:900px){
+  .svc-split,.svc-capabilities{grid-template-columns:1fr}
+  .svc-main .experiences .section-top{display:block}
+  .svc-main .experiences .exp-lede{margin-top:22px}
+}
+@media(max-width:760px){
+  .svc-main{font-size:17px}
+  .svc-copy p.svc-lead{font-size:19px}
+  .svc-steps>li{padding:24px 0}
+  .svc-steps h3{font-size:21px}
+  .svc-capabilities li{grid-template-columns:1fr;gap:6px}
+  .svc-actions .solid{width:100%;justify-content:space-between}
+}
