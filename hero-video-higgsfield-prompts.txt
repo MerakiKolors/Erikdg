@@ -31,3 +31,9 @@ COMPOSITION RULES FOR THE WEBSITE (all prompts)
 - Couple and horizon stay at the right third: on phones the video is cropped to the right-center.
 - End close to the start framing (or use the same image as last frame if the tool allows it): the site crossfades the loop.
 - Optional: a vertical 9:16 version from the same image for phones.
+
+------------------------------------------------------------
+PROCESS SECTION PHOTO · "A new chapter, with meaning" (used: assets/proceso-nuevo-hogar.jpg)
+Higgsfield · Nano Banana Pro · 3:4 · 2K · option B of 2
+------------------------------------------------------------
+Photorealistic editorial lifestyle photograph, vertical composition. Golden hour inside a bright, newly finished luxury Miami penthouse with floor-to-ceiling glass doors wide open to a terrace overlooking Biscayne Bay, palm-dotted islands and a soft-focus Miami skyline. A couple in their late thirties, dressed in relaxed light linen (she in a flowing ivory dress, he in a sand-colored linen shirt and light trousers), walk hand in hand toward the open terrace, a quiet moment of arriving in their new home. Seen from behind at a three-quarter angle, faces mostly turned toward the view, natural and candid, not posing. Warm sunlight streams in, long soft shadows across pale limestone floors, minimal elegant furniture, one large tropical plant, sheer curtains moving slightly. The couple sits in the upper-middle of the frame, slightly right of center; the lower third is a calm, softly shadowed floor with nothing on it, leaving clear space for a headline overlay. Warm, hopeful, refined quiet luxury mood, true-to-life skin and fabric textures, 35mm lens, shallow depth of field, subtle film grain. No text, no logos, no watermark, no children, no extra people.

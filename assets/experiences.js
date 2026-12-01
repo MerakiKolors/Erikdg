@@ -6,9 +6,29 @@
     const count = root.querySelector('.exp-count b');
     if (slides.length < 2 || !controls) return;
     let index = 0;
+    // Puntitos de posición: uno por reseña, clicables
+    const dots = document.createElement('div');
+    dots.className = 'exp-dots';
+    dots.setAttribute('role', 'group');
+    const label = () => document.documentElement.lang === 'es' ? 'Reseña' : 'Review';
+    dots.setAttribute('aria-label', document.documentElement.lang === 'es' ? 'Elegir reseña' : 'Choose a review');
+    const dotButtons = slides.map((_, k) => {
+      const dot = document.createElement('button');
+      dot.type = 'button';
+      dot.className = 'exp-dot';
+      dot.setAttribute('aria-label', `${label()} ${k + 1}`);
+      dot.addEventListener('click', () => show(k));
+      dots.append(dot);
+      return dot;
+    });
+    root.querySelector('.exp-track').after(dots);
     const show = n => {
       index = (n + slides.length) % slides.length;
       slides.forEach((slide, k) => { slide.hidden = k !== index; });
+      dotButtons.forEach((dot, k) => {
+        dot.setAttribute('aria-current', k === index ? 'true' : 'false');
+        dot.setAttribute('aria-label', `${label()} ${k + 1}`);
+      });
       if (count) count.textContent = index + 1;
     };
     root.classList.add('is-ready');
