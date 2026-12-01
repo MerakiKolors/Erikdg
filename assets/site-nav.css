@@ -1,0 +1,25 @@
+/* Navegación principal · Fase 1 del brief de evolución (dic 2026)
+   Escritorio: 5 destinos principales a la vista; el botón de menú despliega
+   la lista completa (Servicios, Lifestyle, Mercado, Experiencias incluidos).
+   Por debajo de 1280px todo vive en el menú desplegable. */
+.top .nav .nav-home{display:none}
+
+/* Panel desplegable (compartido por escritorio y móvil) */
+.top .nav.open{display:flex;position:absolute;top:100%;left:0;right:0;background:#000;padding:26px max(24px,5%) 30px;flex-direction:column;align-items:stretch;gap:0;font-size:15px;letter-spacing:.08em;white-space:normal;border-bottom:1px solid #ffffff26;max-height:calc(100svh - 90px);overflow-y:auto}
+.top .nav.open a{padding:13px 0;border-bottom:1px solid #ffffff14}
+.top .nav.open a.textlink{border-bottom:1px solid #C89733;width:max-content;margin-top:14px;padding:9px 0}
+.top .nav.open .nav-home,.top .nav.open .nav-more{display:block}
+
+@media(min-width:1281px){
+  .top .logo{order:0}
+  .top .nav{order:1;margin-left:auto;gap:clamp(14px,1.3vw,24px);font-size:clamp(11px,.82vw,12.5px);letter-spacing:.06em;white-space:nowrap}
+  .top .nav .nav-more{display:none}
+  .top .nav:not(.open) a.textlink{font-size:inherit;padding:4px 0}
+  .top .language-switch{order:2}
+  .top .menu{order:3;display:block}
+}
+@media(max-width:1280px){
+  .top .language-switch{margin-left:auto}
+  .top .menu{display:block}
+  .top .nav{display:none}
+}
