@@ -6,9 +6,22 @@
   let visible = false;
   let frame;
 
+  // data-seamless: el video ya es un loop sin costura (ida y vuelta, último cuadro = primero),
+  // así que no se funde con la portada; solo aparece suavemente la primera vez.
+  const seamless = video.hasAttribute('data-seamless');
+  let shownOnce = false;
+
   function blend() {
     const duration = video.duration;
-    if (Number.isFinite(duration) && duration > 0) {
+    if (seamless) {
+      if (!shownOnce) {
+        const opacity = Math.min(1, video.currentTime / 0.8);
+        video.style.opacity = String(Math.max(0, opacity));
+        if (opacity >= 1) shownOnce = true;
+      } else {
+        video.style.opacity = '1';
+      }
+    } else if (Number.isFinite(duration) && duration > 0) {
       const fade = Math.min(0.55, duration / 4);
       const opacity = Math.min(1, video.currentTime / fade, (duration - video.currentTime) / fade);
       video.style.opacity = String(Math.max(0, opacity));

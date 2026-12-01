@@ -1,0 +1,33 @@
+HERO VIDEO · HIGGSFIELD (image-to-video)
+Start frame: the current hero image (couple on the terrace at sunset) — upload it as the first frame.
+Output: 16:9 · 1080p or higher · 8–10 s · no audio · 24 fps.
+Original conceptual scene (AI-created), not an available listing. Keep it that way: no signage, no text, no logos.
+
+------------------------------------------------------------
+PROMPT A · "Golden hour push-in" (recommended)
+------------------------------------------------------------
+Cinematic, ultra-smooth slow dolly-in from inside a luxury Miami apartment toward the open terrace at golden hour. The camera glides forward very slowly and steadily, no shake, no cuts. The sun sinks gently on the right, its reflection shimmering and sparkling across Biscayne Bay. Soft warm light rays and a subtle lens glow. Palm fronds on the islands and the terrace plant sway lightly in a warm breeze. A few small boats move slowly across the water leaving soft wakes. Thin clouds drift slowly. The couple at the railing stays at the right third: the woman in flowing ivory linen raises her cup slightly, her dress and hair move gently in the breeze; the man rests his hand on her back and turns his head slightly toward her. Natural, candid, quiet connection, faces not visible. The interior on the left stays calm and dark. Photorealistic, warm, refined quiet luxury, shallow film grain, high dynamic range, 24 fps.
+
+Negative / avoid: camera shake, fast motion, zoom jumps, morphing faces or hands, extra people, children, text, logos, watermarks, distorted buildings, changing the architecture or furniture, flickering, oversaturation.
+
+------------------------------------------------------------
+PROMPT B · "Golden hour to blue hour" (most dramatic)
+------------------------------------------------------------
+Cinematic time-lapse-feel transition on a luxury Miami terrace overlooking Biscayne Bay. Locked-off camera with an extremely slow forward drift. The golden sunset deepens into blue hour: the sky shifts from amber to soft violet and deep blue, the Miami skyline lights switch on one by one and reflect on the calm water, warm interior lamps glow gently on the left. The couple at the railing stays at the right third, still and natural, the woman's ivory dress moving softly in the breeze. Photorealistic, elegant, quiet luxury, smooth and seamless, no cuts.
+
+Negative / avoid: same as Prompt A, plus: no sudden light jumps, no strobing lights.
+
+------------------------------------------------------------
+PROMPT C · "Parallax glide" (subtle, safest for loop)
+------------------------------------------------------------
+Smooth cinematic lateral camera glide from left to right inside a luxury apartment, creating gentle parallax between the dark interior foreground, the terrace furniture and the bay and Miami skyline at sunset. Very slow, steady motion. Sunlight sparkles on the water, palms sway lightly, clouds drift. The couple at the right third remains natural and candid, subtle movement of hair and linen in the breeze. Photorealistic golden hour, warm refined quiet luxury, no cuts.
+
+Negative / avoid: same as Prompt A.
+
+------------------------------------------------------------
+COMPOSITION RULES FOR THE WEBSITE (all prompts)
+------------------------------------------------------------
+- Left half stays dark and calm: the headline "Genuine Real Estate Guidance" sits there.
+- Couple and horizon stay at the right third: on phones the video is cropped to the right-center.
+- End close to the start framing (or use the same image as last frame if the tool allows it): the site crossfades the loop.
+- Optional: a vertical 9:16 version from the same image for phones.
