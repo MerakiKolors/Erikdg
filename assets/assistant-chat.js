@@ -65,8 +65,21 @@
   }
 
 
+  // El chat sigue el idioma en que escribe el visitante; si no se puede saber, usa el del sitio.
+  let chatLanguage = null;
   function language() {
-    return document.documentElement.lang === 'en' ? 'en' : 'es';
+    return chatLanguage || (document.documentElement.lang === 'en' ? 'en' : 'es');
+  }
+
+  function detectLanguage(value) {
+    const sample = ` ${value.toLowerCase()} `;
+    if (/[ñ¿¡]/.test(sample)) return 'es';
+    const count = words => words.reduce((total, word) => total + (sample.includes(` ${word} `) ? 1 : 0), 0);
+    const spanish = count(['hola', 'quiero', 'busco', 'buscamos', 'me', 'mi', 'mis', 'con', 'una', 'para', 'qué', 'que', 'dónde', 'donde', 'cómo', 'departamento', 'casa', 'comprar', 'alquilar', 'mudo', 'hija', 'hijo', 'gracias', 'zona', 'barrio', 'hay', 'tengo', 'necesito', 'es', 'el', 'la', 'los', 'las', 'de', 'y']);
+    const english = count(['hi', 'hello', 'i', "i'm", 'we', 'our', 'my', 'looking', 'want', 'where', 'what', 'how', 'the', 'and', 'with', 'for', 'buy', 'rent', 'moving', 'is', 'are', 'to', 'of', 'a', 'in']);
+    if (spanish >= 2 && spanish > english) return 'es';
+    if (english >= 2 && english > spanish) return 'en';
+    return null;
   }
 
   function text(node, value) {
@@ -127,7 +140,7 @@
     text(form.querySelector('button'), strings.send);
     updateDraft();
     text(panel.querySelector('.chat-disclaimer'), strings.disclaimer);
-    if (greetingNode && history.length === 0) text(greetingNode, strings.greeting);
+    if (greetingNode) text(greetingNode, strings.greeting);
   }
 
   function bubble(kind) {
@@ -147,7 +160,7 @@
   function allowedHref(href) {
     const value = href.trim();
     if (links.has(value)) return value;
-    const withoutLanguage = value.replace(/\?lang=(?:en|es)$/, '');
+    const withoutLanguage = value.replace(/\?lang=(?:en|es)(?=#|$)/, '');
     if (links.has(withoutLanguage)) return withoutLanguage;
     return '';
   }
@@ -162,8 +175,8 @@
       .replace(/\*\*([^*\n]+)\*\*/g, '<strong>$1</strong>')
       .replace(/(^|[\s(])\*([^*\n]+)\*(?=[\s).,;:!?]|$)/g, '$1<em>$2</em>')
       .replace(/\*\*/g, '')
-      .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (match, label, href) => {
-        const safeHref = allowedHref(href);
+      .replace(/\[([^\]\n]+)\]\(\s*(?:&lt;)?([^)\s&]+(?:&amp;[^)\s&]+)*)(?:&gt;)?(?:\s+&quot;[^\n]*?&quot;)?\s*\)/g, (match, label, href) => {
+        const safeHref = allowedHref(href.replace(/&amp;/g, '&'));
         if (!safeHref) return label;
         const external = /^(https?:|mailto:|tel:)/.test(safeHref);
         const attributes = external ? ' target="_blank" rel="noopener"' : '';
@@ -219,6 +232,11 @@
     const textValue = question.trim();
     if (!textValue || busy) return;
     busy = true;
+    const detected = detectLanguage(textValue);
+    if (detected && detected !== language()) {
+      chatLanguage = detected;
+      applyCopy();
+    }
     input.disabled = true;
     form.querySelector('button').disabled = true;
     history.push({ role: 'user', content: textValue.slice(0, 600) });
@@ -321,12 +339,19 @@
     greetingNode = log.querySelector('[data-greeting]');
   }
   applyCopy();
+  // Si el visitante cambia el idioma del sitio con EN / ES, el chat vuelve a seguir al sitio
+  const followSite = () => { chatLanguage = null; applyCopy(); };
   if (typeof window.applyLanguage === 'function') {
     document.querySelectorAll('[data-lang]').forEach(button => {
-      button.addEventListener('click', () => queueMicrotask(applyCopy));
+      button.addEventListener('click', () => queueMicrotask(followSite));
     });
   } else {
-    new MutationObserver(applyCopy).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+    let siteLanguage = document.documentElement.lang;
+    new MutationObserver(() => {
+      if (document.documentElement.lang === siteLanguage) return;
+      siteLanguage = document.documentElement.lang;
+      followSite();
+    }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
   }
   const footer = document.querySelector('footer');
   if (footer) {
