@@ -4,7 +4,7 @@
   const mortgageTotal=document.querySelector('.mortgage-total');
   const mortgageChart=document.querySelector('.mortgage-chart');
   const mortgageParts=[
-    ['principal','#d8ad58'],
+    ['principal','#C89733'],
     ['tax','#a9844b'],
     ['hoa','#eee2c6'],
     ['insurance','#8e9999'],

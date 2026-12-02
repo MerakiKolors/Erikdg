@@ -80,7 +80,7 @@
   cursor:pointer;
   margin-inline-start:auto;
 }
-.listing-header-photo:focus-visible,.listing-header-gallery-button:focus-visible {outline:2px solid #d8ad58;outline-offset:2px}
+.listing-header-photo:focus-visible,.listing-header-gallery-button:focus-visible {outline:2px solid #C89733;outline-offset:2px}
 #photo-dialog,
 #photo-dialog > img {background:#171717}
 .listing-header-actions {

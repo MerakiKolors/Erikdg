@@ -185,7 +185,7 @@ html[lang=en] #neighborhood-main [lang=es],html[lang=es] #neighborhood-main [lan
   color:#fff;
   color-scheme:dark;
 }
-#neighborhood-content #market h2,#neighborhood-content #market summary {color:#d2a64f}
+#neighborhood-content #market h2,#neighborhood-content #market summary {color:#C89733}
 #neighborhood-content .market-data > summary {
   display:flex;
   align-items:center;
@@ -200,7 +200,7 @@ html[lang=en] #neighborhood-main [lang=es],html[lang=es] #neighborhood-main [lan
 #neighborhood-content #market .market-plot {background:#121212;color:#fff}
 #neighborhood-content #market .market-metrics button[aria-pressed=true],
 #neighborhood-content #market tbody tr:hover {background:#c89733;color:#000}
-#neighborhood-content #market thead {color:#d2a64f}
+#neighborhood-content #market thead {color:#C89733}
 
 #neighborhood-content .area-data {background:#f7f4ed}
 #neighborhood-content .area-data h3 {margin-top:28px}

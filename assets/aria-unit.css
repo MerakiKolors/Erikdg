@@ -78,7 +78,7 @@
 .mortgage-reset {margin-top:16px;padding-inline:0;background:none;color:inherit;border:0;border-bottom:1px solid #c89733;font:inherit;font-size:15px}
 .mortgage-result {padding:clamp(18px,3vw,32px);border:1px solid #ffffff26;background:#181818}
 .mortgage-result .eyebrow {margin-bottom:6px}
-.mortgage-total {color:#d8ad58;font:400 clamp(28px,4.4vw,53px)/1.1 'DM Serif Display',Georgia,serif;overflow-wrap:anywhere}
+.mortgage-total {color:#C89733;font:400 clamp(28px,4.4vw,53px)/1.1 'DM Serif Display',Georgia,serif;overflow-wrap:anywhere}
 .mortgage-chart {
   width:min(124px,50%);
   aspect-ratio:1;
@@ -150,7 +150,7 @@
 .aria-unit .agent-grid article {border:1px solid #ffffff26;padding:22px}
 .aria-unit .agent-grid h3 {font-size:20px;margin:12px 0}
 .aria-unit .agent-grid p {font-size:14px;color:#aaa}
-.aria-unit .agent-grid article > svg {display:block;width:24px;height:24px;fill:none;stroke:#d8ad58;stroke-width:1.5}
+.aria-unit .agent-grid article > svg {display:block;width:24px;height:24px;fill:none;stroke:#C89733;stroke-width:1.5}
 .aria-unit .unit-legal {border-top:1px solid #ffffff24;padding-block:35px;color:#aaa;font-size:13px;line-height:1.55}
 .aria-unit .unit-legal h2 {font-size:15px;font-weight:700;letter-spacing:0;margin-bottom:18px}
 .aria-unit .unit-legal p {max-width:none;font-size:inherit;color:inherit;margin:0 0 11px}
@@ -191,5 +191,5 @@
 .aria-unit-strip-icons > div {display:flex;align-items:center;justify-content:center;gap:8px}
 .aria-unit-strip-icons dt {position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .aria-unit-strip-icons dd {margin:0;font-size:clamp(13px,1.05vw,17px)}
-.aria-unit-strip-icons .unit-line-icon {width:16px;height:16px;flex:none;fill:none;stroke:#d8ad58;stroke-width:1.35;stroke-linecap:round;stroke-linejoin:round}
-.aria-unit-strip-icons .sale-badge {color:#d8ad58}
+.aria-unit-strip-icons .unit-line-icon {width:16px;height:16px;flex:none;fill:none;stroke:#C89733;stroke-width:1.35;stroke-linecap:round;stroke-linejoin:round}
+.aria-unit-strip-icons .sale-badge {color:#C89733}
