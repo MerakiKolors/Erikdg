@@ -34,6 +34,22 @@
     root.classList.add('is-ready');
     controls.hidden = false;
     show(0);
+    // Alto fijo = reseña más larga, para que puntitos y flechas no salten al cambiar
+    const track = root.querySelector('.exp-track');
+    const fit = () => {
+      track.style.minHeight = '';
+      let tallest = 0;
+      slides.forEach(slide => {
+        const wasHidden = slide.hidden;
+        slide.hidden = false;
+        tallest = Math.max(tallest, slide.offsetHeight);
+        slide.hidden = wasHidden;
+      });
+      track.style.minHeight = `${tallest}px`;
+    };
+    fit();
+    addEventListener('resize', fit);
+    if (document.fonts) document.fonts.ready.then(fit);
     root.querySelector('.exp-prev').addEventListener('click', () => show(index - 1));
     root.querySelector('.exp-next').addEventListener('click', () => show(index + 1));
     root.addEventListener('keydown', event => {

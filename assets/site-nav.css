@@ -28,3 +28,12 @@
 .top .nav .nav-sub{display:none}
 .top .nav.open .nav-sub{display:block;padding:10px 0 10px 18px;font-size:13px;color:#bdbdbd;border-bottom:1px solid #ffffff0d}
 .top .nav.open .nav-sub:hover{color:#fff}
+
+/* Footer: logo de Zillow (blanco) junto a los sellos; Privacidad y Brand Guides en dorado y mayúsculas */
+.footer-badges{display:flex;align-items:center;gap:clamp(18px,3vw,36px)}
+.footer-zillow{display:block;line-height:0;border-bottom:0!important;opacity:.9;transition:opacity .2s}
+.footer-zillow:hover{opacity:1}
+.footer-zillow img{display:block;width:clamp(84px,8vw,110px);height:auto}
+footer a.footer-privacy{display:inline-block;width:auto;margin:18px 24px 0 0;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#C89733;text-decoration:none;border-bottom:1px solid transparent;transition:border-color .2s}
+footer a.footer-privacy:hover{border-bottom-color:#C89733}
+@media(max-width:760px){.footer-badges{gap:16px}.footer-zillow img{width:80px}}

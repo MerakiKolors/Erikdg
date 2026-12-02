@@ -7,13 +7,15 @@
 .exp-lede p{font-size:19px;line-height:1.6;color:#d0d0d0;margin:0 0 14px}
 .exp-carousel{position:relative;border-top:1px solid #C89733;border-bottom:1px solid #ffffff26;padding:56px 0 40px}
 .exp-track{display:grid;gap:56px}
-.exp-carousel.is-ready .exp-track{display:block}
+.exp-carousel.is-ready .exp-track{display:grid;align-content:center}
 .exp-slide{margin:0;max-width:980px}
 .exp-slide[hidden]{display:none}
 .exp-theme{font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:#C89733;margin:0 0 22px}
 .exp-text{font-family:'Minion Variable Concept','Minion Pro','Cormorant Garamond',Georgia,serif;font-size:clamp(26px,2.6vw,32px);line-height:1.38;color:#fff;margin:0 0 30px}
-.exp-slide.is-quote .exp-text::before{content:'\201C'}
-.exp-slide.is-quote .exp-text::after{content:'\201D'}
+/* Cita entre comillas y nombre con guion largo antes */
+.exp-slide .exp-text::before{content:'\201C'}
+.exp-slide .exp-text::after{content:'\201D'}
+.exp-slide figcaption strong::before{content:'\2014\00a0'}
 .exp-slide figcaption{display:flex;flex-direction:column;gap:4px;font-size:17px;line-height:1.4}
 .exp-slide figcaption strong{font-weight:400;color:#fff}
 .exp-slide figcaption span{font-size:15px;color:#a9a9a9}
@@ -35,12 +37,13 @@
 .exp-list>li{background:#000;padding:44px 40px 40px 0}
 .exp-list>li:nth-child(2n){padding-left:40px;padding-right:0}
 .exp-list .exp-slide{max-width:none}
+.exp-list .exp-text{font-size:clamp(21px,1.6vw,24px);margin-bottom:22px}
 
 @media(max-width:760px){
   .experiences h2{font-size:clamp(32px,9vw,38px)}
   .exp-lede p{font-size:17px}
   .exp-carousel{padding:40px 0 30px}
-  .exp-text{font-size:clamp(22px,6.4vw,26px)}
+  .exp-text,.exp-list .exp-text{font-size:20px;line-height:1.42;margin-bottom:22px}
   .exp-slide figcaption{font-size:16px}
   .exp-slide figcaption span{font-size:15px}
   .exp-foot{flex-direction:column;align-items:flex-start}
@@ -93,3 +96,21 @@
 .exp-dot:focus-visible{outline:1px solid #C89733;outline-offset:2px}
 .exp-carousel .exp-count{display:none}
 @media(max-width:760px){.exp-carousel .exp-controls{justify-content:center;margin-top:22px}}
+/* Calificación Zillow: 5.0 general bajo el título y estrellas por habilidad en cada reseña */
+.exp-stars{color:#C89733;letter-spacing:.12em;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;line-height:1}
+.exp-score{display:inline-flex;align-items:center;gap:12px;margin-top:22px;color:#fff;text-decoration:none;font-size:15px}
+.exp-score .exp-stars{font-size:18px}
+.exp-score b{font-weight:400;font-size:20px}
+.exp-score span:last-child{color:#a9a9a9;border-bottom:1px solid #ffffff40;padding-bottom:2px;transition:color .2s,border-color .2s}
+.exp-score:hover span:last-child{color:#fff;border-color:#C89733}
+.exp-rating{margin-top:26px;padding-top:20px;border-top:1px solid #ffffff1f}
+.exp-overall{display:flex;align-items:center;gap:10px;margin:0 0 12px;font-size:14px;color:#fff}
+.exp-overall .exp-stars{font-size:15px}
+.exp-skills{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,max-content);gap:8px 28px}
+.exp-skills li{display:flex;flex-direction:column;gap:5px;font-size:12px;letter-spacing:.04em;color:#a9a9a9}
+.exp-skills .exp-stars{font-size:11px}
+.exp-list .exp-skills{grid-template-columns:repeat(2,max-content)}
+@media(max-width:760px){
+  .exp-skills{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 18px}
+  .exp-score{flex-wrap:wrap;gap:8px 12px;margin:18px 0 22px}
+}
