@@ -116,3 +116,7 @@ html:not(.idx-live) .idx-on,html.idx-live .idx-off{display:none}
 .dev-badge[hidden]{display:none}
 @media(min-width:901px){.svc-cards.dev-grid:has(>a){grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:900px){.dev-feature{grid-template-columns:1fr}}
+/* "Otros servicios": separado del botón de cierre y más cerca de sus enlaces */
+.svc-closing-row + .eyebrow{margin-top:64px}
+.svc-closing-row + .eyebrow + .svc-sublinks{margin-top:18px}
+@media(max-width:760px){.svc-closing-row + .eyebrow{margin-top:48px}}
