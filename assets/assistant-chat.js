@@ -152,14 +152,23 @@
     return '';
   }
 
+  // Markdown mínimo y seguro: enlaces del catálogo, **negritas**, viñetas y numeración.
+  // Nada de asteriscos ni almohadillas sueltos a la vista.
   function renderAnswer(node, value) {
-    const html = escapeHtml(value).replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (match, label, href) => {
-      const safeHref = allowedHref(href);
-      if (!safeHref) return label;
-      const external = /^(https?:|mailto:|tel:)/.test(safeHref);
-      const attributes = external ? ' target="_blank" rel="noopener"' : '';
-      return `<a href="${escapeHtml(safeHref)}"${attributes}>${label}</a>`;
-    });
+    const html = escapeHtml(value)
+      .replace(/^[ \t]*#{1,6}[ \t]+/gm, '')
+      .replace(/^([ \t]*)[*\-•][ \t]+/gm, '$1• ')
+      .replace(/^([ \t]*)(\d+)\.[ \t]+/gm, '$1$2. ')
+      .replace(/\*\*([^*\n]+)\*\*/g, '<strong>$1</strong>')
+      .replace(/(^|[\s(])\*([^*\n]+)\*(?=[\s).,;:!?]|$)/g, '$1<em>$2</em>')
+      .replace(/\*\*/g, '')
+      .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (match, label, href) => {
+        const safeHref = allowedHref(href);
+        if (!safeHref) return label;
+        const external = /^(https?:|mailto:|tel:)/.test(safeHref);
+        const attributes = external ? ' target="_blank" rel="noopener"' : '';
+        return `<a href="${escapeHtml(safeHref)}"${attributes}>${label}</a>`;
+      });
     node.innerHTML = html;
     log.scrollTop = log.scrollHeight;
   }

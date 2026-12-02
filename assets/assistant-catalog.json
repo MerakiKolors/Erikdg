@@ -1,453 +1,1155 @@
 {
-  "contact": {
-    "name": "Erik David Galindo",
-    "role": "Real estate advisor with Parsiani Real Estate, licensed in Florida. He presents himself as a Sales Agent for Aria Reserve.",
-    "phone": "+1 (305) 902-0139",
-    "phoneHref": "tel:+13059020139",
-    "email": "Erik@Parsiani.com",
-    "emailHref": "mailto:Erik@Parsiani.com",
-    "whatsapp": "https://wa.me/13059020139",
-    "office": "2480 Biscayne Blvd, Miami, FL 33137",
-    "instagram": "https://www.instagram.com/erikdavid_lifestyle/",
-    "instagramHandle": "@erikdavid_lifestyle"
+ "contact": {
+  "name": "Erik David Galindo",
+  "role": "Real estate advisor with Parsiani Real Estate, licensed in Florida. He presents himself as a Sales Agent for Aria Reserve.",
+  "phone": "+1 (305) 902-0139",
+  "phoneHref": "tel:+13059020139",
+  "email": "Erik@Parsiani.com",
+  "emailHref": "mailto:Erik@Parsiani.com",
+  "whatsapp": "https://wa.me/13059020139",
+  "office": "2480 Biscayne Blvd, Miami, FL 33137",
+  "instagram": "https://www.instagram.com/erikdavid_lifestyle/",
+  "instagramHandle": "@erikdavid_lifestyle"
+ },
+ "neighborhoods": [
+  {
+   "name": "Edgewater",
+   "publishedDescription": "Vida junto a la bahía, arte y cultura. El entorno de Aria Reserve y una perspectiva distinta de Miami.",
+   "page": "neighborhoods-edgewater.html",
+   "publishedSnapshot": {
+    "Population": "21,199",
+    "Median age": "35",
+    "Residents per square mile": "51,079",
+    "Average individual income": "US$89,084",
+    "Walking": "85/100",
+    "Biking": "72/100",
+    "Public transit": "63/100"
+   },
+   "snapshotSource": "Demographics: U.S. Census Bureau. Mobility: Walk Score. Site snapshot; no live data.",
+   "snapshotPage": "neighborhoods-edgewater.html#local-data",
+   "guide": [
+    {
+     "topic": {
+      "en": "Residential life on the bay",
+      "es": "Vida residencial frente a la bahía"
+     },
+     "text": {
+      "en": "Edgewater runs along the western edge of Biscayne Bay, with Downtown to the south and Wynwood to the west. Condominium towers line the water, while the streets nearer Biscayne Boulevard mix buildings of different eras with the shops and services you use every day.",
+      "es": "Edgewater se extiende por el borde occidental de Biscayne Bay, con Downtown al sur y Wynwood al oeste. Las torres de condominios dominan la orilla, mientras que las calles cercanas a Biscayne Boulevard combinan edificios de distintas épocas con los comercios y servicios del día a día."
+     }
+    },
+    {
+     "topic": {
+      "en": "Between Downtown and the Design District",
+      "es": "Entre Downtown y el Design District"
+     },
+     "text": {
+      "en": "Margaret Pace Park is a natural place to start exploring on foot. From the park, head inland toward Biscayne Boulevard to see how grocery stores, restaurants and daily errands fit around your routine.",
+      "es": "Margaret Pace Park es un buen punto de partida para recorrer la zona a pie. Desde el parque, camina hacia Biscayne Boulevard para ver cómo encajan supermercados, restaurantes y diligencias en tu rutina."
+     }
+    },
+    {
+     "topic": {
+      "en": "Between Downtown and the Design District",
+      "es": "Entre Downtown y el Design District"
+     },
+     "text": {
+      "en": "Its location keeps both Downtown and the Design District within easy reach. The most practical way to get around depends on exactly where the building sits and where you’re headed each day.",
+      "es": "Su ubicación deja Downtown y el Design District a poca distancia. La forma más práctica de moverte depende de la ubicación exacta del edificio y de adónde vayas cada día."
+     }
+    },
+    {
+     "topic": {
+      "en": "Comparing bayfront towers",
+      "es": "Cómo comparar torres frente a la bahía"
+     },
+     "text": {
+      "en": "Most of the waterfront supply is in condominium towers. Start by comparing recent sales in the same building or in towers of a similar age, then widen the search to the rest of the neighborhood.",
+      "es": "La mayor parte de la oferta frente al agua está en torres de condominios. Empieza comparando ventas recientes en el mismo edificio o en torres de antigüedad similar y, después, amplía la búsqueda al resto del barrio."
+     }
+    },
+    {
+     "topic": {
+      "en": "Comparing bayfront towers",
+      "es": "Cómo comparar torres frente a la bahía"
+     },
+     "text": {
+      "en": "Within one tower, a full bay view, a partial view and a city view can be priced quite differently. Look at orientation, balcony exposure, association fees and what surrounds the building before relying on an average price per square foot.",
+      "es": "En una misma torre, una vista completa a la bahía, una vista lateral y una vista a la ciudad pueden tener precios muy distintos. Revisa la orientación, la exposición del balcón, las cuotas de la asociación y el entorno del edificio antes de fiarte de un precio promedio por pie cuadrado."
+     }
+    }
+   ],
+   "schools": [
+    {
+     "name": "Booker T. Washington Senior High",
+     "type": "Public",
+     "grades": "9–12",
+     "reportedRating": "1"
+    },
+    {
+     "name": "Bridgeprep Academy Of Greater Miami",
+     "type": "Public",
+     "grades": "K–5",
+     "reportedRating": "1"
+    },
+    {
+     "name": "Centner Academy LLC",
+     "type": "Private",
+     "grades": "PK–9",
+     "reportedRating": "—"
+    },
+    {
+     "name": "Eneida M. Hartner Elementary School",
+     "type": "Public",
+     "grades": "PK–5",
+     "reportedRating": "1"
+    },
+    {
+     "name": "Jose De Diego Middle School",
+     "type": "Public",
+     "grades": "6–8",
+     "reportedRating": "—"
+    },
+    {
+     "name": "Mia Piccolo Montessori School",
+     "type": "Private",
+     "grades": "PK–K",
+     "reportedRating": "—"
+    },
+    {
+     "name": "Phyllis Wheatley Elementary School",
+     "type": "Public",
+     "grades": "PK–5",
+     "reportedRating": "—"
+    }
+   ],
+   "schoolsNote": "Published directory from a reference guide. It does not confirm school assignment, enrollment eligibility, availability or daycare services. Assignment depends on the exact address: https://gisweb.miamidade.gov/communityservices/?ShowWhat=district",
+   "schoolsPage": "neighborhoods-edgewater.html#local-data"
   },
-  "neighborhoods": [
+  {
+   "name": "Brickell",
+   "publishedDescription": "El centro financiero de Miami: vida urbana, restaurantes y una energía que se siente a cada paso.",
+   "page": "neighborhoods-brickell.html",
+   "publishedSnapshot": {
+    "Population": "39,682",
+    "Median age": "39",
+    "Residents per square mile": "65,312",
+    "Average individual income": "US$106,187",
+    "Walking": "98/100",
+    "Biking": "79/100",
+    "Public transit": "89/100"
+   },
+   "snapshotSource": "Demographics: U.S. Census Bureau. Mobility: Walk Score. Site snapshot; no live data.",
+   "snapshotPage": "neighborhoods-brickell.html#local-data",
+   "guide": [
     {
-      "name": "Edgewater",
-      "publishedDescription": "Vida junto a la bahía, arte y cultura. El entorno de Aria Reserve y una perspectiva distinta de Miami.",
-      "page": "neighborhoods-edgewater.html",
-      "publishedSnapshot": {
-        "Population": "21,199",
-        "Median age": "35",
-        "Residents per square mile": "51,079",
-        "Average individual income": "US$89,084",
-        "Walking": "85/100",
-        "Biking": "72/100",
-        "Public transit": "63/100"
-      },
-      "snapshotSource": "Demographics: U.S. Census Bureau. Mobility: Walk Score. Site snapshot; no live data.",
-      "snapshotPage": "neighborhoods-edgewater.html#local-data"
+     "topic": {
+      "en": "Where finance meets the bay",
+      "es": "Donde las finanzas miran a la bahía"
+     },
+     "text": {
+      "en": "Just south of the Miami River, Brickell is the city’s financial center, set right on Biscayne Bay. The feel shifts quickly from block to block: South Miami Avenue gathers offices, dining and retail, while the bayfront and Brickell Key are calmer and made for walks by the water. Downtown is a short crossing over the river.",
+      "es": "Justo al sur del río Miami, Brickell es el centro financiero de la ciudad, frente a Biscayne Bay. El ambiente cambia rápido de una cuadra a otra: South Miami Avenue reúne oficinas, restaurantes y comercios, mientras que la orilla de la bahía y Brickell Key son más tranquilas e invitan a caminar junto al agua. Downtown queda a un paso, cruzando el río."
+     }
     },
     {
-      "name": "Brickell",
-      "publishedDescription": "El centro financiero de Miami: vida urbana, restaurantes y una energía que se siente a cada paso.",
-      "page": "neighborhoods-brickell.html",
-      "publishedSnapshot": {
-        "Population": "39,682",
-        "Median age": "39",
-        "Residents per square mile": "65,312",
-        "Average individual income": "US$106,187",
-        "Walking": "98/100",
-        "Biking": "79/100",
-        "Public transit": "89/100"
-      },
-      "snapshotSource": "Demographics: U.S. Census Bureau. Mobility: Walk Score. Site snapshot; no live data.",
-      "snapshotPage": "neighborhoods-brickell.html#local-data"
+     "topic": {
+      "en": "A vertical neighborhood to walk",
+      "es": "Un barrio vertical para caminar"
+     },
+     "text": {
+      "en": "Brickell City Centre and Mary Brickell Village are the busiest hubs, with shopping, restaurants and offices side by side. Toward the river and the bay, away from South Miami Avenue, the pace slows noticeably.",
+      "es": "Brickell City Centre y Mary Brickell Village son los puntos más activos, con tiendas, restaurantes y oficinas uno al lado del otro. Hacia el río y la bahía, lejos de South Miami Avenue, el ritmo baja notablemente."
+     }
     },
     {
-      "name": "Downtown Miami",
-      "publishedDescription": "La ciudad junto a Biscayne Bay. Cultura, arquitectura y conexión con el corazón de Miami.",
-      "page": "neighborhoods-downtown-miami.html",
-      "publishedSnapshot": {
-        "Population": "26,640",
-        "Median age": "37",
-        "Residents per square mile": "30,138",
-        "Average individual income": "US$84,508",
-        "Walking": "95/100",
-        "Biking": "76/100",
-        "Public transit": "100/100"
-      },
-      "snapshotSource": "Demographics: U.S. Census Bureau. Mobility: Walk Score. Site snapshot; no live data.",
-      "snapshotPage": "neighborhoods-downtown-miami.html#local-data"
+     "topic": {
+      "en": "A vertical neighborhood to walk",
+      "es": "Un barrio vertical para caminar"
+     },
+     "text": {
+      "en": "Metromover connects the neighborhood with Downtown, and Metrorail stops at Brickell station. Walk from the building to the station, the supermarket or the waterfront at the hours you’d really make those trips.",
+      "es": "El Metromover conecta el barrio con Downtown y el Metrorail tiene parada en la estación Brickell. Haz a pie el recorrido desde el edificio hasta la estación, el supermercado o la bahía a las horas en que realmente lo harías."
+     }
     },
     {
-      "name": "Miami Beach",
-      "publishedDescription": "Playa, arquitectura Art Déco y una identidad propia junto al Atlántico.",
-      "page": "neighborhoods-miami-beach.html",
-      "publishedSnapshot": {
-        "Population": "82,031",
-        "Median age": "42.9",
-        "Residents per square mile": "10,664",
-        "Average individual income": "US$75,054",
-        "Walking": "61/100",
-        "Biking": "51/100"
-      },
-      "snapshotSource": "Demographics: U.S. Census Bureau. Mobility: Walk Score. Site snapshot; no live data.",
-      "snapshotPage": "neighborhoods-miami-beach.html#local-data"
+     "topic": {
+      "en": "Reading the condo market",
+      "es": "Cómo leer el mercado de condominios"
+     },
+     "text": {
+      "en": "Most homes in Brickell are condominiums. A resale in an established tower, a unit in a newer building and a pre-construction purchase may be listed at similar prices yet carry very different monthly costs.",
+      "es": "La mayoría de las viviendas en Brickell son condominios. Una reventa en una torre consolidada, una unidad en un edificio reciente y una compra en preventa pueden tener precios parecidos y costos mensuales muy distintos."
+     }
     },
     {
-      "name": "Design District",
-      "publishedDescription": "Arte, diseño y arquitectura se encuentran en un barrio con carácter creativo.",
-      "page": "neighborhoods-design-district.html"
+     "topic": {
+      "en": "Reading the condo market",
+      "es": "Cómo leer el mercado de condominios"
+     },
+     "text": {
+      "en": "Even within one tower, units can feel very different. Weigh orientation, street noise, how usable the balcony is, parking and association fees. If the view matters to you, find out what could be built on the neighboring lots.",
+      "es": "Incluso dentro de una misma torre, las unidades se viven de forma muy distinta. Considera la orientación, el ruido de la calle, cuánto se aprovecha el balcón, el estacionamiento y las cuotas de la asociación. Si la vista es importante para ti, averigua qué podría construirse en los lotes vecinos."
+     }
     }
-  ],
-  "developments": [
+   ],
+   "schools": [
     {
-      "name": "Aria Reserve",
-      "area": "Edgewater",
-      "address": "725 NE 24th Street, Miami",
-      "page": "aria-reserve.html",
-      "listingsPage": "aria-reserve.html#unidades",
-      "summary": "Two glass towers beside gardens and a bayfront promenade on Biscayne Bay. Erik is part of the sales team.",
-      "publishedFacts": [
-        "Brochure height described as 62 stories.",
-        "547 linear feet of bay frontage.",
-        "Developer: Melo Group. Architecture: Arquitectonica. Interiors: MORADA Haute Design. Landscape: ARQ GEO.",
-        "Lobby services described in the brochure: valet, 24-hour front desk and concierge.",
-        "Bay Level is a building amenity level: waterfront walk, kayak and paddleboard dock, restaurant and café, lounge pool, sun deck, whirlpool spa, meditation garden, observatory and dog park.",
-        "Skylobby is a building amenity level: business center, meeting rooms, flexible offices, coworking, coffee station, adult lounge with a bayfront terrace, private elevator and foyer, and wine storage.",
-        "Garden Level is a building amenity level: semi-Olympic pool, whirlpool, splash pad, playground, mini golf, theater, party room with kitchen and terrace, BBQ areas, children’s and teens’ rooms, and a wine lounge.",
-        "Fitness and spa, also building amenities: gym with an outdoor exercise area, tennis, padel and basketball courts, yoga lounge, meditation garden, massage rooms, sauna and steam room.",
-        "Brochure floor ranges: panoramic residences floors 3–56, Skyview Villas floors 47–56, penthouses floors 57–59, Penthouse Mansions floors 60–62.",
-        "Conflict: the homepage says 1–4 bedrooms according to Erik’s site, while the project brochure describes residences of one to five bedrooms from 1,028 to over 3,000 sq ft. Say that the two published sources differ and that sizes vary by residence.",
-        "The brochure contains historical pricing and delivery references. Do not state them as current terms."
-      ],
-      "materials": [
-        {
-          "label": "Aria Reserve brochure (PDF)",
-          "href": "assets/projects/aria-reserve-brochure.pdf"
-        },
-        {
-          "label": "Aria Reserve project video",
-          "href": "https://youtu.be/3Fhm_6sTRwo"
-        },
-        {
-          "label": "Official Aria Reserve site",
-          "href": "https://ariareserve.com/"
-        },
-        {
-          "label": "Official amenities",
-          "href": "https://ariareserve.com/amenities/"
-        }
-      ]
+     "name": "Booker T. Washington Senior High",
+     "type": "Public",
+     "grades": "9–12",
+     "reportedRating": "1"
     },
     {
-      "name": "ORA by Casa Tua",
-      "area": "Brickell",
-      "page": "ora-by-casa-tua.html",
-      "summary": "Casa Tua’s residential concept in Brickell, combining nature, design and shared spaces. The official site describes residences designed by m2atelier. No individual residence is published on this website.",
-      "officialSite": "https://orabycasatua.com/"
+     "name": "Coral Way K-8 Center",
+     "type": "Public",
+     "grades": "PK–8",
+     "reportedRating": "3"
     },
     {
-      "name": "Baccarat Residences",
-      "area": "Brickell",
-      "page": "baccarat-residences.html",
-      "summary": "A branded residential concept where the Miami River meets Biscayne Bay. The project site presents architecture by Arquitectonica and interiors by Meyer Davis, curated by Baccarat. No individual residence is published on this website.",
-      "officialSite": "https://baccaratresidences.miami/"
+     "name": "Key Point Academy",
+     "type": "Private",
+     "grades": "PK–8",
+     "reportedRating": "—"
     },
     {
-      "name": "Okan Tower",
-      "area": "Downtown",
-      "page": "okan-tower.html",
-      "summary": "A mixed-use tower with a curved glass silhouette in Downtown Miami, combining residences and hospitality. No individual residence is published on this website.",
-      "officialSite": "https://www.okantowermiami.com/"
+     "name": "Kla Elementary",
+     "type": "Private",
+     "grades": "K–5",
+     "reportedRating": "—"
     },
     {
-      "name": "Brickell Flatiron",
-      "area": "Brickell",
-      "address": "1000 Brickell Plaza, Miami",
-      "page": "brickell-flatiron.html",
-      "amenitiesPage": "brickell-flatiron.html#amenidades",
-      "summary": "A 64-story residential tower in Miami’s financial district, completed in 2019, with 527 residences. Luis Revuelta designed the curved façade and elliptical terraces. Massimo Iosa Ghini led the interior architecture. Developer: CMC Group.",
-      "buildingAmenities": "The project page describes building amenities, including a 64th-floor rooftop with a panoramic pool, cabanas, daybeds and views of Biscayne Bay and the skyline. Those are amenities of the building, not features of an individual residence.",
-      "officialSite": "https://cmcgroupmiami.com/projects/brickell-flatiron.html"
+     "name": "Klazia International School",
+     "type": "Private",
+     "grades": "1–12",
+     "reportedRating": "—"
     },
     {
-      "name": "One Thousand Museum",
-      "area": "Downtown",
-      "page": "one-thousand-museum.html",
-      "summary": "A 62-story residential tower by Zaha Hadid Architects at 1000 Biscayne Blvd, facing Museum Park: 709 ft (216 m), 83 residences (4 townhouses, 70 half-floor, 8 full-floor, 1 penthouse), 260 parking spaces, completed 2019. Concrete exoskeleton; amenities include an aquatic center, sky lounge with private dining and theater, spa, fitness center and the Sun & Swim Terrace with pools and cabanas. Awards include two CTBUH Awards of Excellence (2020). Residence 3901 is published on this website: one-thousand-museum-3901.html.",
-      "officialSite": "https://1000museum.com/"
+     "name": "Shenandoah Middle School",
+     "type": "Public",
+     "grades": "6–8",
+     "reportedRating": "2"
+    },
+    {
+     "name": "Southside Preparatory Academy",
+     "type": "Public",
+     "grades": "PK–8",
+     "reportedRating": "3"
+    },
+    {
+     "name": "Tiniciti Preschool",
+     "type": "Private",
+     "grades": "PK–K",
+     "reportedRating": "—"
+    },
+    {
+     "name": "Worlded International School",
+     "type": "Private",
+     "grades": "1–12",
+     "reportedRating": "—"
     }
-  ],
-  "residences": [
+   ],
+   "schoolsNote": "Published directory from a reference guide. It does not confirm school assignment, enrollment eligibility, availability or daycare services. Assignment depends on the exact address: https://gisweb.miamidade.gov/communityservices/?ShowWhat=district",
+   "schoolsPage": "neighborhoods-brickell.html#local-data"
+  },
+  {
+   "name": "Downtown Miami",
+   "publishedDescription": "La ciudad junto a Biscayne Bay. Cultura, arquitectura y conexión con el corazón de Miami.",
+   "page": "neighborhoods-downtown-miami.html",
+   "publishedSnapshot": {
+    "Population": "26,640",
+    "Median age": "37",
+    "Residents per square mile": "30,138",
+    "Average individual income": "US$84,508",
+    "Walking": "95/100",
+    "Biking": "76/100",
+    "Public transit": "100/100"
+   },
+   "snapshotSource": "Demographics: U.S. Census Bureau. Mobility: Walk Score. Site snapshot; no live data.",
+   "snapshotPage": "neighborhoods-downtown-miami.html#local-data",
+   "guide": [
     {
-      "name": "Aria Reserve 3002 A",
-      "alsoCalled": [
-        "3002A",
-        "3002 A",
-        "Residence 3002 A"
-      ],
-      "development": "Aria Reserve",
-      "area": "Edgewater",
-      "operation": "for sale",
-      "page": "aria-reserve-3002.html",
-      "facts": [
-        "North Tower, floor 30, line 02A Special.",
-        "3 bedrooms plus an office, 3½ bathrooms.",
-        "Air-conditioned interior 2,390 sq ft · 222 m². Terrace 334 sq ft · 31 m². Total area 2,724 sq ft · 253 m².",
-        "The listing describes a double-width living and dining room with floor-to-ceiling windows and direct Biscayne Bay views.",
-        "Conflict: one passage says the living and dining room is 26 × 30 ft, and another says the 02A social space is approximately 26 × 31 ft. Quote both published figures and do not choose one.",
-        "The listing says the 02A Special collection comprises 29 residences. Do not turn that into a claim that only a few remain.",
-        "Appliances are described as included according to the listing.",
-        "The page describes a purchase by contract assignment and says the deposit breakdown must be confirmed with Erik. Do not invent the assignment amount or the balance due.",
-        "Delivery and availability statements on the source are inconsistent. Do not state a delivery date.",
-        "Published prices conflict and must both be named: the listing card and the sale-price line show US$2,950,000, and another line on the same residence page labels US$3,290,000 as a historical asking price. Identify each label and refer the visitor to Erik to confirm which figure is current and whether the residence is available."
-      ],
-      "materials": [
-        {
-          "label": "Residence 3002 A",
-          "href": "aria-reserve-3002.html"
-        },
-        {
-          "label": "Floor plan",
-          "href": "assets/aria-3002-reference/3002-floor-plan.jpg"
-        },
-        {
-          "label": "3D floor plan",
-          "href": "assets/aria-3002-reference/3002-floor-3d.jpg"
-        },
-        {
-          "label": "Gallery",
-          "href": "aria-reserve-3002.html#unit-gallery"
-        },
-        {
-          "label": "360° virtual tour",
-          "href": "https://my.matterport.com/show/?m=CGPfwyiUks2"
-        }
-      ]
+     "topic": {
+      "en": "Between the river and the bay",
+      "es": "Entre el río y la bahía"
+     },
+     "text": {
+      "en": "Downtown stretches along Biscayne Bay, from the mouth of the Miami River up to the museum district. Within that short distance you’ll find very different settings: the older streets around Flagler, the new towers rising near Miami Worldcenter and the green spaces that line Biscayne Boulevard.",
+      "es": "Downtown se extiende junto a Biscayne Bay, desde la desembocadura del río Miami hasta el distrito de museos. En ese corto tramo conviven escenarios muy distintos: las calles antiguas alrededor de Flagler, las torres nuevas junto a Miami Worldcenter y las áreas verdes que bordean Biscayne Boulevard."
+     }
     },
     {
-      "name": "Aria Reserve 2204",
-      "development": "Aria Reserve",
-      "area": "Edgewater",
-      "operation": "for rent",
-      "page": "aria-reserve-2204.html",
-      "facts": [
-        "South Tower, floor 22, line 04.",
-        "1 bedroom plus an office, 2 bathrooms.",
-        "Total area 1,235 sq ft · 114 m². Terrace 198 sq ft · 18 m² according to the floor plan.",
-        "No monthly rent is published. The page says to check the rent with Erik.",
-        "Deposit, move-in fees, lease term and availability are marked as not yet confirmed. Do not invent them. The lease-terms paragraphs are placeholder copy and are not facts."
-      ],
-      "materials": [
-        {
-          "label": "Residence 2204",
-          "href": "aria-reserve-2204.html"
-        },
-        {
-          "label": "South Tower floor plans (PDF)",
-          "href": "https://ariasales.com/wp-content/uploads/2025/05/Aria-Reserve-South-Tower-Floor-Plans.pdf"
-        }
-      ]
+     "topic": {
+      "en": "Parks, museums and event nights",
+      "es": "Parques, museos y noches de evento"
+     },
+     "text": {
+      "en": "On the waterfront, Maurice A. Ferré Park leads straight to the Pérez Art Museum and Frost Science. A few blocks south, Bayfront Park and Bayside offer another way to enjoy the same shoreline.",
+      "es": "Frente al agua, Maurice A. Ferré Park lleva directamente al Pérez Art Museum y a Frost Science. Unas cuadras al sur, Bayfront Park y Bayside ofrecen otra forma de disfrutar la misma costa."
+     }
     },
     {
-      "name": "Aria Reserve 3301",
-      "development": "Aria Reserve",
-      "area": "Edgewater",
-      "operation": "for sale",
-      "page": "aria-reserve-3301.html",
-      "facts": [
-        "North Tower, floor 33, Line 01. 4 bedrooms plus office and staff room; 5½ bathrooms.",
-        "Confirmed asking price US$3,700,000, MLS A12118739.",
-        "MLS areas: interior 2,996 sq ft; terrace 446 sq ft; total 3,442 sq ft. Generic Line 01 plans show different areas.",
-        "Two assigned parking spaces plus valet. Monthly HOA US$3,295.",
-        "Central cooling and heating; tile floors; pets allowed; 30-day minimum rentals, up to four per year."
-      ],
-      "materials": [
-        {
-          "label": "Residence 3301",
-          "href": "aria-reserve-3301.html"
-        },
-        {
-          "label": "Line 01 floor plan (PDF)",
-          "href": "assets/aria-reserve-3301/line-01.pdf"
-        },
-        {
-          "label": "Line 01 3D floor plan",
-          "href": "assets/aria-reserve-3301/line-01-3d.jpg"
-        }
-      ]
+     "topic": {
+      "en": "Parks, museums and event nights",
+      "es": "Parques, museos y noches de evento"
+     },
+     "text": {
+      "en": "The Metromover links much of Downtown with Brickell. Near the arena and Bayfront Park, concerts and games bring crowds and traffic, so it’s worth seeing a block both on a quiet weekday and on an event night.",
+      "es": "El Metromover une buena parte de Downtown con Brickell. Cerca de la arena y de Bayfront Park, los conciertos y partidos atraen público y tráfico, así que vale la pena conocer la cuadra un día tranquilo entre semana y también una noche de evento."
+     }
     },
     {
-      "name": "Brickell Flatiron PH5503",
-      "alsoCalled": [
-        "PH5503"
-      ],
-      "development": "Brickell Flatiron",
-      "area": "Brickell",
-      "operation": "for sale",
-      "page": "brickell-flatiron-ph5503.html",
-      "facts": [
-        "Address published on the residence page: 1000 Brickell Plaza, Miami, FL 33131.",
-        "Floor 55. 3 bedrooms, 3 full bathrooms and 1 half bathroom.",
-        "Listed interior area 2,076 sq ft. 2 assigned parking spaces.",
-        "Published list price: US$2,800,000.",
-        "Published monthly HOA fee: US$3,165.58. The page says it includes operations, building insurance and reserves, water, sewer, trash, internet and cable, pool towel service and valet. Electricity is billed separately.",
-        "Published tax assessed value: US$2,283,876 (2025). This is an assessed value, not the asking price.",
-        "Listed terms on the page: cash, conventional or FHA. Sale condition: as-is.",
-        "The terrace and the city and bay views are described as features of this residence. The rooftop pool is on the 64th floor and is a building amenity, not a private feature of PH5503."
-      ],
-      "materials": [
-        {
-          "label": "PH5503",
-          "href": "brickell-flatiron-ph5503.html"
-        },
-        {
-          "label": "Floor plan (PDF)",
-          "href": "assets/brickell-flatiron-ph5503/floor-plan.pdf"
-        },
-        {
-          "label": "Video tour",
-          "href": "https://youtu.be/7B7xClCGWr0"
-        },
-        {
-          "label": "Flyer A (PDF)",
-          "href": "assets/projects/brickell-flatiron-ph5503-flyer-a.pdf"
-        },
-        {
-          "label": "Flyer B (PDF)",
-          "href": "assets/projects/brickell-flatiron-ph5503-flyer-b.pdf"
-        }
-      ]
+     "topic": {
+      "en": "Choosing a building",
+      "es": "Cómo elegir edificio"
+     },
+     "text": {
+      "en": "You’ll find established condominiums, recent high-rises and homes inside mixed-use towers. Bayfront and inland residences behave like separate markets, so compare them on their own terms, especially when looking at price per square foot.",
+      "es": "Hay condominios consolidados, torres recientes y viviendas dentro de edificios de uso mixto. Las residencias frente a la bahía y las del interior funcionan como mercados distintos, así que conviene compararlas por separado, sobre todo en el precio por pie cuadrado."
+     }
     },
     {
-      "name": "Aria Reserve 3407",
-      "development": "Aria Reserve",
-      "area": "Edgewater",
-      "operation": "for sale",
-      "page": "aria-reserve-3407.html",
-      "facts": [
-        "South Tower, floor 34, Line 07. Four bedrooms plus office and staff room; 5½ bathrooms.",
-        "Asking price US$2,989,000. MLS A12122111.",
-        "Published areas follow the supplied Line 07 plan at the owner’s instruction: 2,584 sq ft interior, 300 sq ft terrace, 2,884 sq ft total. Matrix lists slightly different areas.",
-        "One parking space plus valet. Monthly HOA US$3,150.",
-        "Private elevator foyer; bay and ocean views; offered unfurnished. Central cooling and heating; tile floors.",
-        "30-day minimum lease, up to four leases per year. Private showings require 24 hours notice."
-      ],
-      "materials": [
-        {
-          "label": "Residence 3407",
-          "href": "aria-reserve-3407.html"
-        },
-        {
-          "label": "Line 07 floor plan",
-          "href": "assets/aria-reserve-3407/line-07.png"
-        },
-        {
-          "label": "Residence video",
-          "href": "aria-reserve-3407.html#unit-video"
-        }
-      ]
-    },
-    {
-      "name": "One Thousand Museum 3901",
-      "alsoCalled": [
-        "3901",
-        "1000 Museum 3901",
-        "1000 Biscayne Blvd 3901"
-      ],
-      "development": "One Thousand Museum",
-      "area": "Downtown Miami",
-      "operation": "for sale",
-      "page": "one-thousand-museum-3901.html",
-      "facts": [
-        "Address published on the residence page: 1000 Biscayne Blvd, 3901, Miami, FL 33132.",
-        "Floor 39 of 62. 4 bedrooms and 5 full bathrooms.",
-        "Listed interior area 4,635 sq ft (the MLS record shows 4,600 sq ft). 3 parking spaces: 1 assigned and 2 valet.",
-        "Published list price: US$6,999,999.",
-        "Published monthly HOA fee: US$9,500. Published property tax: US$122,250 (2025).",
-        "Listed terms on the page: cash, conventional or FHA. Sale condition: as-is, unfurnished. Association approval is required.",
-        "The deep covered terrace and the Biscayne Bay, Port of Miami and skyline views are features of this residence. Furnished images on the page are virtual staging.",
-        "Building amenities, not private features of 3901: Sun & Swim Terrace with pools and cabanas, fitness and wellness center, spa with sauna and steam, sky lounge with private dining and theater, concierge, valet and doorman. The tower was designed by Zaha Hadid Architects.",
-        "Building facts published by Zaha Hadid Architects: 709 ft (216 m) tall, 62 levels, 83 residences (4 townhouses, 70 half-floor, 8 full-floor, 1 penthouse), 260 parking spaces, gross area 911,027 sq ft, 2012–2020. Awards include CTBUH Award of Excellence 2020 (Best Tall Building 200–299 m and Structural Engineering), WAN Awards 'Residential' Gold 2021 and The Plan Awards 'Housing' Winner 2021.",
-        "Residence 3901 floor plan (approximate): living room 28′5″ × 17′4″, dining room 35′4″ × 18′4″, kitchen 16′6″ × 20′11″, family room 26′9″ × 20′11″, primary bedroom 34′10″ × 17′9″ with a 19′2″ × 12′6″ bath and 14′9″ × 20′1″ closet, bedrooms of 27′1″ × 13′1″, 25′4″ × 12′10″ and 20′8″ × 13′1″ with their own baths, laundry 16′7″ × 13′10″, two balconies.",
-        "A developer plan for the half-floor residences on levels 34–42 is also published; it shows 4,720 sq ft A/C plus 730 sq ft of terraces. The MLS lists 4,635 sq ft of interior area for 3901."
-      ],
-      "materials": [
-        {
-          "label": "3901",
-          "href": "one-thousand-museum-3901.html"
-        },
-        {
-          "label": "Floor plan (PDF)",
-          "href": "assets/one-thousand-museum-3901/floor-plan.pdf"
-        },
-        {
-          "label": "Developer half-floor plan (PDF)",
-          "href": "assets/one-thousand-museum-3901/floor-plan-developer.pdf"
-        },
-        {
-          "label": "Video tour",
-          "href": "https://youtu.be/HnMIUGZo1A0"
-        },
-        {
-          "label": "Photo gallery",
-          "href": "one-thousand-museum-3901.html#unit-gallery"
-        },
-        {
-          "label": "360° virtual tour",
-          "href": "https://www.homes.com/property/1000-biscayne-blvd-miami-fl-unit-3901/pn2gr78ywj8p1/?dk=bfxe2866213w8"
-        },
-        {
-          "label": "Architecture and awards",
-          "href": "one-thousand-museum-3901.html#building-architecture"
-        }
-      ]
+     "topic": {
+      "en": "Choosing a building",
+      "es": "Cómo elegir edificio"
+     },
+     "text": {
+      "en": "Beyond the residence itself, pay attention to the entrance, parking, package handling and how far you walk to daily errands. Where possible, look at recent sales in the same building and weigh bay, city and interior views separately.",
+      "es": "Además de la residencia, fíjate en la entrada, el estacionamiento, la recepción de paquetes y la distancia a pie hasta tus compras diarias. Cuando sea posible, revisa ventas recientes en el mismo edificio y valora por separado las vistas a la bahía, a la ciudad y al interior."
+     }
     }
-  ],
-  "links": [
-    "index.html",
-    "index.html#inicio",
-    "index.html#catalogo",
-    "index.html#listings",
-    "index.html#explorar",
-    "index.html#contacto",
-    "aria-reserve-3002.html",
-    "aria-reserve-3002.html#unit-gallery",
-    "aria-reserve.html",
-    "aria-reserve.html#unidades",
-    "aria-reserve-2204.html",
-    "aria-reserve-3301.html",
-    "ora-by-casa-tua.html",
-    "baccarat-residences.html",
-    "okan-tower.html",
-    "brickell-flatiron.html",
-    "brickell-flatiron.html#amenidades",
-    "brickell-flatiron-ph5503.html",
-    "assets/projects/aria-reserve-brochure.pdf",
-    "assets/aria-3002-reference/3002-floor-plan.jpg",
-    "assets/aria-3002-reference/3002-floor-3d.jpg",
-    "assets/aria-reserve-3301/line-01.pdf",
-    "assets/aria-reserve-3301/line-01-3d.jpg",
-    "assets/brickell-flatiron-ph5503/floor-plan.pdf",
-    "assets/projects/brickell-flatiron-ph5503-flyer-a.pdf",
-    "assets/projects/brickell-flatiron-ph5503-flyer-b.pdf",
-    "https://youtu.be/3Fhm_6sTRwo",
-    "https://youtu.be/IfYBsY1JIGI",
-    "https://my.matterport.com/show/?m=CGPfwyiUks2",
-    "https://ariareserve.com/",
-    "https://ariareserve.com/amenities/",
-    "https://orabycasatua.com/",
-    "https://baccaratresidences.miami/",
-    "https://www.okantowermiami.com/",
-    "https://cmcgroupmiami.com/projects/brickell-flatiron.html",
-    "https://ariasales.com/wp-content/uploads/2025/05/Aria-Reserve-South-Tower-Floor-Plans.pdf",
-    "https://wa.me/13059020139",
-    "https://www.instagram.com/erikdavid_lifestyle/",
-    "mailto:Erik@Parsiani.com",
-    "tel:+13059020139",
-    "aria-reserve-3407.html",
-    "aria-reserve-3407.html#unit-video",
-    "assets/aria-reserve-3407/line-07.png",
-    "neighborhoods-edgewater.html",
-    "neighborhoods-brickell.html",
-    "neighborhoods-downtown-miami.html",
-    "neighborhoods-miami-beach.html",
-    "neighborhoods-design-district.html",
-    "neighborhoods-edgewater.html#local-data",
-    "neighborhoods-brickell.html#local-data",
-    "neighborhoods-downtown-miami.html#local-data",
-    "neighborhoods-miami-beach.html#local-data",
-    "one-thousand-museum-3901.html",
-    "one-thousand-museum-3901.html#unit-gallery",
-    "https://www.homes.com/property/1000-biscayne-blvd-miami-fl-unit-3901/pn2gr78ywj8p1/?dk=bfxe2866213w8",
-    "https://youtu.be/HnMIUGZo1A0",
-    "one-thousand-museum-3901.html#building-architecture",
-    "assets/one-thousand-museum-3901/floor-plan.pdf",
-    "assets/one-thousand-museum-3901/floor-plan-developer.pdf",
-    "one-thousand-museum.html",
-    "one-thousand-museum.html#amenidades",
-    "one-thousand-museum.html#unidades"
-  ]
+   ],
+   "schools": [
+    {
+     "name": "Booker T. Washington Senior High",
+     "type": "Public",
+     "grades": "9–12",
+     "reportedRating": "1"
+    },
+    {
+     "name": "Chapman Partnership Early Childhood Center N",
+     "type": "Public",
+     "grades": "PK",
+     "reportedRating": "—"
+    },
+    {
+     "name": "College And Careers",
+     "type": "Public",
+     "grades": "9–12",
+     "reportedRating": "—"
+    },
+    {
+     "name": "Downtown Miami Charter School",
+     "type": "Public",
+     "grades": "K–5",
+     "reportedRating": "1"
+    },
+    {
+     "name": "Frederick R. Douglass Elementary",
+     "type": "Public",
+     "grades": "PK–5",
+     "reportedRating": "—"
+    },
+    {
+     "name": "Graduation Alliance13",
+     "type": "Public",
+     "grades": "9–12",
+     "reportedRating": "—"
+    },
+    {
+     "name": "I Preparatory Academy",
+     "type": "Public",
+     "grades": "PK–12",
+     "reportedRating": "5"
+    },
+    {
+     "name": "Jose De Diego Middle School",
+     "type": "Public",
+     "grades": "6–8",
+     "reportedRating": "—"
+    },
+    {
+     "name": "KIPP Miami-North Miami",
+     "type": "Public",
+     "grades": "—",
+     "reportedRating": "—"
+    },
+    {
+     "name": "Law Enforcement Officers Memorial High School",
+     "type": "Public",
+     "grades": "9–12",
+     "reportedRating": "3"
+    },
+    {
+     "name": "Mater Academy At Hialeah Park",
+     "type": "Public",
+     "grades": "—",
+     "reportedRating": "—"
+    },
+    {
+     "name": "Mater Academy At Liberty Square",
+     "type": "Public",
+     "grades": "—",
+     "reportedRating": "—"
+    },
+    {
+     "name": "Mater Academy Sole",
+     "type": "Public",
+     "grades": "—",
+     "reportedRating": "—"
+    },
+    {
+     "name": "Mater East Preparatory",
+     "type": "Public",
+     "grades": "—",
+     "reportedRating": "—"
+    },
+    {
+     "name": "Mater Lakes Collegiate Academy High School",
+     "type": "Public",
+     "grades": "9–12",
+     "reportedRating": "2"
+    },
+    {
+     "name": "Mater Lakes Collegiate Academy Middle School",
+     "type": "Public",
+     "grades": "6–8",
+     "reportedRating": "3"
+    },
+    {
+     "name": "Mater Preparatory Academy Miller",
+     "type": "Public",
+     "grades": "—",
+     "reportedRating": "—"
+    },
+    {
+     "name": "Mater Preparatory Miller High School",
+     "type": "Public",
+     "grades": "—",
+     "reportedRating": "—"
+    },
+    {
+     "name": "Miami Technical At Mater Innovation Academy",
+     "type": "Public",
+     "grades": "9–12",
+     "reportedRating": "3"
+    },
+    {
+     "name": "Miami-Dade Online Academy- Virtual Instruction Program",
+     "type": "Public",
+     "grades": "K–12",
+     "reportedRating": "5"
+    },
+    {
+     "name": "New World School Of The Arts",
+     "type": "Public",
+     "grades": "9–12",
+     "reportedRating": "5"
+    },
+    {
+     "name": "Phyllis Wheatley Elementary School",
+     "type": "Public",
+     "grades": "PK–5",
+     "reportedRating": "—"
+    },
+    {
+     "name": "Somerset Lakeside High School",
+     "type": "Public",
+     "grades": "9–12",
+     "reportedRating": "—"
+    }
+   ],
+   "schoolsNote": "Published directory from a reference guide. It does not confirm school assignment, enrollment eligibility, availability or daycare services. Assignment depends on the exact address: https://gisweb.miamidade.gov/communityservices/?ShowWhat=district",
+   "schoolsPage": "neighborhoods-downtown-miami.html#local-data"
+  },
+  {
+   "name": "Miami Beach",
+   "publishedDescription": "Playa, arquitectura Art Déco y una identidad propia junto al Atlántico.",
+   "page": "neighborhoods-miami-beach.html",
+   "publishedSnapshot": {
+    "Population": "82,031",
+    "Median age": "42.9",
+    "Residents per square mile": "10,664",
+    "Average individual income": "US$75,054",
+    "Walking": "61/100",
+    "Biking": "51/100"
+   },
+   "snapshotSource": "Demographics: U.S. Census Bureau. Mobility: Walk Score. Site snapshot; no live data.",
+   "snapshotPage": "neighborhoods-miami-beach.html#local-data",
+   "guide": [
+    {
+     "topic": {
+      "en": "An island between ocean and bay",
+      "es": "Una isla entre el océano y la bahía"
+     },
+     "text": {
+      "en": "Miami Beach lies between the Atlantic and Biscayne Bay, linked to the mainland by a series of causeways. South Beach is known for the architecture around Ocean Drive, while Mid-Beach and North Beach each offer their own blend of hotels, residential streets and oceanfront buildings.",
+      "es": "Miami Beach se ubica entre el Atlántico y Biscayne Bay, unida al continente por varias calzadas. South Beach es conocida por la arquitectura en torno a Ocean Drive, mientras que Mid-Beach y North Beach ofrecen cada una su propia mezcla de hoteles, calles residenciales y edificios frente al mar."
+     }
+    },
+    {
+     "topic": {
+      "en": "Three areas, three paces",
+      "es": "Tres zonas, tres ritmos"
+     },
+     "text": {
+      "en": "South Beach pairs Ocean Drive and its Art Deco streets with lively, crowded public spaces. Mid-Beach and North Beach feel different, with their own combination of waterfront towers, beach access and neighborhood streets.",
+      "es": "South Beach combina Ocean Drive y sus calles Art Déco con espacios públicos animados y concurridos. Mid-Beach y North Beach se sienten distintos, con su propia combinación de torres frente al agua, acceso a la playa y calles de barrio."
+     }
+    },
+    {
+     "topic": {
+      "en": "Three areas, three paces",
+      "es": "Tres zonas, tres ritmos"
+     },
+     "text": {
+      "en": "On the ocean side you’re close to the sand and facing the sunrise; on the bay side, the view looks back toward the mainland. If you’ll cross to Miami often, drive the causeway at your usual commuting times.",
+      "es": "Del lado del océano estás cerca de la arena y de frente al amanecer; del lado de la bahía, la vista mira hacia el continente. Si vas a cruzar a Miami con frecuencia, recorre la calzada en tus horarios habituales."
+     }
+    },
+    {
+     "topic": {
+      "en": "Looking beyond the price",
+      "es": "Más allá del precio"
+     },
+     "text": {
+      "en": "Options range from oceanfront condominiums to inland homes and small buildings. In older properties, the asking price is only part of the picture: building condition and shared costs can vary widely.",
+      "es": "La oferta va de condominios frente al mar a casas tierra adentro y edificios pequeños. En las propiedades más antiguas, el precio es solo una parte de la historia: el estado del edificio y los gastos compartidos pueden variar mucho."
+     }
+    },
+    {
+     "topic": {
+      "en": "Looking beyond the price",
+      "es": "Más allá del precio"
+     },
+     "text": {
+      "en": "Review the building’s maintenance record and any special assessments alongside the price. Request the association documents, insurance information and rental rules before comparing a home for your own use with one you plan to rent out.",
+      "es": "Revisa el historial de mantenimiento del edificio y las derramas especiales junto con el precio. Pide los documentos de la asociación, la información del seguro y las reglas de alquiler antes de comparar una vivienda para uso propio con una que piensas rentar."
+     }
+    }
+   ],
+   "schools": [
+    {
+     "name": "Biscayne Beach Elementary School",
+     "type": "Public",
+     "grades": "PK–5",
+     "reportedRating": "2"
+    },
+    {
+     "name": "Casa Dei Bambini Montessori School",
+     "type": "Private",
+     "grades": "—",
+     "reportedRating": "—"
+    },
+    {
+     "name": "Gan Katan",
+     "type": "Private",
+     "grades": "PK–6",
+     "reportedRating": "—"
+    },
+    {
+     "name": "Happy Kids Private School",
+     "type": "Private",
+     "grades": "K–2",
+     "reportedRating": "—"
+    },
+    {
+     "name": "Kid's Choice Learning Center",
+     "type": "Private",
+     "grades": "PK–1",
+     "reportedRating": "—"
+    },
+    {
+     "name": "Kinderland4kidz LLC",
+     "type": "Private",
+     "grades": "K",
+     "reportedRating": "—"
+    },
+    {
+     "name": "Klurman Mesivta High School",
+     "type": "Private",
+     "grades": "7–11",
+     "reportedRating": "—"
+    },
+    {
+     "name": "Le Petit Papillon Montessori School",
+     "type": "Private",
+     "grades": "PK–5",
+     "reportedRating": "—"
+    },
+    {
+     "name": "Lehrman Community Day School",
+     "type": "Private",
+     "grades": "PK–5",
+     "reportedRating": "—"
+    },
+    {
+     "name": "Mater Academy (Miami Beach)",
+     "type": "Public",
+     "grades": "K–8",
+     "reportedRating": "3"
+    },
+    {
+     "name": "Mater Academy At Mount Sinai",
+     "type": "Public",
+     "grades": "K–5",
+     "reportedRating": "4"
+    },
+    {
+     "name": "Mechina Of South Florida",
+     "type": "Private",
+     "grades": "9–12",
+     "reportedRating": "—"
+    },
+    {
+     "name": "Mesifta Of Greater Miami",
+     "type": "Private",
+     "grades": "9–12",
+     "reportedRating": "—"
+    },
+    {
+     "name": "Miami Beach Feinberg/Fisher K-8",
+     "type": "Public",
+     "grades": "PK–8",
+     "reportedRating": "1"
+    },
+    {
+     "name": "Miami Beach Nautilus Middle School",
+     "type": "Public",
+     "grades": "6–8",
+     "reportedRating": "2"
+    },
+    {
+     "name": "Miami Beach Senior High School",
+     "type": "Public",
+     "grades": "9–12",
+     "reportedRating": "3"
+    },
+    {
+     "name": "Miami Beach South Pointe Elementary School",
+     "type": "Public",
+     "grades": "PK–5",
+     "reportedRating": "4"
+    },
+    {
+     "name": "Montessori Academy At St John's",
+     "type": "Private",
+     "grades": "PK–5",
+     "reportedRating": "—"
+    },
+    {
+     "name": "North Beach Elementary School",
+     "type": "Public",
+     "grades": "PK–5",
+     "reportedRating": "5"
+    },
+    {
+     "name": "Rasg Hebrew Academy",
+     "type": "Private",
+     "grades": "PK–12",
+     "reportedRating": "—"
+    },
+    {
+     "name": "St Patrick School",
+     "type": "Private",
+     "grades": "K–8",
+     "reportedRating": "—"
+    },
+    {
+     "name": "Stars Learning Center",
+     "type": "Private",
+     "grades": "K–2",
+     "reportedRating": "—"
+    },
+    {
+     "name": "Stars Learning Day Care Center",
+     "type": "Private",
+     "grades": "PK–1",
+     "reportedRating": "—"
+    },
+    {
+     "name": "Temple Beth Sholom Innovative School",
+     "type": "Private",
+     "grades": "PK–1",
+     "reportedRating": "—"
+    },
+    {
+     "name": "Temple Beth Sholom Innovative School",
+     "type": "Private",
+     "grades": "PK–4",
+     "reportedRating": "—"
+    },
+    {
+     "name": "Treasure Island Elementary School",
+     "type": "Public",
+     "grades": "PK–5",
+     "reportedRating": "3"
+    },
+    {
+     "name": "Tree Of Knowledge",
+     "type": "Private",
+     "grades": "7–12",
+     "reportedRating": "—"
+    },
+    {
+     "name": "Tree Of Knowledge Learning Academy",
+     "type": "Private",
+     "grades": "4–12",
+     "reportedRating": "—"
+    },
+    {
+     "name": "Tree Of Knowledge Learning Academy",
+     "type": "Private",
+     "grades": "9–12",
+     "reportedRating": "—"
+    }
+   ],
+   "schoolsNote": "Published directory from a reference guide. It does not confirm school assignment, enrollment eligibility, availability or daycare services. Assignment depends on the exact address: https://gisweb.miamidade.gov/communityservices/?ShowWhat=district",
+   "schoolsPage": "neighborhoods-miami-beach.html#local-data"
+  },
+  {
+   "name": "Design District",
+   "publishedDescription": "Arte, diseño y arquitectura se encuentran en un barrio con carácter creativo.",
+   "page": "neighborhoods-design-district.html",
+   "guide": [
+    {
+     "topic": {
+      "en": "Art, design and architecture",
+      "es": "Arte, diseño y arquitectura"
+     },
+     "text": {
+      "en": "North of Midtown and west of Biscayne Boulevard, the Design District packs contemporary art, standout architecture, luxury boutiques and restaurants into a few walkable blocks. Toward Buena Vista, the storefronts quickly give way to quieter, low-rise residential streets.",
+      "es": "Al norte de Midtown y al oeste de Biscayne Boulevard, el Design District concentra arte contemporáneo, arquitectura de autor, boutiques de lujo y restaurantes en unas pocas cuadras caminables. Hacia Buena Vista, los escaparates dan paso rápidamente a calles residenciales más tranquilas y de baja altura."
+     }
+    },
+    {
+     "topic": {
+      "en": "A neighborhood to explore on foot",
+      "es": "Un barrio para recorrer a pie"
+     },
+     "text": {
+      "en": "In a few minutes you can go from ICA Miami to the sculptural façades of the Museum Garage and the Fly’s Eye Dome in Palm Court. Here, the buildings and public spaces draw people in as much as the shops do.",
+      "es": "En pocos minutos puedes ir del ICA Miami a las fachadas escultóricas del Museum Garage y al Fly’s Eye Dome en Palm Court. Aquí, los edificios y los espacios públicos atraen tanto como las propias tiendas."
+     }
+    },
+    {
+     "topic": {
+      "en": "A neighborhood to explore on foot",
+      "es": "Un barrio para recorrer a pie"
+     },
+     "text": {
+      "en": "Galleries, design showrooms and restaurants cluster within a handful of blocks. Step a little farther into Buena Vista and the setting turns noticeably more residential.",
+      "es": "Galerías, showrooms de diseño y restaurantes se agrupan en unas pocas cuadras. Basta adentrarse un poco en Buena Vista para que el entorno se vuelva claramente residencial."
+     }
+    },
+    {
+     "topic": {
+      "en": "Condos and houses, compared separately",
+      "es": "Condominios y casas, por separado"
+     },
+     "text": {
+      "en": "Condominiums near Biscayne Boulevard and houses on the surrounding streets answer different needs. Compare each property type on its own and keep in mind how few transactions sit behind the district’s averages.",
+      "es": "Los condominios cerca de Biscayne Boulevard y las casas de las calles vecinas responden a necesidades distintas. Compara cada tipo de propiedad por separado y ten en cuenta las pocas transacciones que hay detrás de los promedios del distrito."
+     }
+    },
+    {
+     "topic": {
+      "en": "Condos and houses, compared separately",
+      "es": "Condominios y casas, por separado"
+     },
+     "text": {
+      "en": "Confirm the exact address and walk the route into the district yourself. Because relatively few sales are recorded here, a single closing can move the average noticeably.",
+      "es": "Confirma la dirección exacta y haz tú mismo el recorrido a pie hasta el distrito. Como aquí se registran relativamente pocas ventas, un solo cierre puede mover el promedio de forma notable."
+     }
+    },
+    {
+     "topic": {
+      "en": "Overview",
+      "es": "Descripción general"
+     },
+     "text": {
+      "en": "Comparable demographics and mobility scores for the Design District were not available in the reference series.",
+      "es": "La serie de referencia no ofrece cifras comparables de demografía y movilidad para Design District."
+     }
+    }
+   ],
+   "schools": [
+    {
+     "name": "Design and Architecture Senior High (DASH)",
+     "note": "Public magnet program, grades 9–12."
+    }
+   ],
+   "schoolsNote": "Published directory from a reference guide. It does not confirm school assignment, enrollment eligibility, availability or daycare services. Assignment depends on the exact address: https://gisweb.miamidade.gov/communityservices/?ShowWhat=district",
+   "schoolsPage": "neighborhoods-design-district.html#local-data"
+  }
+ ],
+ "developments": [
+  {
+   "name": "Aria Reserve",
+   "area": "Edgewater",
+   "address": "725 NE 24th Street, Miami",
+   "page": "aria-reserve.html",
+   "listingsPage": "aria-reserve.html#unidades",
+   "summary": "Two glass towers beside gardens and a bayfront promenade on Biscayne Bay. Erik is part of the sales team.",
+   "publishedFacts": [
+    "Brochure height described as 62 stories.",
+    "547 linear feet of bay frontage.",
+    "Developer: Melo Group. Architecture: Arquitectonica. Interiors: MORADA Haute Design. Landscape: ARQ GEO.",
+    "Lobby services described in the brochure: valet, 24-hour front desk and concierge.",
+    "Bay Level is a building amenity level: waterfront walk, kayak and paddleboard dock, restaurant and café, lounge pool, sun deck, whirlpool spa, meditation garden, observatory and dog park.",
+    "Skylobby is a building amenity level: business center, meeting rooms, flexible offices, coworking, coffee station, adult lounge with a bayfront terrace, private elevator and foyer, and wine storage.",
+    "Garden Level is a building amenity level: semi-Olympic pool, whirlpool, splash pad, playground, mini golf, theater, party room with kitchen and terrace, BBQ areas, children’s and teens’ rooms, and a wine lounge.",
+    "Fitness and spa, also building amenities: gym with an outdoor exercise area, tennis, padel and basketball courts, yoga lounge, meditation garden, massage rooms, sauna and steam room.",
+    "Brochure floor ranges: panoramic residences floors 3–56, Skyview Villas floors 47–56, penthouses floors 57–59, Penthouse Mansions floors 60–62.",
+    "Conflict: the homepage says 1–4 bedrooms according to Erik’s site, while the project brochure describes residences of one to five bedrooms from 1,028 to over 3,000 sq ft. Say that the two published sources differ and that sizes vary by residence.",
+    "The brochure contains historical pricing and delivery references. Do not state them as current terms."
+   ],
+   "materials": [
+    {
+     "label": "Aria Reserve brochure (PDF)",
+     "href": "assets/projects/aria-reserve-brochure.pdf"
+    },
+    {
+     "label": "Aria Reserve project video",
+     "href": "https://youtu.be/3Fhm_6sTRwo"
+    },
+    {
+     "label": "Official Aria Reserve site",
+     "href": "https://ariareserve.com/"
+    },
+    {
+     "label": "Official amenities",
+     "href": "https://ariareserve.com/amenities/"
+    }
+   ]
+  },
+  {
+   "name": "ORA by Casa Tua",
+   "area": "Brickell",
+   "page": "ora-by-casa-tua.html",
+   "summary": "Casa Tua’s residential concept in Brickell, combining nature, design and shared spaces. The official site describes residences designed by m2atelier. No individual residence is published on this website.",
+   "officialSite": "https://orabycasatua.com/"
+  },
+  {
+   "name": "Baccarat Residences",
+   "area": "Brickell",
+   "page": "baccarat-residences.html",
+   "summary": "A branded residential concept where the Miami River meets Biscayne Bay. The project site presents architecture by Arquitectonica and interiors by Meyer Davis, curated by Baccarat. No individual residence is published on this website.",
+   "officialSite": "https://baccaratresidences.miami/"
+  },
+  {
+   "name": "Okan Tower",
+   "area": "Downtown",
+   "page": "okan-tower.html",
+   "summary": "A mixed-use tower with a curved glass silhouette in Downtown Miami, combining residences and hospitality. No individual residence is published on this website.",
+   "officialSite": "https://www.okantowermiami.com/"
+  },
+  {
+   "name": "Brickell Flatiron",
+   "area": "Brickell",
+   "address": "1000 Brickell Plaza, Miami",
+   "page": "brickell-flatiron.html",
+   "amenitiesPage": "brickell-flatiron.html#amenidades",
+   "summary": "A 64-story residential tower in Miami’s financial district, completed in 2019, with 527 residences. Luis Revuelta designed the curved façade and elliptical terraces. Massimo Iosa Ghini led the interior architecture. Developer: CMC Group.",
+   "buildingAmenities": "The project page describes building amenities, including a 64th-floor rooftop with a panoramic pool, cabanas, daybeds and views of Biscayne Bay and the skyline. Those are amenities of the building, not features of an individual residence.",
+   "officialSite": "https://cmcgroupmiami.com/projects/brickell-flatiron.html"
+  },
+  {
+   "name": "One Thousand Museum",
+   "area": "Downtown",
+   "page": "one-thousand-museum.html",
+   "summary": "A 62-story residential tower by Zaha Hadid Architects at 1000 Biscayne Blvd, facing Museum Park: 709 ft (216 m), 83 residences (4 townhouses, 70 half-floor, 8 full-floor, 1 penthouse), 260 parking spaces, completed 2019. Concrete exoskeleton; amenities include an aquatic center, sky lounge with private dining and theater, spa, fitness center and the Sun & Swim Terrace with pools and cabanas. Awards include two CTBUH Awards of Excellence (2020). Residence 3901 is published on this website: one-thousand-museum-3901.html.",
+   "officialSite": "https://1000museum.com/"
+  }
+ ],
+ "residences": [
+  {
+   "name": "Aria Reserve 3002 A",
+   "alsoCalled": [
+    "3002A",
+    "3002 A",
+    "Residence 3002 A"
+   ],
+   "development": "Aria Reserve",
+   "area": "Edgewater",
+   "operation": "for sale",
+   "page": "aria-reserve-3002.html",
+   "facts": [
+    "North Tower, floor 30, line 02A Special.",
+    "3 bedrooms plus an office, 3½ bathrooms.",
+    "Air-conditioned interior 2,390 sq ft · 222 m². Terrace 334 sq ft · 31 m². Total area 2,724 sq ft · 253 m².",
+    "The listing describes a double-width living and dining room with floor-to-ceiling windows and direct Biscayne Bay views.",
+    "Conflict: one passage says the living and dining room is 26 × 30 ft, and another says the 02A social space is approximately 26 × 31 ft. Quote both published figures and do not choose one.",
+    "The listing says the 02A Special collection comprises 29 residences. Do not turn that into a claim that only a few remain.",
+    "Appliances are described as included according to the listing.",
+    "The page describes a purchase by contract assignment and says the deposit breakdown must be confirmed with Erik. Do not invent the assignment amount or the balance due.",
+    "Delivery and availability statements on the source are inconsistent. Do not state a delivery date.",
+    "Published prices conflict and must both be named: the listing card and the sale-price line show US$2,950,000, and another line on the same residence page labels US$3,290,000 as a historical asking price. Identify each label and refer the visitor to Erik to confirm which figure is current and whether the residence is available."
+   ],
+   "materials": [
+    {
+     "label": "Residence 3002 A",
+     "href": "aria-reserve-3002.html"
+    },
+    {
+     "label": "Floor plan",
+     "href": "assets/aria-3002-reference/3002-floor-plan.jpg"
+    },
+    {
+     "label": "3D floor plan",
+     "href": "assets/aria-3002-reference/3002-floor-3d.jpg"
+    },
+    {
+     "label": "Gallery",
+     "href": "aria-reserve-3002.html#unit-gallery"
+    },
+    {
+     "label": "360° virtual tour",
+     "href": "https://my.matterport.com/show/?m=CGPfwyiUks2"
+    }
+   ]
+  },
+  {
+   "name": "Aria Reserve 2204",
+   "development": "Aria Reserve",
+   "area": "Edgewater",
+   "operation": "for rent",
+   "page": "aria-reserve-2204.html",
+   "facts": [
+    "South Tower, floor 22, line 04.",
+    "1 bedroom plus an office, 2 bathrooms.",
+    "Total area 1,235 sq ft · 114 m². Terrace 198 sq ft · 18 m² according to the floor plan.",
+    "No monthly rent is published. The page says to check the rent with Erik.",
+    "Deposit, move-in fees, lease term and availability are marked as not yet confirmed. Do not invent them. The lease-terms paragraphs are placeholder copy and are not facts."
+   ],
+   "materials": [
+    {
+     "label": "Residence 2204",
+     "href": "aria-reserve-2204.html"
+    },
+    {
+     "label": "South Tower floor plans (PDF)",
+     "href": "https://ariasales.com/wp-content/uploads/2025/05/Aria-Reserve-South-Tower-Floor-Plans.pdf"
+    }
+   ]
+  },
+  {
+   "name": "Aria Reserve 3301",
+   "development": "Aria Reserve",
+   "area": "Edgewater",
+   "operation": "for sale",
+   "page": "aria-reserve-3301.html",
+   "facts": [
+    "North Tower, floor 33, Line 01. 4 bedrooms plus office and staff room; 5½ bathrooms.",
+    "Confirmed asking price US$3,700,000, MLS A12118739.",
+    "MLS areas: interior 2,996 sq ft; terrace 446 sq ft; total 3,442 sq ft. Generic Line 01 plans show different areas.",
+    "Two assigned parking spaces plus valet. Monthly HOA US$3,295.",
+    "Central cooling and heating; tile floors; pets allowed; 30-day minimum rentals, up to four per year."
+   ],
+   "materials": [
+    {
+     "label": "Residence 3301",
+     "href": "aria-reserve-3301.html"
+    },
+    {
+     "label": "Line 01 floor plan (PDF)",
+     "href": "assets/aria-reserve-3301/line-01.pdf"
+    },
+    {
+     "label": "Line 01 3D floor plan",
+     "href": "assets/aria-reserve-3301/line-01-3d.jpg"
+    }
+   ]
+  },
+  {
+   "name": "Brickell Flatiron PH5503",
+   "alsoCalled": [
+    "PH5503"
+   ],
+   "development": "Brickell Flatiron",
+   "area": "Brickell",
+   "operation": "for sale",
+   "page": "brickell-flatiron-ph5503.html",
+   "facts": [
+    "Address published on the residence page: 1000 Brickell Plaza, Miami, FL 33131.",
+    "Floor 55. 3 bedrooms, 3 full bathrooms and 1 half bathroom.",
+    "Listed interior area 2,076 sq ft. 2 assigned parking spaces.",
+    "Published list price: US$2,800,000.",
+    "Published monthly HOA fee: US$3,165.58. The page says it includes operations, building insurance and reserves, water, sewer, trash, internet and cable, pool towel service and valet. Electricity is billed separately.",
+    "Published tax assessed value: US$2,283,876 (2025). This is an assessed value, not the asking price.",
+    "Listed terms on the page: cash, conventional or FHA. Sale condition: as-is.",
+    "The terrace and the city and bay views are described as features of this residence. The rooftop pool is on the 64th floor and is a building amenity, not a private feature of PH5503."
+   ],
+   "materials": [
+    {
+     "label": "PH5503",
+     "href": "brickell-flatiron-ph5503.html"
+    },
+    {
+     "label": "Floor plan (PDF)",
+     "href": "assets/brickell-flatiron-ph5503/floor-plan.pdf"
+    },
+    {
+     "label": "Video tour",
+     "href": "https://youtu.be/7B7xClCGWr0"
+    },
+    {
+     "label": "Flyer A (PDF)",
+     "href": "assets/projects/brickell-flatiron-ph5503-flyer-a.pdf"
+    },
+    {
+     "label": "Flyer B (PDF)",
+     "href": "assets/projects/brickell-flatiron-ph5503-flyer-b.pdf"
+    }
+   ]
+  },
+  {
+   "name": "Aria Reserve 3407",
+   "development": "Aria Reserve",
+   "area": "Edgewater",
+   "operation": "for sale",
+   "page": "aria-reserve-3407.html",
+   "facts": [
+    "South Tower, floor 34, Line 07. Four bedrooms plus office and staff room; 5½ bathrooms.",
+    "Asking price US$2,989,000. MLS A12122111.",
+    "Published areas follow the supplied Line 07 plan at the owner’s instruction: 2,584 sq ft interior, 300 sq ft terrace, 2,884 sq ft total. Matrix lists slightly different areas.",
+    "One parking space plus valet. Monthly HOA US$3,150.",
+    "Private elevator foyer; bay and ocean views; offered unfurnished. Central cooling and heating; tile floors.",
+    "30-day minimum lease, up to four leases per year. Private showings require 24 hours notice."
+   ],
+   "materials": [
+    {
+     "label": "Residence 3407",
+     "href": "aria-reserve-3407.html"
+    },
+    {
+     "label": "Line 07 floor plan",
+     "href": "assets/aria-reserve-3407/line-07.png"
+    },
+    {
+     "label": "Residence video",
+     "href": "aria-reserve-3407.html#unit-video"
+    }
+   ]
+  },
+  {
+   "name": "One Thousand Museum 3901",
+   "alsoCalled": [
+    "3901",
+    "1000 Museum 3901",
+    "1000 Biscayne Blvd 3901"
+   ],
+   "development": "One Thousand Museum",
+   "area": "Downtown Miami",
+   "operation": "for sale",
+   "page": "one-thousand-museum-3901.html",
+   "facts": [
+    "Address published on the residence page: 1000 Biscayne Blvd, 3901, Miami, FL 33132.",
+    "Floor 39 of 62. 4 bedrooms and 5 full bathrooms.",
+    "Listed interior area 4,635 sq ft (the MLS record shows 4,600 sq ft). 3 parking spaces: 1 assigned and 2 valet.",
+    "Published list price: US$6,999,999.",
+    "Published monthly HOA fee: US$9,500. Published property tax: US$122,250 (2025).",
+    "Listed terms on the page: cash, conventional or FHA. Sale condition: as-is, unfurnished. Association approval is required.",
+    "The deep covered terrace and the Biscayne Bay, Port of Miami and skyline views are features of this residence. Furnished images on the page are virtual staging.",
+    "Building amenities, not private features of 3901: Sun & Swim Terrace with pools and cabanas, fitness and wellness center, spa with sauna and steam, sky lounge with private dining and theater, concierge, valet and doorman. The tower was designed by Zaha Hadid Architects.",
+    "Building facts published by Zaha Hadid Architects: 709 ft (216 m) tall, 62 levels, 83 residences (4 townhouses, 70 half-floor, 8 full-floor, 1 penthouse), 260 parking spaces, gross area 911,027 sq ft, 2012–2020. Awards include CTBUH Award of Excellence 2020 (Best Tall Building 200–299 m and Structural Engineering), WAN Awards 'Residential' Gold 2021 and The Plan Awards 'Housing' Winner 2021.",
+    "Residence 3901 floor plan (approximate): living room 28′5″ × 17′4″, dining room 35′4″ × 18′4″, kitchen 16′6″ × 20′11″, family room 26′9″ × 20′11″, primary bedroom 34′10″ × 17′9″ with a 19′2″ × 12′6″ bath and 14′9″ × 20′1″ closet, bedrooms of 27′1″ × 13′1″, 25′4″ × 12′10″ and 20′8″ × 13′1″ with their own baths, laundry 16′7″ × 13′10″, two balconies.",
+    "A developer plan for the half-floor residences on levels 34–42 is also published; it shows 4,720 sq ft A/C plus 730 sq ft of terraces. The MLS lists 4,635 sq ft of interior area for 3901."
+   ],
+   "materials": [
+    {
+     "label": "3901",
+     "href": "one-thousand-museum-3901.html"
+    },
+    {
+     "label": "Floor plan (PDF)",
+     "href": "assets/one-thousand-museum-3901/floor-plan.pdf"
+    },
+    {
+     "label": "Developer half-floor plan (PDF)",
+     "href": "assets/one-thousand-museum-3901/floor-plan-developer.pdf"
+    },
+    {
+     "label": "Video tour",
+     "href": "https://youtu.be/HnMIUGZo1A0"
+    },
+    {
+     "label": "Photo gallery",
+     "href": "one-thousand-museum-3901.html#unit-gallery"
+    },
+    {
+     "label": "360° virtual tour",
+     "href": "https://www.homes.com/property/1000-biscayne-blvd-miami-fl-unit-3901/pn2gr78ywj8p1/?dk=bfxe2866213w8"
+    },
+    {
+     "label": "Architecture and awards",
+     "href": "one-thousand-museum-3901.html#building-architecture"
+    }
+   ]
+  }
+ ],
+ "links": [
+  "index.html",
+  "index.html#inicio",
+  "index.html#catalogo",
+  "index.html#listings",
+  "index.html#explorar",
+  "index.html#contacto",
+  "aria-reserve-3002.html",
+  "aria-reserve-3002.html#unit-gallery",
+  "aria-reserve.html",
+  "aria-reserve.html#unidades",
+  "aria-reserve-2204.html",
+  "aria-reserve-3301.html",
+  "ora-by-casa-tua.html",
+  "baccarat-residences.html",
+  "okan-tower.html",
+  "brickell-flatiron.html",
+  "brickell-flatiron.html#amenidades",
+  "brickell-flatiron-ph5503.html",
+  "assets/projects/aria-reserve-brochure.pdf",
+  "assets/aria-3002-reference/3002-floor-plan.jpg",
+  "assets/aria-3002-reference/3002-floor-3d.jpg",
+  "assets/aria-reserve-3301/line-01.pdf",
+  "assets/aria-reserve-3301/line-01-3d.jpg",
+  "assets/brickell-flatiron-ph5503/floor-plan.pdf",
+  "assets/projects/brickell-flatiron-ph5503-flyer-a.pdf",
+  "assets/projects/brickell-flatiron-ph5503-flyer-b.pdf",
+  "https://youtu.be/3Fhm_6sTRwo",
+  "https://youtu.be/IfYBsY1JIGI",
+  "https://my.matterport.com/show/?m=CGPfwyiUks2",
+  "https://ariareserve.com/",
+  "https://ariareserve.com/amenities/",
+  "https://orabycasatua.com/",
+  "https://baccaratresidences.miami/",
+  "https://www.okantowermiami.com/",
+  "https://cmcgroupmiami.com/projects/brickell-flatiron.html",
+  "https://ariasales.com/wp-content/uploads/2025/05/Aria-Reserve-South-Tower-Floor-Plans.pdf",
+  "https://wa.me/13059020139",
+  "https://www.instagram.com/erikdavid_lifestyle/",
+  "mailto:Erik@Parsiani.com",
+  "tel:+13059020139",
+  "aria-reserve-3407.html",
+  "aria-reserve-3407.html#unit-video",
+  "assets/aria-reserve-3407/line-07.png",
+  "neighborhoods-edgewater.html",
+  "neighborhoods-brickell.html",
+  "neighborhoods-downtown-miami.html",
+  "neighborhoods-miami-beach.html",
+  "neighborhoods-design-district.html",
+  "neighborhoods-edgewater.html#local-data",
+  "neighborhoods-brickell.html#local-data",
+  "neighborhoods-downtown-miami.html#local-data",
+  "neighborhoods-miami-beach.html#local-data",
+  "one-thousand-museum-3901.html",
+  "one-thousand-museum-3901.html#unit-gallery",
+  "https://www.homes.com/property/1000-biscayne-blvd-miami-fl-unit-3901/pn2gr78ywj8p1/?dk=bfxe2866213w8",
+  "https://youtu.be/HnMIUGZo1A0",
+  "one-thousand-museum-3901.html#building-architecture",
+  "assets/one-thousand-museum-3901/floor-plan.pdf",
+  "assets/one-thousand-museum-3901/floor-plan-developer.pdf",
+  "one-thousand-museum.html",
+  "one-thousand-museum.html#amenidades",
+  "one-thousand-museum.html#unidades"
+ ]
 }
