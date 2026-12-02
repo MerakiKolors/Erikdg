@@ -55,19 +55,20 @@
 
 /* Número con foto junto a cada reseña (estética original de los reviews) */
 .exp-slide{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:clamp(24px,4vw,64px)}
-.exp-number{font:700 clamp(240px,26vw,400px)/.78 Futura,sans-serif;letter-spacing:-.1em;padding-right:.08em;
+.exp-number{font:700 clamp(180px,19vw,290px)/.78 Futura,sans-serif;letter-spacing:-.06em;padding-right:.06em;
   background-image:linear-gradient(#0003,#0001),var(--story-photo);background-size:cover;background-position:center;
-  -webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-stroke:1px #ffffff14;
-  user-select:none;pointer-events:none;width:.74em;text-align:center}
+  -webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-stroke:.045em transparent;paint-order:stroke fill;
+  user-select:none;pointer-events:none;min-width:.62em;text-align:center}
 .exp-body{min-width:0}
 .exp-carousel.is-ready .exp-slide:not([hidden]){animation:exp-in .55s ease-out both}
 @keyframes exp-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){.exp-carousel.is-ready .exp-slide:not([hidden]){animation:none}}
-.exp-list .exp-number{font-size:clamp(150px,12vw,200px)}
+.exp-list .exp-number{font-size:clamp(120px,9.5vw,150px)}
+.exp-list .exp-slide{align-items:start}
 @media(max-width:760px){
   .exp-slide{grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:start}
-  .exp-number{font-size:clamp(120px,36vw,150px);margin-top:-6px}
-  .exp-list .exp-number{font-size:clamp(110px,32vw,140px)}
+  .exp-number{font-size:clamp(100px,28vw,120px);margin-top:-4px}
+  .exp-list .exp-number{font-size:clamp(96px,26vw,116px)}
 }
 
 /* Carrusel · flechas a los lados y reseña centrada (escritorio) */
