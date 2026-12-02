@@ -37,3 +37,12 @@
 footer a.footer-privacy{display:inline-block;width:auto;margin:18px 24px 0 0;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#C89733;text-decoration:none;border-bottom:1px solid transparent;transition:border-color .2s}
 footer a.footer-privacy:hover{border-bottom-color:#C89733}
 @media(max-width:760px){.footer-badges{gap:16px}.footer-zillow img{width:80px}}
+
+/* Crédito de diseño y desarrollo al pie */
+footer .footer-credit{flex-basis:100%;width:100%;margin:22px 0 0;font-size:12px;letter-spacing:.04em;color:#8c8c8c}
+footer .footer-credit a{color:#d9d9d9;text-decoration:none;border-bottom:1px solid #ffffff33;transition:color .2s,border-color .2s}
+footer .footer-credit a:hover{color:#fff;border-bottom-color:#C89733}
+footer .footer-credit{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+footer .footer-credit a.footer-credit-logo{border-bottom:0;line-height:0;opacity:.75;transition:opacity .2s}
+footer .footer-credit a.footer-credit-logo:hover{opacity:1}
+footer .footer-credit-logo img{display:block;height:15px;width:auto}
