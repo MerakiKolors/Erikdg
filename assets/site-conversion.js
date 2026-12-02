@@ -12,7 +12,21 @@
     return '';
   };
 
-  if (production && !navigator.globalPrivacyControl) {
+  // Medición y Pixel de Meta: solo con consentimiento ("Aceptar" en el aviso de cookies,
+  // assets/cookie-consent.js). Solo en producción y respetando Global Privacy Control.
+  // Meta Pixel: pega aquí el ID (solo números) desde Meta Events Manager. Vacío = no se carga.
+  const metaPixelId = '';
+  const metaEvents = {
+    listing_open: 'ViewContent',
+    contact_handoff: 'Contact',
+    viewing_request_handoff: 'Schedule'
+  };
+  let analyticsOn = false;
+  let metaOn = false;
+
+  function startTracking() {
+    if (analyticsOn || window.siteConsent !== 'accepted' || !production || navigator.globalPrivacyControl) return;
+    analyticsOn = true;
     window.va = window.va || function () {
       (window.vaq = window.vaq || []).push(arguments);
     };
@@ -26,39 +40,32 @@
     collector.defer = true;
     collector.src = '/_vercel/insights/script.js';
     document.head.append(collector);
-  }
 
-  // Meta Pixel. Pega aquí el ID (solo números) desde Meta Events Manager.
-  // Vacío = el Pixel no se carga. Solo corre en producción y respeta Global Privacy Control.
-  const metaPixelId = '';
-  const metaEnabled = production && !navigator.globalPrivacyControl && /^\d+$/.test(metaPixelId);
-  const metaEvents = {
-    listing_open: 'ViewContent',
-    contact_handoff: 'Contact',
-    viewing_request_handoff: 'Schedule'
-  };
-
-  if (metaEnabled) {
-    const fbq = window.fbq = function () {
-      fbq.callMethod ? fbq.callMethod.apply(fbq, arguments) : fbq.queue.push(arguments);
-    };
-    if (!window._fbq) window._fbq = fbq;
-    fbq.push = fbq;
-    fbq.loaded = true;
-    fbq.version = '2.0';
-    fbq.queue = [];
-    const pixel = document.createElement('script');
-    pixel.async = true;
-    pixel.src = 'https://connect.facebook.net/en_US/fbevents.js';
-    document.head.append(pixel);
-    fbq('init', metaPixelId);
-    fbq('track', 'PageView');
+    if (/^\d+$/.test(metaPixelId)) {
+      metaOn = true;
+      const fbq = window.fbq = function () {
+        fbq.callMethod ? fbq.callMethod.apply(fbq, arguments) : fbq.queue.push(arguments);
+      };
+      if (!window._fbq) window._fbq = fbq;
+      fbq.push = fbq;
+      fbq.loaded = true;
+      fbq.version = '2.0';
+      fbq.queue = [];
+      const pixel = document.createElement('script');
+      pixel.async = true;
+      pixel.src = 'https://connect.facebook.net/en_US/fbevents.js';
+      document.head.append(pixel);
+      fbq('init', metaPixelId);
+      fbq('track', 'PageView');
+    }
   }
+  startTracking();
+  document.addEventListener('site-consent', startTracking);
 
   function track(event, properties) {
     (window.dataLayer ||= []).push({ event, ...properties });
-    if (production && !navigator.globalPrivacyControl) window.va?.('event', { name: event, data: properties });
-    if (metaEnabled && metaEvents[event]) {
+    if (analyticsOn) window.va?.('event', { name: event, data: properties });
+    if (metaOn && metaEvents[event]) {
       const listing = properties?.listing;
       window.fbq('track', metaEvents[event], listing ? { content_ids: [listing], content_type: 'product' } : {});
     }
