@@ -122,3 +122,6 @@
 .exp-carousel.is-auto .exp-dot.is-timing::after{content:'';position:absolute;left:5px;top:50%;width:28px;height:4px;margin-top:-2px;border-radius:2px;background:#C89733;transform:scaleX(0);transform-origin:left;animation:exp-progress var(--exp-dur,9s) linear forwards}
 .exp-carousel.is-paused .exp-dot.is-timing::after{animation-play-state:paused}
 @keyframes exp-progress{to{transform:scaleX(1)}}
+/* Client Experiences: con un número impar de reseñas, la celda vacía queda negra (no el gris de la cuadrícula) */
+.exp-list::after{content:'';background:#000}
+@media(max-width:760px){.exp-list::after{display:none}}

@@ -32,9 +32,9 @@
 
   const style = document.createElement('style');
   style.textContent = `
-.cookie-box{position:fixed;left:24px;bottom:24px;z-index:60;width:min(440px,calc(100% - 48px));background:#111719;color:#fff;border:1px solid #ffffff26;box-shadow:0 18px 50px #0008;padding:22px 24px;font-size:14px;line-height:1.55}
+.cookie-box{position:fixed;left:24px;bottom:24px;z-index:60;width:min(440px,calc(100% - 48px));background:#000;color:#fff;border:1px solid #C8973366;box-shadow:0 18px 50px #0008;padding:22px 24px;font-size:14px;line-height:1.55}
 .cookie-box[hidden]{display:none}
-.cookie-box p{margin:0 0 16px;color:#d6d6d6}
+.cookie-box p{margin:0 0 16px;color:#fff}
 .cookie-box a{color:#C89733;text-decoration:none;border-bottom:1px solid #C8973366}
 .cookie-box a:hover{border-bottom-color:#C89733}
 .cookie-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
