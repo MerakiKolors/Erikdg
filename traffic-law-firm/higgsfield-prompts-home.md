@@ -1,72 +1,61 @@
-# The Traffic Law Firm — Home header · prompts para Higgsfield
+# The Traffic Law Firm — Home header · imagen de fondo + video (Higgsfield)
 
-Imagen base elegida: `img/hero-miami.jpg` (Brickell desde el causeway, de día).
-Objetivo: la misma escena pero **fotográfica y real**, sin el aspecto de render IA
-(edificios repetidos, agua plástica, nubes de “sticker”), y con el espacio vacío
-que pide cada composición.
+Orden de trabajo:
+1. Crear la **imagen de fondo** (paso 1).
+2. Con esa imagen como primer frame, crear el **video** (paso 2): nubes, autos y agua en movimiento.
 
-Modelo recomendado: **GPT Image 2.6** (edición con imagen de referencia, 4k, quality `high`).
-Alternativa más cinematográfica: **Cinema Studio Image 2.5** (21:9, 4k).
-Sube `img/hero-miami.jpg` como *image reference* en todos.
+Referencia: `img/hero-miami.jpg` (ya en la orientación correcta, igual que el mockup:
+skyline y causeway a la **izquierda**, cielo y bahía libres a la **derecha** para el logo y los textos).
 
 ---
 
-## 1 · Remaster de la imagen elegida (sirve para las 3 propuestas)
-Aspect ratio 16:9 · 4k · quality high
+## Paso 1 · Imagen de fondo
+
+- Modelo: **GPT Image 2.6** (o **Cinema Studio Image 2.5** si se busca un look más de cine)
+- Image reference: `img/hero-miami.jpg`
+- Aspect ratio: **16:9** · Resolución: **4k** · Quality: **high**
 
 ```
-Photorealistic remaster of the reference image. Real Miami, Florida: the Brickell
-skyline seen from the Rickenbacker Causeway on a clear late-morning day. Keep the
-same composition: curving causeway with palm trees on the lower left, a few cars
-driving toward the city, Biscayne Bay calm and turquoise, skyline across the middle.
-Make it look like a real photograph shot on a full-frame camera, 35mm lens, f/8,
-natural polarized sky with soft cumulus clouds, true-to-life glass reflections on
-the towers, real water texture with gentle ripples and sun glints, accurate scale
-of cars, lane markings and guardrails. No text, no logos, no people close up,
-no HDR halos, no oversaturation, no repeated buildings.
+Photorealistic photograph of Miami, Florida on a clear, sunny late morning.
+Keep the exact composition of the reference image: the Brickell skyline of glass
+towers on the LEFT side of the frame, and the Rickenbacker Causeway curving in from
+the lower-left corner toward the city, lined with palm trees, with a few cars
+driving on it in both directions. The RIGHT half of the frame is open: calm turquoise
+Biscayne Bay below and a deep blue sky with a few soft white cumulus clouds above,
+leaving clean empty space for a logo and text.
+
+Make it look like a real photo taken from a drone at about 60 meters, full-frame
+camera, 24mm lens, f/8, natural polarized sky, true-to-life reflections of the towers
+in the water, real water texture with small ripples and sun glints, realistic cars
+with correct scale, real lane markings, guardrails and street lamps on the bridge,
+natural light haze toward the horizon.
+
+No text, no logos, no watermarks, no people in close-up, no HDR halos,
+no oversaturated colors, no repeated or melted buildings.
 ```
 
-## 2 · Propuesta A — Marca centrada (cielo libre en el centro)
-Aspect ratio 21:9 · 4k
+Antes de pasar al video, revisar: autos con forma real, edificios sin repetir,
+carretera continua, y el lado derecho limpio (sin edificios altos ni nubes pesadas
+detrás de donde irá el logo).
+
+---
+
+## Paso 2 · Video (a partir de la imagen del paso 1)
+
+- Modelo de video *image-to-video* de Higgsfield (ej. Kling / Veo / Seedance, el que tenga mejor realismo en tu plan)
+- Primer frame: la imagen del paso 1
+- Duración: **8–10 s** · 16:9 · Cámara **fija** (así el video puede repetirse en loop y el texto encima no “baila”)
 
 ```
-Wide photorealistic panorama of Miami: Brickell skyline across Biscayne Bay on a
-bright clear day, the Rickenbacker Causeway curving in from the lower right with
-cars moving toward downtown. The skyline sits low, in the lower third of the frame,
-leaving a large clean area of soft blue sky in the upper center for a logo.
-Real photograph, 24mm lens, f/8, natural colors, gentle haze at the horizon,
-turquoise water with real reflections. No text, no logos.
+Locked-off camera, no camera movement. Same scene as the input image, real-time
+natural motion: cars drive smoothly along the causeway toward the city and away
+from it at a steady speed, the clouds drift slowly from left to right, the bay water
+ripples gently with moving sun glints, palm fronds sway slightly in the breeze.
+Photorealistic, daytime, consistent lighting, no cuts, no new objects appearing,
+no text.
 ```
 
-## 3 · Propuesta B — Panel dividido (la foto vive en la mitad derecha)
-Aspect ratio 4:5 · 4k
-
-```
-Vertical photorealistic photo of the Rickenbacker Causeway in Miami on a sunny day,
-shot from slightly above the road: the causeway curves from the bottom of the frame
-toward the Brickell skyline in the distance, palm trees along the bridge, two or
-three cars in motion with slight motion blur, turquoise Biscayne Bay on both sides,
-clear sky with a few cumulus clouds. Real photograph, 50mm lens, natural colors.
-No text, no logos.
-```
-
-## 4 · Propuesta C — Cinemática (carretera que lleva al titular)
-Aspect ratio 21:9 · 4k
-
-```
-Cinematic photorealistic wide shot, low angle from the edge of the Rickenbacker
-Causeway in Miami, late-morning sun: the road and its lane lines lead the eye from
-the lower right toward the Brickell skyline, cars passing with light motion blur,
-Biscayne Bay glowing turquoise on the left, deep blue sky. Darker, calmer water in
-the lower left third (space for a headline). Real photograph, anamorphic look,
-subtle film grain, natural contrast. No text, no logos.
-```
-
-## 5 · Video para el Home (como Boschetti, el documento lo pide)
-Usar la imagen del prompt 1 como primer frame · 5–8 s · loop
-
-```
-Slow aerial drift along the causeway toward the Miami skyline, cars moving
-steadily in both directions, gentle ripples on the bay, clouds drifting slowly.
-Smooth, stable camera, realistic motion, daytime. No text.
-```
+Consejos para el loop en la web:
+- Pedir la versión **sin audio** (el sonido del swoosh del logo lo agregamos aparte).
+- Si el inicio y el final no empatan, lo resolvemos en edición con un *crossfade* de 1 s.
+- Exportar MP4 (H.264) y WebM; la imagen del paso 1 queda como *poster* mientras carga.

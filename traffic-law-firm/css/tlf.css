@@ -241,7 +241,7 @@ html[lang="en"] .lang-es, html[lang="es"] .lang-en { opacity: .55; }
 .home-a .hero-bg, .home-b .hero-bg, .home-c .hero-bg { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; }
 
 /* A — Centered brand over full-bleed photo (Boschetti reference) */
-.home-a .hero-bg { object-position: 30% 62%; }
+.home-a .hero-bg { object-position: 0% 62%; }
 .home-a::before { content: ''; position: absolute; inset: 0; z-index: -1; background:
   linear-gradient(180deg, rgba(8,24,48,.55) 0%, rgba(8,24,48,0) 20%),
   radial-gradient(ellipse 46% 44% at 50% 44%, rgba(255,255,255,.82) 0%, rgba(255,255,255,.5) 45%, rgba(255,255,255,0) 100%),
