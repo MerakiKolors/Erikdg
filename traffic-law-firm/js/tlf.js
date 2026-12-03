@@ -63,7 +63,7 @@
 
   function buildNav() {
     var page = document.body.getAttribute('data-page');
-    var showLogo = page !== 'home';
+    var showLogo = page !== 'home' && !document.body.hasAttribute('data-hide-nav-logo');
     var items = NAV.map(function (n) {
       var cur = n.key === page ? ' aria-current="page"' : '';
       if (!n.sub) return '<li><a href="' + n.href + '"' + cur + '>' + t(n) + '</a></li>';

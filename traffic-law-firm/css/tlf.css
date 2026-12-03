@@ -317,3 +317,86 @@ html[lang="en"] .lang-es, html[lang="es"] .lang-en { opacity: .55; }
 .home-b .b-photo .hero-bg { object-position: 6% 78%; }
 .b-panel { padding-top: 150px; }
 @media (max-width: 900px) { .proposal-tag { top: 76px; bottom: auto; } }
+
+/* =====================================================================
+   PRACTICE AREAS — composition proposals
+   ===================================================================== */
+.pa-a, .pa-b, .pa-c { position: relative; min-height: max(100svh, 720px); overflow: hidden; isolation: isolate; color: #fff; background: var(--navy-deep); }
+.pa-a .hero-bg, .pa-c .hero-bg { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; }
+.area-ico { width: 30px; height: 30px; color: var(--gold-light); flex: none; }
+.area-num { font-family: var(--serif); font-size: 13px; letter-spacing: .2em; color: var(--gold-light); }
+
+/* A — logo in the middle, three area cards on the bottom edge */
+.pa-a .hero-bg { object-position: 50% 40%; }
+.pa-a::before { content: ''; position: absolute; inset: 0; z-index: -1; background:
+  radial-gradient(ellipse 42% 46% at 50% 42%, rgba(8,24,48,.78) 0%, rgba(8,24,48,.5) 60%, rgba(8,24,48,.25) 100%),
+  linear-gradient(180deg, rgba(8,24,48,.6) 0%, rgba(8,24,48,0) 24%, rgba(8,24,48,0) 55%, rgba(8,24,48,.92) 100%); }
+.pa-a-center { position: absolute; left: 50%; top: 40%; transform: translate(-50%, -50%); width: min(560px, 86vw); text-align: center; }
+.pa-a-center .center-logo { width: min(400px, 74vw); margin: 0 auto 26px; }
+.pa-a-center h1 { font-family: var(--serif); font-weight: 700; font-size: clamp(30px, 3.6vw, 52px); letter-spacing: .08em; margin: 0; }
+.pa-a-center p { margin: 14px 0 0; font-size: 15.5px; line-height: 1.6; color: rgba(255,255,255,.85); }
+.pa-cards { position: absolute; left: var(--pad); right: var(--pad); bottom: clamp(28px, 5vh, 56px); display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: rgba(232,205,131,.35); border: 1px solid rgba(232,205,131,.35); }
+.pa-cards a { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 18px; padding: 24px 26px; text-decoration: none; background: rgba(8,24,48,.72); backdrop-filter: blur(10px); transition: background .25s; }
+.pa-cards a:hover { background: rgba(15,37,69,.92); }
+.pa-cards h2 { font-family: var(--serif); font-size: clamp(16px, 1.35vw, 20px); line-height: 1.25; margin: 4px 0 0; }
+.pa-cards .go { width: 34px; height: 34px; border: 1px solid rgba(232,205,131,.6); display: grid; place-items: center; color: var(--gold-light); transition: .25s; }
+.pa-cards a:hover .go { background: var(--gold); color: var(--navy-deep); }
+.pa-cards .go svg { width: 12px; height: 12px; }
+
+/* B — triptych: one photo per practice area, logo band on top */
+.pa-b { display: grid; grid-template-rows: auto 1fr; }
+.pa-b-band { position: relative; z-index: 2; padding: 128px var(--pad) 34px; text-align: center; background: linear-gradient(180deg, var(--navy-deep), var(--navy)); }
+.pa-b-band .center-logo { width: min(300px, 64vw); margin: 0 auto 18px; }
+.pa-b-band h1 { font-family: var(--serif); font-size: clamp(26px, 2.8vw, 40px); letter-spacing: .1em; margin: 0; }
+.pa-b-band::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: linear-gradient(90deg, var(--gold-deep), var(--gold-light), var(--gold), var(--gold-deep)); }
+.pa-b-panels { display: flex; min-height: 440px; }
+.pa-b-panels a { position: relative; flex: 1; overflow: hidden; text-decoration: none; display: flex; align-items: flex-end; transition: flex .6s cubic-bezier(.6,.05,.2,1); border-right: 1px solid rgba(232,205,131,.35); }
+.pa-b-panels a:last-child { border-right: 0; }
+.pa-b-panels a:hover { flex: 1.5; }
+.pa-b-panels img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -1; transition: transform 1.2s; }
+.pa-b-panels a:hover img { transform: scale(1.05); }
+.pa-b-panels a::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(0deg, rgba(8,24,48,.95) 0%, rgba(8,24,48,.35) 55%, rgba(8,24,48,.15) 100%); }
+.pa-b-panels .txt { padding: 30px clamp(20px, 2.4vw, 36px); }
+.pa-b-panels h2 { font-family: var(--serif); font-size: clamp(20px, 1.8vw, 28px); line-height: 1.2; margin: 10px 0 12px; }
+.pa-b-panels .more { font-size: 11.5px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: var(--gold-light); }
+
+/* C — split: photo with logo seal, navy index on the right */
+.pa-c { display: grid; grid-template-columns: 1.25fr 1fr; }
+.pa-c-photo { position: relative; overflow: hidden; }
+.pa-c-photo .hero-bg { z-index: 0; object-position: 40% 50%; }
+.pa-c-photo::after { content: ''; position: absolute; inset: 0; background: radial-gradient(circle at 50% 52%, rgba(8,24,48,.55) 0%, rgba(8,24,48,.25) 40%, rgba(8,24,48,.15) 100%), linear-gradient(180deg, rgba(8,24,48,.6), rgba(8,24,48,0) 25%); }
+.pa-seal { position: absolute; z-index: 1; left: 50%; top: 54%; transform: translate(-50%, -50%); width: min(300px, 46vw); aspect-ratio: 1; border-radius: 50%; display: grid; place-items: center; background: radial-gradient(circle, rgba(8,24,48,.82) 0%, rgba(8,24,48,.7) 62%, rgba(8,24,48,0) 72%); }
+.pa-seal::before { content: ''; position: absolute; inset: 8%; border-radius: 50%; border: 1px solid rgba(232,205,131,.7); box-shadow: inset 0 0 0 6px rgba(8,24,48,.0), inset 0 0 0 7px rgba(232,205,131,.3); }
+.pa-seal .center-logo { width: 72%; }
+.pa-c-index { position: relative; display: flex; flex-direction: column; justify-content: center; padding: 140px clamp(28px, 4vw, 64px) 60px; background: radial-gradient(ellipse 100% 70% at 80% 20%, #173a6b 0%, var(--navy) 50%, var(--navy-deep) 100%); }
+.pa-c-index::before { content: ''; position: absolute; top: 0; bottom: 0; left: 0; width: 4px; background: linear-gradient(180deg, var(--gold-deep), var(--gold-light), var(--gold), var(--gold-deep)); }
+.pa-c-index h1 { font-family: var(--serif); font-size: clamp(34px, 3.6vw, 56px); line-height: 1.05; margin: 0 0 16px; }
+.pa-c-index .lede { margin: 0 0 34px; font-size: 16px; line-height: 1.65; color: rgba(255,255,255,.8); max-width: 30em; }
+.pa-c-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid rgba(255,255,255,.14); }
+.pa-c-list a { display: grid; grid-template-columns: 54px 1fr auto; align-items: center; gap: 12px; padding: 22px 0; text-decoration: none; border-bottom: 1px solid rgba(255,255,255,.14); transition: padding .25s, color .25s; }
+.pa-c-list a:hover { padding-left: 10px; color: var(--gold-light); }
+.pa-c-list h2 { font-family: var(--serif); font-size: clamp(18px, 1.6vw, 23px); margin: 0; font-weight: 700; }
+.pa-c-list small { display: block; font-size: 13px; color: rgba(255,255,255,.65); margin-top: 4px; font-family: var(--sans); font-weight: 400; }
+.pa-c-list svg.arrow { width: 18px; height: 18px; color: var(--gold-light); }
+
+@media (max-width: 900px) {
+  .pa-a-center { top: 34%; }
+  .pa-a-center p { display: none; }
+  .pa-cards { grid-template-columns: 1fr; left: 16px; right: 16px; bottom: 16px; }
+  .pa-cards a { padding: 16px 18px; gap: 14px; }
+  .pa-b-band { padding-top: 96px; }
+  .pa-b-panels { flex-direction: column; min-height: 0; }
+  .pa-b-panels a { min-height: 190px; border-right: 0; border-bottom: 1px solid rgba(232,205,131,.35); }
+  .pa-b-panels a:hover { flex: 1; }
+  .pa-c { grid-template-columns: 1fr; grid-template-rows: 52svh auto; }
+  .pa-seal { width: 220px; top: 58%; }
+  .pa-c-index { padding: 40px 24px 48px; }
+  .pa-c-index::before { top: 0; bottom: auto; right: 0; width: auto; height: 4px; background: linear-gradient(90deg, var(--gold-deep), var(--gold-light), var(--gold), var(--gold-deep)); }
+}
+/* practice fixes after review */
+.pa-cards a { align-items: center; }
+.pa-cards h2 { min-height: 2.5em; display: flex; align-items: center; }
+.pa-b-panels a::before { background: linear-gradient(0deg, rgba(8,24,48,.96) 0%, rgba(8,24,48,.7) 34%, rgba(8,24,48,.1) 72%); }
+.pa-seal { top: 33%; }
+@media (max-width: 900px) { .pa-seal { top: 50%; } .pa-cards h2 { min-height: 0; } }
+@media (max-width: 900px) { .pa-seal { top: 36%; width: 190px; } .pa-b-panels a { min-height: 220px; } }
