@@ -217,6 +217,15 @@ h2:not(.unit-legal h2, #privacy h2, dialog h2, #dialog-title, .dialog-body h2, [
 p.eyebrow, span.eyebrow.eyebrow {
   font-size: 12px !important;
 }
+/* Excepción: etiqueta "Client Experiences" más grande */
+.experiences .section-top p.eyebrow {
+  font-size: 16px !important;
+}
+@media (max-width: 760px) {
+  .experiences .section-top p.eyebrow {
+    font-size: 14px !important;
+  }
+}
 
 /* ============================================================
    Negro grafito translúcido: idioma activo, menú y caja de cookies
