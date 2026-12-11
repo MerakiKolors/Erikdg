@@ -1,15 +1,16 @@
 /**
  * Registro de pagos · Erik David
  *
- * Pega este archivo en la hoja de Google: Extensiones → Apps Script.
- * Pasos completos en google-apps-script/LEEME-pagos.md.
+ * Va pegado en la hoja "Registro de pagos · Erik David":
+ * Extensiones → Apps Script. Pasos completos en google-apps-script/LEEME-pagos.md.
  *
- * 1. Ejecuta configurar() una vez: crea las pestañas "Pagos" y "Resumen"
- *    y genera la clave secreta (la verás en el registro de ejecución).
- * 2. Implementar → Nueva implementación → Aplicación web
- *    (Ejecutar como: Yo · Quién tiene acceso: Cualquier usuario).
- * 3. Copia la URL /exec y la clave secreta en Vercel:
- *    PAGOS_SCRIPT_URL y PAGOS_SCRIPT_SECRET.
+ * La hoja ya trae las pestañas "Pagos", "Resumen" y "Config" (oculta, con la
+ * clave secreta en B1). Solo hay que publicar este script:
+ *   Implementar → Nueva implementación → Aplicación web
+ *   (Ejecutar como: Yo · Quién tiene acceso: Cualquier usuario).
+ * La URL /exec va en Vercel como PAGOS_SCRIPT_URL.
+ *
+ * configurar() solo hace falta para montar una hoja nueva desde cero.
  */
 
 var HOJA = 'Pagos';
@@ -82,7 +83,7 @@ function doPost(e) {
   } catch (err) {
     return responder({ ok: false, error: 'json' });
   }
-  var secreto = PropertiesService.getScriptProperties().getProperty(PROPIEDAD_SECRETA);
+  var secreto = secreto_();
   if (!secreto || datos.secret !== secreto) return responder({ ok: false, error: 'unauthorized' });
 
   try {
@@ -93,6 +94,14 @@ function doPost(e) {
   } catch (err) {
     return responder({ ok: false, error: String(err && err.message || err) });
   }
+}
+
+// La clave secreta está en la pestaña oculta "Config" (celda B1);
+// si no existe, se usa la propiedad del script que crea configurar().
+function secreto_() {
+  var config = SpreadsheetApp.getActiveSpreadsheet().getSheetByName('Config');
+  var valor = config ? String(config.getRange('B1').getValue() || '').trim() : '';
+  return valor || PropertiesService.getScriptProperties().getProperty(PROPIEDAD_SECRETA);
 }
 
 function responder(objeto) {
