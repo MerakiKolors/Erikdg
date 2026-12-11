@@ -1,0 +1,559 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<title>Registro de pagos · Erik David</title>
+<link rel="icon" href="/assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root { --negro:#000; --tinta:#141414; --dorado:#C89733; --dorado-osc:#8A6516; --crema:#F7F4EE; --blanco:#fff; --linea:#DCD5C8; --gris:#6E6A63; --rojo:#B3261E; --verde:#2F6B3A; --ambar:#8A5A00; }
+  * { box-sizing:border-box; }
+  html { -webkit-text-size-adjust:100%; }
+  body { margin:0; background:var(--crema); color:var(--tinta); font:400 16px/1.5 'Jost','Futura',sans-serif; -webkit-font-smoothing:antialiased; }
+  .mono { font-family:'IBM Plex Mono',monospace; }
+  [hidden] { display:none !important; }
+  button, input, select, textarea { font:inherit; color:inherit; }
+  :focus-visible { outline:2px solid var(--dorado); outline-offset:2px; }
+
+  /* Header */
+  .top { position:sticky; top:0; z-index:5; background:var(--negro); color:#fff; }
+  .top-in { max-width:1240px; margin:0 auto; padding:14px 20px; display:flex; align-items:center; gap:16px; }
+  .top img { height:28px; width:auto; display:block; }
+  .top h1 { margin:0; font:400 11px 'IBM Plex Mono',monospace; letter-spacing:.14em; text-transform:uppercase; color:var(--dorado); }
+  .top .sp { flex:1; }
+  .link-btn { background:none; border:1px solid rgba(255,255,255,.3); color:#fff; border-radius:6px; padding:8px 12px; font:400 11px 'IBM Plex Mono',monospace; letter-spacing:.08em; text-transform:uppercase; cursor:pointer; }
+  .link-btn:hover { border-color:var(--dorado); color:var(--dorado); }
+
+  /* Login */
+  .login { min-height:calc(100vh - 56px); display:grid; place-items:center; padding:32px 16px; }
+  .login-card { width:100%; max-width:400px; }
+  .kicker { margin:0 0 10px; font:400 11px 'IBM Plex Mono',monospace; letter-spacing:.12em; text-transform:uppercase; color:var(--gris); }
+  .login h2 { margin:0 0 10px; font-weight:400; font-size:34px; line-height:1.1; }
+  .login p.intro { margin:0 0 24px; color:#3a3833; }
+
+  /* Layout */
+  .wrap { max-width:1240px; margin:0 auto; padding:24px 20px 64px; }
+  .kpis { display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:12px; margin-bottom:24px; }
+  .kpi { background:var(--blanco); border:1px solid var(--linea); border-radius:10px; padding:16px 18px; }
+  .kpi .l { font:400 10.5px 'IBM Plex Mono',monospace; letter-spacing:.1em; text-transform:uppercase; color:var(--gris); }
+  .kpi .v { margin-top:6px; font-size:26px; font-weight:500; line-height:1.1; font-variant-numeric:tabular-nums; }
+  .kpi .v.pend { color:var(--ambar); }
+  .grid { display:grid; grid-template-columns:400px minmax(0,1fr); gap:24px; align-items:start; }
+  .panel { background:var(--blanco); border:1px solid var(--linea); border-radius:12px; padding:22px; }
+  .panel h2 { margin:0 0 4px; font-weight:500; font-size:20px; }
+  .panel .sub { margin:0 0 18px; color:var(--gris); font-size:14px; }
+  .form-panel { position:sticky; top:76px; }
+
+  /* Form */
+  form.pago { display:grid; grid-template-columns:1fr 1fr; gap:14px 12px; }
+  .f { display:flex; flex-direction:column; gap:6px; min-width:0; }
+  .f.full { grid-column:1 / -1; }
+  label { font:400 10.5px 'IBM Plex Mono',monospace; letter-spacing:.1em; text-transform:uppercase; color:var(--gris); }
+  label .opt { text-transform:none; letter-spacing:0; color:#9A968F; }
+  input, select, textarea { width:100%; padding:11px 12px; border:1px solid var(--linea); border-radius:6px; background:#fff; font-size:16px; min-height:44px; }
+  textarea { min-height:70px; resize:vertical; }
+  input:focus, select:focus, textarea:focus { outline:2px solid var(--dorado); outline-offset:0; border-color:transparent; }
+  .money { position:relative; }
+  .money span { position:absolute; left:12px; top:50%; transform:translateY(-50%); color:var(--gris); pointer-events:none; }
+  .money input { padding-left:26px; font-variant-numeric:tabular-nums; }
+  .err { color:var(--rojo); font-size:13px; min-height:0; }
+  .f.has-err input, .f.has-err select { border-color:var(--rojo); }
+  .seg { display:flex; gap:6px; }
+  .seg label { flex:1; margin:0; }
+  .seg input { position:absolute; opacity:0; pointer-events:none; width:1px; height:1px; }
+  .seg span { display:flex; align-items:center; justify-content:center; min-height:44px; border:1px solid var(--linea); border-radius:6px; font:400 12px 'IBM Plex Mono',monospace; letter-spacing:.06em; text-transform:uppercase; color:var(--tinta); cursor:pointer; background:#fff; }
+  .seg input:checked + span { background:var(--negro); border-color:var(--negro); color:#fff; }
+  .seg input:focus-visible + span { outline:2px solid var(--dorado); outline-offset:2px; }
+  .warn { grid-column:1 / -1; margin:0; padding:10px 12px; border-left:2px solid var(--dorado); background:#FBF6EA; font-size:14px; }
+  .btn { display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:48px; padding:12px 18px; border:0; border-radius:6px; background:var(--negro); color:#fff; font:500 12px 'IBM Plex Mono',monospace; letter-spacing:.08em; text-transform:uppercase; cursor:pointer; }
+  .btn:hover { background:#2a2a2a; }
+  .btn[disabled] { opacity:.55; cursor:progress; }
+  .btn.full { grid-column:1 / -1; width:100%; }
+  .notice { margin:0 0 14px; padding:10px 14px; border-left:2px solid var(--rojo); background:#fff; color:#7a1a14; font-size:15px; }
+  .notice.ok { border-color:var(--verde); color:var(--verde); background:#F1F7F0; }
+
+  /* History */
+  .hist-head { display:flex; align-items:flex-end; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-bottom:14px; }
+  .filters { display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:8px; margin-bottom:12px; }
+  .filters .q { grid-column:1 / -1; }
+  .filters input, .filters select { min-height:40px; padding:8px 10px; font-size:15px; }
+  .totals { display:flex; flex-wrap:wrap; gap:6px 18px; padding:10px 0 12px; border-bottom:1px solid var(--linea); font-size:14px; color:var(--gris); }
+  .totals b { color:var(--tinta); font-weight:500; font-variant-numeric:tabular-nums; }
+  table { width:100%; border-collapse:collapse; font-size:15px; }
+  th { text-align:left; font:400 10.5px 'IBM Plex Mono',monospace; letter-spacing:.1em; text-transform:uppercase; color:var(--gris); padding:12px 8px 8px; border-bottom:1px solid var(--linea); white-space:nowrap; }
+  td { padding:12px 8px; border-bottom:1px solid #EEE9DF; vertical-align:top; }
+  td.num, th.num { text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; }
+  td .s { display:block; font-size:13px; color:var(--gris); }
+  td .ref { font-family:'IBM Plex Mono',monospace; font-size:12.5px; }
+  tr.anulado td { color:#9A968F; }
+  tr.anulado td.num { text-decoration:line-through; }
+  .estado { min-height:34px; padding:5px 8px; font-size:13px; width:auto; border-radius:999px; }
+  .estado.Pagado { background:#F1F7F0; border-color:#CFE3CF; color:var(--verde); }
+  .estado.Pendiente { background:#FFF4D6; border-color:#EBD7A0; color:var(--ambar); }
+  .estado.Anulado { background:#F2F0EC; color:#6E6A63; }
+  .empty { padding:40px 12px; text-align:center; color:var(--gris); }
+  .groups { display:grid; grid-template-columns:1fr 1fr; gap:24px; margin-top:28px; }
+  .groups h3 { margin:0 0 8px; font:400 10.5px 'IBM Plex Mono',monospace; letter-spacing:.1em; text-transform:uppercase; color:var(--gris); }
+  .groups ol { list-style:none; margin:0; padding:0; }
+  .groups li { display:flex; justify-content:space-between; gap:12px; padding:8px 0; border-bottom:1px solid #EEE9DF; font-size:15px; }
+  .groups li span:last-child { font-variant-numeric:tabular-nums; white-space:nowrap; }
+  .groups button { background:none; border:0; padding:0; text-align:left; cursor:pointer; text-decoration:underline; text-decoration-color:var(--linea); text-underline-offset:3px; }
+  .groups button:hover { text-decoration-color:var(--dorado); }
+  .loading { padding:40px 12px; text-align:center; color:var(--gris); }
+  .toast { position:fixed; left:50%; bottom:24px; transform:translateX(-50%); background:var(--negro); color:#fff; padding:12px 18px; border-radius:8px; font-size:15px; box-shadow:0 8px 24px rgba(0,0,0,.2); z-index:10; }
+  .toast b { color:var(--dorado); font-weight:500; }
+
+  @media (max-width: 1080px) {
+    .grid { grid-template-columns:1fr; }
+    .form-panel { position:static; }
+    .filters { grid-template-columns:1fr 1fr; }
+  }
+  @media (max-width: 720px) {
+    .wrap { padding:16px 12px 48px; }
+    .kpis { grid-template-columns:1fr 1fr; gap:8px; }
+    .kpi { padding:12px 14px; }
+    .kpi .v { font-size:21px; }
+    .panel { padding:18px 14px; }
+    .top-in { padding:12px 14px; }
+    .top h1 { display:none; }
+    .groups { grid-template-columns:1fr; }
+    /* Table becomes cards */
+    table, tbody, tr, td { display:block; }
+    thead { display:none; }
+    tr { padding:12px 0; border-bottom:1px solid var(--linea); display:grid; grid-template-columns:1fr auto; gap:2px 12px; }
+    td { padding:0; border:0; }
+    td.c-fecha { grid-column:1 / -1; font-size:13px; color:var(--gris); }
+    td.c-ben { grid-column:1; }
+    td.c-monto { grid-column:2; grid-row:2; font-size:18px; font-weight:500; }
+    td.c-proy, td.c-met { grid-column:1 / -1; font-size:14px; }
+    td.c-proy .s, td.c-met .s { display:inline; }
+    td.c-proy .s::before, td.c-met .s::before { content:' · '; }
+    td.c-estado { grid-column:1 / -1; margin-top:6px; }
+  }
+</style>
+</head>
+<body>
+  <header class="top">
+    <div class="top-in">
+      <a href="/" aria-label="Ir a la web de Erik David"><img src="/assets/logo.png" alt="Erik David" width="1418" height="383"></a>
+      <h1>Registro de pagos</h1>
+      <span class="sp"></span>
+      <button class="link-btn" id="salir" type="button" hidden>Salir</button>
+    </div>
+  </header>
+
+  <!-- Login -->
+  <main class="login" id="vista-login" hidden>
+    <div class="login-card">
+      <p class="kicker">Uso interno</p>
+      <h2>Registro de pagos</h2>
+      <p class="intro">Escribe la clave para registrar y consultar los pagos.</p>
+      <p class="notice" id="login-error" role="alert" hidden></p>
+      <form id="form-login" style="display:grid;gap:12px">
+        <label for="clave">Clave</label>
+        <input id="clave" type="password" autocomplete="current-password" required>
+        <button class="btn" type="submit" id="btn-entrar">Entrar</button>
+      </form>
+    </div>
+  </main>
+
+  <!-- Loading / config errors -->
+  <main class="wrap" id="vista-cargando">
+    <p class="loading" id="cargando-texto">Cargando…</p>
+  </main>
+
+  <!-- App -->
+  <main class="wrap" id="vista-app" hidden>
+    <section class="kpis" aria-label="Resumen">
+      <div class="kpi"><div class="l">Total pagado</div><div class="v" id="k-total">$0</div></div>
+      <div class="kpi"><div class="l" id="k-mes-l">Pagado este mes</div><div class="v" id="k-mes">$0</div></div>
+      <div class="kpi"><div class="l">Pendiente</div><div class="v pend" id="k-pend">$0</div></div>
+      <div class="kpi"><div class="l">Pagos registrados</div><div class="v" id="k-num">0</div></div>
+    </section>
+
+    <div class="grid">
+      <section class="panel form-panel" aria-labelledby="t-nuevo">
+        <h2 id="t-nuevo">Nuevo pago</h2>
+        <p class="sub">Todo en USD. Se guarda en la hoja de Google.</p>
+        <p class="notice" id="form-error" role="alert" hidden></p>
+        <form class="pago" id="form-pago" novalidate>
+          <div class="f">
+            <label for="fecha">Fecha del pago</label>
+            <input id="fecha" name="fecha" type="date" required>
+            <span class="err" data-err="fecha"></span>
+          </div>
+          <div class="f">
+            <label for="monto">Monto (USD)</label>
+            <div class="money"><span>$</span><input id="monto" name="monto" inputmode="decimal" autocomplete="off" placeholder="0.00" required></div>
+            <span class="err" data-err="monto"></span>
+          </div>
+          <div class="f full">
+            <label for="beneficiario">Beneficiario</label>
+            <input id="beneficiario" name="beneficiario" list="dl-beneficiarios" autocomplete="off" placeholder="Persona o empresa que recibe el pago" required>
+            <span class="err" data-err="beneficiario"></span>
+          </div>
+          <div class="f">
+            <label for="tipo">Tipo</label>
+            <select id="tipo" name="tipo" required></select>
+            <span class="err" data-err="tipo"></span>
+          </div>
+          <div class="f">
+            <label for="concepto">Concepto</label>
+            <select id="concepto" name="concepto" required></select>
+            <span class="err" data-err="concepto"></span>
+          </div>
+          <div class="f full">
+            <label for="proyecto">Proyecto</label>
+            <input id="proyecto" name="proyecto" list="dl-proyectos" autocomplete="off" placeholder="Ej. Web Erik David, Aria Reserve 3002…" required>
+            <span class="err" data-err="proyecto"></span>
+          </div>
+          <div class="f">
+            <label for="metodo">Método de pago</label>
+            <select id="metodo" name="metodo" required></select>
+            <span class="err" data-err="metodo"></span>
+          </div>
+          <div class="f">
+            <label for="comprobante">Nº comprobante <span class="opt">(opcional)</span></label>
+            <input id="comprobante" name="comprobante" autocomplete="off" placeholder="Confirmación / referencia">
+          </div>
+          <p class="warn" id="dup-warn" hidden></p>
+          <div class="f full">
+            <span class="mono" style="font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--gris)" id="estado-l">Estado</span>
+            <div class="seg" role="radiogroup" aria-labelledby="estado-l">
+              <label><input type="radio" name="estado" value="Pagado" checked><span>Pagado</span></label>
+              <label><input type="radio" name="estado" value="Pendiente"><span>Pendiente</span></label>
+            </div>
+          </div>
+          <div class="f full">
+            <label for="notas">Notas <span class="opt">(opcional)</span></label>
+            <textarea id="notas" name="notas" rows="2" placeholder="Detalle, hito del proyecto, etc."></textarea>
+          </div>
+          <div class="f full">
+            <label for="registradoPor">Registrado por</label>
+            <input id="registradoPor" name="registradoPor" list="dl-registradores" autocomplete="off" placeholder="Tu nombre" required>
+            <span class="err" data-err="registradoPor"></span>
+          </div>
+          <button class="btn full" type="submit" id="btn-guardar">Guardar pago</button>
+        </form>
+      </section>
+
+      <section class="panel" aria-labelledby="t-hist">
+        <div class="hist-head">
+          <div>
+            <h2 id="t-hist">Historial</h2>
+            <p class="sub" style="margin:0">Cambia el estado de un pago desde su fila.</p>
+          </div>
+          <button class="link-btn" type="button" id="recargar" style="color:var(--tinta);border-color:var(--linea)">Actualizar</button>
+        </div>
+        <div class="filters" role="search">
+          <input class="q" id="f-q" type="search" placeholder="Buscar nombre, proyecto, comprobante…" aria-label="Buscar">
+          <select id="f-ben" aria-label="Beneficiario"></select>
+          <select id="f-proy" aria-label="Proyecto"></select>
+          <select id="f-estado" aria-label="Estado"></select>
+          <input id="f-mes" type="month" aria-label="Mes">
+        </div>
+        <div class="totals" id="totales" aria-live="polite"></div>
+        <table>
+          <thead><tr><th>Fecha</th><th>Beneficiario</th><th>Proyecto</th><th>Método</th><th class="num">Monto</th><th>Estado</th></tr></thead>
+          <tbody id="filas"></tbody>
+        </table>
+        <p class="empty" id="vacio" hidden></p>
+
+        <div class="groups">
+          <div><h3>Pagado por beneficiario</h3><ol id="g-ben"></ol></div>
+          <div><h3>Pagado por proyecto</h3><ol id="g-proy"></ol></div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <datalist id="dl-beneficiarios"></datalist>
+  <datalist id="dl-proyectos"></datalist>
+  <datalist id="dl-registradores"></datalist>
+  <div class="toast" id="toast" role="status" hidden></div>
+
+<script>
+(function () {
+  'use strict';
+  var API = '/api/pagos';
+  var $ = function (id) { return document.getElementById(id); };
+  var state = { pagos: [], opciones: null };
+  var usd = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' });
+  var MESES = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]; }); }
+  function hoyLocal() { var d = new Date(); d.setMinutes(d.getMinutes() - d.getTimezoneOffset()); return d.toISOString().slice(0, 10); }
+  function fechaBonita(iso) {
+    var p = String(iso).split('-'); if (p.length !== 3) return iso;
+    return Number(p[2]) + ' ' + MESES[Number(p[1]) - 1].slice(0, 3) + ' ' + p[0];
+  }
+  function show(view) {
+    ['vista-login', 'vista-cargando', 'vista-app'].forEach(function (id) { $(id).hidden = id !== view; });
+    $('salir').hidden = view !== 'vista-app';
+  }
+  function toast(html) {
+    var t = $('toast'); t.innerHTML = html; t.hidden = false;
+    clearTimeout(toast.timer); toast.timer = setTimeout(function () { t.hidden = true; }, 3500);
+  }
+
+  function api(method, body) {
+    return fetch(API, {
+      method: method,
+      credentials: 'same-origin',
+      headers: body ? { 'Content-Type': 'application/json' } : {},
+      body: body ? JSON.stringify(body) : undefined,
+    }).then(function (r) {
+      return r.json().catch(function () { return { ok: false, error: 'red', mensaje: 'Respuesta inesperada del servidor.' }; })
+        .then(function (data) { data.status = r.status; return data; });
+    }, function () { return { ok: false, error: 'red', mensaje: 'Sin conexión. Revisa internet e inténtalo de nuevo.' }; });
+  }
+
+  // ---------- Load ----------
+  function cargar() {
+    return api('GET').then(function (data) {
+      if (data.error === 'auth') { show('vista-login'); $('clave').focus(); return; }
+      if (!data.ok) {
+        show('vista-cargando');
+        $('cargando-texto').textContent = data.mensaje || 'No se pudo cargar el registro.';
+        return;
+      }
+      state.pagos = data.pagos;
+      if (!state.opciones) { state.opciones = data.opciones; llenarSelects(); }
+      show('vista-app');
+      pintar();
+    });
+  }
+
+  function opcionesHtml(list, placeholder) {
+    return (placeholder ? '<option value="">' + esc(placeholder) + '</option>' : '') +
+      list.map(function (v) { return '<option>' + esc(v) + '</option>'; }).join('');
+  }
+  function llenarSelects() {
+    var o = state.opciones;
+    $('tipo').innerHTML = opcionesHtml(o.tipos, 'Elegir…');
+    $('concepto').innerHTML = opcionesHtml(o.conceptos, 'Elegir…');
+    $('metodo').innerHTML = opcionesHtml(o.metodos, 'Elegir…');
+    $('f-estado').innerHTML = opcionesHtml(o.estados, 'Todos los estados');
+  }
+
+  function unicos(campo) {
+    var seen = {}, out = [];
+    state.pagos.slice().reverse().forEach(function (p) {
+      var v = p[campo]; var k = String(v).toLowerCase();
+      if (v && !seen[k]) { seen[k] = 1; out.push(v); }
+    });
+    return out;
+  }
+  function llenarListas() {
+    var ben = unicos('beneficiario'), proy = unicos('proyecto');
+    $('dl-beneficiarios').innerHTML = ben.map(function (v) { return '<option value="' + esc(v) + '">'; }).join('');
+    $('dl-proyectos').innerHTML = proy.map(function (v) { return '<option value="' + esc(v) + '">'; }).join('');
+    $('dl-registradores').innerHTML = unicos('registradoPor').map(function (v) { return '<option value="' + esc(v) + '">'; }).join('');
+    var fb = $('f-ben').value, fp = $('f-proy').value;
+    $('f-ben').innerHTML = opcionesHtml(ben.slice().sort(cmp), 'Todos los beneficiarios');
+    $('f-proy').innerHTML = opcionesHtml(proy.slice().sort(cmp), 'Todos los proyectos');
+    $('f-ben').value = fb; $('f-proy').value = fp;
+  }
+  function cmp(a, b) { return a.localeCompare(b, 'es', { sensitivity: 'base' }); }
+
+  // ---------- Render ----------
+  function sum(list, estado) { return list.reduce(function (t, p) { return p.estado === estado ? t + p.monto : t; }, 0); }
+
+  function filtrados() {
+    var q = $('f-q').value.trim().toLowerCase();
+    var ben = $('f-ben').value, proy = $('f-proy').value, est = $('f-estado').value, mes = $('f-mes').value;
+    return state.pagos.filter(function (p) {
+      if (ben && p.beneficiario !== ben) return false;
+      if (proy && p.proyecto !== proy) return false;
+      if (est && p.estado !== est) return false;
+      if (mes && p.fecha.slice(0, 7) !== mes) return false;
+      if (q) {
+        var hay = [p.id, p.beneficiario, p.proyecto, p.concepto, p.metodo, p.comprobante, p.notas, p.tipo, p.registradoPor].join(' ').toLowerCase();
+        if (hay.indexOf(q) < 0) return false;
+      }
+      return true;
+    }).sort(function (a, b) { return a.fecha < b.fecha ? 1 : a.fecha > b.fecha ? -1 : (a.id < b.id ? 1 : -1); });
+  }
+
+  function pintar() {
+    llenarListas();
+    var all = state.pagos;
+    var mesActual = hoyLocal().slice(0, 7);
+    $('k-total').textContent = usd.format(sum(all, 'Pagado'));
+    $('k-mes').textContent = usd.format(sum(all.filter(function (p) { return p.fecha.slice(0, 7) === mesActual; }), 'Pagado'));
+    $('k-mes-l').textContent = 'Pagado en ' + MESES[Number(mesActual.slice(5)) - 1];
+    $('k-pend').textContent = usd.format(sum(all, 'Pendiente'));
+    $('k-num').textContent = all.filter(function (p) { return p.estado !== 'Anulado'; }).length;
+
+    var list = filtrados();
+    $('totales').innerHTML =
+      '<span><b>' + list.length + '</b> ' + (list.length === 1 ? 'pago' : 'pagos') + '</span>' +
+      '<span>Pagado <b>' + usd.format(sum(list, 'Pagado')) + '</b></span>' +
+      '<span>Pendiente <b>' + usd.format(sum(list, 'Pendiente')) + '</b></span>';
+
+    $('filas').innerHTML = list.map(function (p) {
+      var opts = state.opciones.estados.map(function (e) { return '<option' + (e === p.estado ? ' selected' : '') + '>' + esc(e) + '</option>'; }).join('');
+      return '<tr class="' + (p.estado === 'Anulado' ? 'anulado' : '') + '">' +
+        '<td class="c-fecha">' + esc(fechaBonita(p.fecha)) + ' <span class="s ref">' + esc(p.id) + '</span></td>' +
+        '<td class="c-ben">' + esc(p.beneficiario) + '<span class="s">' + esc(p.tipo) + '</span></td>' +
+        '<td class="c-proy">' + esc(p.proyecto) + '<span class="s">' + esc(p.concepto) + (p.notas ? ' — ' + esc(p.notas) : '') + '</span></td>' +
+        '<td class="c-met">' + esc(p.metodo) + (p.comprobante ? '<span class="s ref">#' + esc(p.comprobante) + '</span>' : '') + '</td>' +
+        '<td class="num c-monto">' + usd.format(p.monto) + '</td>' +
+        '<td class="c-estado"><select class="estado ' + esc(p.estado) + '" data-id="' + esc(p.id) + '" aria-label="Estado de ' + esc(p.id) + '">' + opts + '</select></td>' +
+        '</tr>';
+    }).join('');
+
+    var vacio = $('vacio');
+    vacio.hidden = list.length > 0;
+    vacio.textContent = all.length ? 'Ningún pago coincide con los filtros.' : 'Todavía no hay pagos. Registra el primero con el formulario.';
+
+    grupo('g-ben', list, 'beneficiario', 'f-ben');
+    grupo('g-proy', list, 'proyecto', 'f-proy');
+  }
+
+  function grupo(el, list, campo, filtro) {
+    var tot = {};
+    list.forEach(function (p) { if (p.estado === 'Pagado') tot[p[campo]] = (tot[p[campo]] || 0) + p.monto; });
+    var rows = Object.keys(tot).sort(function (a, b) { return tot[b] - tot[a]; });
+    $(el).innerHTML = rows.length ? rows.map(function (k) {
+      return '<li><span><button type="button" data-filtro="' + filtro + '" data-valor="' + esc(k) + '">' + esc(k) + '</button></span><span>' + usd.format(tot[k]) + '</span></li>';
+    }).join('') : '<li><span style="color:var(--gris)">Sin pagos</span><span></span></li>';
+  }
+
+  // ---------- Events ----------
+  $('form-login').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var btn = $('btn-entrar'); btn.disabled = true;
+    $('login-error').hidden = true;
+    api('POST', { accion: 'entrar', clave: $('clave').value }).then(function (data) {
+      btn.disabled = false;
+      if (data.ok) { $('clave').value = ''; show('vista-cargando'); $('cargando-texto').textContent = 'Cargando…'; return cargar(); }
+      $('login-error').textContent = data.mensaje || 'No se pudo entrar.';
+      $('login-error').hidden = false;
+      $('clave').select();
+    });
+  });
+
+  $('salir').addEventListener('click', function () {
+    api('POST', { accion: 'salir' }).then(function () { state.pagos = []; show('vista-login'); });
+  });
+  $('recargar').addEventListener('click', function () { cargar().then(function () { toast('Historial actualizado'); }); });
+  ['f-q', 'f-ben', 'f-proy', 'f-estado', 'f-mes'].forEach(function (id) { $(id).addEventListener('input', pintar); });
+
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-filtro]');
+    if (!b) return;
+    $(b.getAttribute('data-filtro')).value = b.getAttribute('data-valor');
+    pintar();
+    $('t-hist').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+
+  $('filas').addEventListener('change', function (e) {
+    var sel = e.target.closest('select.estado');
+    if (!sel) return;
+    var id = sel.getAttribute('data-id'), estado = sel.value;
+    var pago = state.pagos.find(function (p) { return p.id === id; });
+    var anterior = pago.estado;
+    if (estado === 'Anulado' && !confirm('¿Anular el pago ' + id + ' de ' + usd.format(pago.monto) + ' a ' + pago.beneficiario + '? Seguirá en la hoja, marcado como anulado.')) { sel.value = anterior; return; }
+    sel.disabled = true;
+    api('POST', { accion: 'estado', id: id, estado: estado }).then(function (data) {
+      if (data.error === 'auth') return show('vista-login');
+      if (!data.ok) { sel.value = anterior; sel.disabled = false; toast('No se pudo cambiar: ' + esc(data.mensaje || 'error')); return; }
+      pago.estado = data.pago.estado;
+      pintar();
+      toast(esc(id) + ' → <b>' + esc(estado) + '</b>');
+    });
+  });
+
+  // Duplicate receipt warning (helps reconciliation)
+  $('comprobante').addEventListener('input', function () {
+    var v = this.value.trim().toLowerCase();
+    var dup = v && state.pagos.find(function (p) { return p.comprobante && p.comprobante.toLowerCase() === v && p.estado !== 'Anulado'; });
+    $('dup-warn').hidden = !dup;
+    if (dup) $('dup-warn').innerHTML = 'Ese comprobante ya está registrado: <b>' + esc(dup.id) + '</b>, ' + usd.format(dup.monto) + ' a ' + esc(dup.beneficiario) + ' (' + esc(fechaBonita(dup.fecha)) + ').';
+  });
+
+  // Fill the type automatically when the payee already exists
+  $('beneficiario').addEventListener('change', function () {
+    var v = this.value.trim().toLowerCase();
+    var prev = state.pagos.slice().reverse().find(function (p) { return p.beneficiario.toLowerCase() === v; });
+    if (prev && !$('tipo').value) $('tipo').value = prev.tipo;
+  });
+
+  function limpiarErrores() {
+    document.querySelectorAll('.f.has-err').forEach(function (f) { f.classList.remove('has-err'); });
+    document.querySelectorAll('[data-err]').forEach(function (s) { s.textContent = ''; });
+  }
+  function marcarErrores(errores) {
+    var first = null;
+    Object.keys(errores).forEach(function (k) {
+      var s = document.querySelector('[data-err="' + k + '"]');
+      if (s) { s.textContent = errores[k]; s.closest('.f').classList.add('has-err'); if (!first) first = $(k); }
+    });
+    if (first) first.focus();
+  }
+  function validarLocal(p) {
+    var e = {};
+    if (!p.fecha) e.fecha = 'Elige la fecha del pago.';
+    if (!(p.monto > 0)) e.monto = 'Escribe un monto mayor que 0.';
+    if (!p.beneficiario) e.beneficiario = 'Escribe a quién se le pagó.';
+    if (!p.tipo) e.tipo = 'Elige el tipo.';
+    if (!p.concepto) e.concepto = 'Elige el concepto.';
+    if (!p.proyecto) e.proyecto = 'Escribe el proyecto.';
+    if (!p.metodo) e.metodo = 'Elige el método.';
+    if (!p.registradoPor) e.registradoPor = 'Escribe tu nombre.';
+    return e;
+  }
+
+  $('form-pago').addEventListener('submit', function (e) {
+    e.preventDefault();
+    limpiarErrores();
+    $('form-error').hidden = true;
+    var f = e.target;
+    var pago = {
+      fecha: f.fecha.value,
+      monto: Number(String(f.monto.value).replace(/[$,\s]/g, '')),
+      beneficiario: f.beneficiario.value.trim(),
+      tipo: f.tipo.value,
+      concepto: f.concepto.value,
+      proyecto: f.proyecto.value.trim(),
+      metodo: f.metodo.value,
+      comprobante: f.comprobante.value.trim(),
+      estado: f.querySelector('input[name="estado"]:checked').value,
+      notas: f.notas.value.trim(),
+      registradoPor: f.registradoPor.value.trim(),
+    };
+    var errores = validarLocal(pago);
+    if (Object.keys(errores).length) return marcarErrores(errores);
+
+    var btn = $('btn-guardar'); btn.disabled = true; btn.textContent = 'Guardando…';
+    api('POST', { accion: 'crear', pago: pago }).then(function (data) {
+      btn.disabled = false; btn.textContent = 'Guardar pago';
+      if (data.error === 'auth') return show('vista-login');
+      if (data.error === 'validacion' && data.errores) return marcarErrores(data.errores);
+      if (!data.ok) { $('form-error').textContent = data.mensaje || 'No se pudo guardar. Inténtalo de nuevo.'; $('form-error').hidden = false; return; }
+      state.pagos.push(data.pago);
+      try { localStorage.setItem('edg_pagos_quien', pago.registradoPor); } catch (_) {}
+      f.reset();
+      f.fecha.value = hoyLocal();
+      f.registradoPor.value = pago.registradoPor;
+      $('dup-warn').hidden = true;
+      pintar();
+      toast('Guardado <b>' + esc(data.pago.id) + '</b> · ' + usd.format(data.pago.monto) + ' a ' + esc(data.pago.beneficiario));
+      f.monto.focus();
+    });
+  });
+
+  // ---------- Start ----------
+  $('fecha').value = hoyLocal();
+  try { $('registradoPor').value = localStorage.getItem('edg_pagos_quien') || ''; } catch (_) {}
+  cargar();
+})();
+</script>
+</body>
+</html>
