@@ -13,6 +13,8 @@
  * configurar() solo hace falta para montar una hoja nueva desde cero.
  */
 
+// Hoja de Google con los pagos (sirve también si el script no está dentro de la hoja).
+var ID_LIBRO = '1iUzk_MJwZmRyTSgiNymJQYXda_CJ4ZJtNM5YdqOg-DI';
 var HOJA = 'Pagos';
 var RESUMEN = 'Resumen';
 var PROPIEDAD_SECRETA = 'PAGOS_SECRET';
@@ -23,7 +25,7 @@ var ENCABEZADOS = [
 var COL_ESTADO = 10; // J
 
 function configurar() {
-  var libro = SpreadsheetApp.getActiveSpreadsheet();
+  var libro = libro_();
   var hoja = libro.getSheetByName(HOJA) || libro.insertSheet(HOJA, 0);
   if (hoja.getLastRow() === 0) hoja.appendRow(ENCABEZADOS);
   hoja.getRange(1, 1, 1, ENCABEZADOS.length)
@@ -72,6 +74,10 @@ function configurar() {
   Logger.log('PAGOS_SCRIPT_SECRET = ' + props.getProperty(PROPIEDAD_SECRETA));
 }
 
+function libro_() {
+  return SpreadsheetApp.getActiveSpreadsheet() || SpreadsheetApp.openById(ID_LIBRO);
+}
+
 function doGet() {
   return responder({ ok: true, servicio: 'registro-de-pagos' });
 }
@@ -99,7 +105,7 @@ function doPost(e) {
 // La clave secreta está en la pestaña oculta "Config" (celda B1);
 // si no existe, se usa la propiedad del script que crea configurar().
 function secreto_() {
-  var config = SpreadsheetApp.getActiveSpreadsheet().getSheetByName('Config');
+  var config = libro_().getSheetByName('Config');
   var valor = config ? String(config.getRange('B1').getValue() || '').trim() : '';
   return valor || PropertiesService.getScriptProperties().getProperty(PROPIEDAD_SECRETA);
 }
@@ -109,7 +115,7 @@ function responder(objeto) {
 }
 
 function hoja_() {
-  var hoja = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(HOJA);
+  var hoja = libro_().getSheetByName(HOJA);
   if (!hoja) throw new Error('Falta la pestaña "Pagos". Ejecuta configurar() en Apps Script.');
   return hoja;
 }
