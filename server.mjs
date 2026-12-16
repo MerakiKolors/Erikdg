@@ -6,6 +6,7 @@ import { Readable } from 'node:stream';
 import { loadLocalEnv } from './lib/env.js';
 import { handleChatRequest } from './lib/assistant.js';
 import { guardManual, handleManualAccess, manualPassword } from './lib/manual-auth.js';
+import { handlePagos } from './lib/pagos.js';
 
 const root = dirname(fileURLToPath(import.meta.url));
 const port = Number(process.env.PORT) || 4173;
@@ -76,6 +77,20 @@ const server = createServer(async (req, res) => {
         body: req.method === 'GET' || req.method === 'HEAD' ? undefined : Buffer.concat(chunks),
       });
       const response = await handleManualAccess(request, { password: manualPassword(), secure: false });
+      res.statusCode = response.status;
+      response.headers.forEach((value, key) => res.setHeader(key, value));
+      res.end(await response.text());
+      return;
+    }
+    if (url.pathname === '/api/pagos') {
+      const chunks = [];
+      for await (const chunk of req) chunks.push(chunk);
+      const request = new Request(`http://localhost${req.url}`, {
+        method: req.method,
+        headers: { 'content-type': req.headers['content-type'] || '', cookie: req.headers.cookie || '' },
+        body: req.method === 'GET' || req.method === 'HEAD' ? undefined : Buffer.concat(chunks),
+      });
+      const response = await handlePagos(request, { secure: false });
       res.statusCode = response.status;
       response.headers.forEach((value, key) => res.setHeader(key, value));
       res.end(await response.text());
