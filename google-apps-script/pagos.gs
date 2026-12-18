@@ -127,7 +127,7 @@ function textoSeguro_(valor) {
 }
 
 function fechaTexto_(valor, formato) {
-  if (valor instanceof Date) return Utilities.formatDate(valor, Session.getScriptTimeZone(), formato);
+  if (valor instanceof Date) return Utilities.formatDate(valor, libro_().getSpreadsheetTimeZone(), formato);
   return String(valor || '');
 }
 
@@ -163,7 +163,8 @@ function crear(pago) {
   var monto = Number(pago.monto);
   if (!(monto > 0)) throw new Error('Monto no válido.');
   var partes = pago.fecha.split('-');
-  var fecha = new Date(Number(partes[0]), Number(partes[1]) - 1, Number(partes[2]));
+  // A mediodía: así el día no cambia aunque el script y la hoja tengan zonas horarias distintas.
+  var fecha = new Date(Number(partes[0]), Number(partes[1]) - 1, Number(partes[2]), 12);
 
   var cerrojo = LockService.getScriptLock();
   cerrojo.waitLock(20000);
