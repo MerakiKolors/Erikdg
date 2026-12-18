@@ -8,16 +8,16 @@
 ## Guion (30 s)
 | Tiempo | Escena |
 |---|---|
-| 0–3 s | Erik saluda: "INVESTORS & AGENTS · The price just dropped." |
+| 0–3 s | Erik saluda frente a One Thousand Museum: "INVESTORS & AGENTS · The price just dropped." |
 | 3–6 s | La torre: ONE THOUSAND MUSEUM · Residence 3901 · 39th floor · Zaha Hadid Architects |
 | 6–10 s | "Just under $7 Million" tachado → **Now $6.5 MILLION** · Reduced $500,000 |
 | 10–15.7 s | Same floor. Same layout. 3901 $6.5M vs 3902 $7.195M (closed Aug.) · Nearly $700,000 below |
 | 15.7–22.7 s | Montaje: Biscayne Bay, 4,635 sq ft, 4 bed · 5 bath + 3 parking, terraza (virtual staging), baño principal |
-| 22.7–25.7 s | Erik señalando: "You're invited. Come enjoy 3901 at its new value." |
+| 22.7–25.7 s | Erik señalando la torre: "You're invited. Come enjoy 3901 at its new value." |
 | 25.7–30 s | CTA: DM "3901" for your private tour, logo, contacto y aviso legal |
 
 ## Notas de compliance
-- El cartel "FOR RENT" de otra inmobiliaria y la placa del auto están difuminados en la foto de Erik en la calle.
+- Las fotos de Erik se tomaron frente a One Thousand Museum (v2). En el cierre va su retrato oficial.
 - La foto de la terraza al atardecer lleva la etiqueta "Virtually staged".
 - La foto de la torre (SkyAlign) está recortada igual que en el carrusel.
 - Fuentes: Montserrat y Baskervville (OFL).
