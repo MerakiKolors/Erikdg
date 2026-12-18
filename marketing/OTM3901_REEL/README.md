@@ -1,6 +1,8 @@
 # One Thousand Museum 3901 — Reel "New Value"
 
-- **01_REEL/** `OTM3901_Reel_01_NewValue.mp4`: 1080×1920, 30 fps, 30 s, H.264, **sin música**. El audio con licencia o tendencia se agrega en Instagram.
+- **01_REEL/** `OTM3901_Reel_01_NewValue.mp4`: 1080×1920, 30 fps, 30 s, H.264 + AAC, **con música**.
+- **01_REEL/** `OTM3901_Reel_01_NewValue_NoMusic.mp4`: el mismo video sin audio, para usar audio de tendencia en Instagram.
+- **Música:** pista instrumental original generada con ElevenLabs Music v2.5 vía Higgsfield (job fb9e17f7). Confirmar que el plan de Higgsfield cubre el uso comercial.
 - **04_PREVIEWS/**: versión de 720p y hoja de contactos.
 - **05_SOURCE_EDITABLE/reel/**: proyecto HyperFrames (HTML y GSAP). Para volver a renderizar:
   `cd 05_SOURCE_EDITABLE/reel && npx hyperframes@0.10.46 render -o out.mp4`
