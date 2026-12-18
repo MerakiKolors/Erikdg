@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="en" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="assets/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "Montserrat"; src: url("assets/fonts/montserrat-latin-300-normal.woff2"); font-weight: 300; }
+      @font-face { font-family: "Montserrat"; src: url("assets/fonts/montserrat-latin-400-normal.woff2"); font-weight: 400; }
+      @font-face { font-family: "Montserrat"; src: url("assets/fonts/montserrat-latin-600-normal.woff2"); font-weight: 600; }
+      @font-face { font-family: "Montserrat"; src: url("assets/fonts/montserrat-latin-700-normal.woff2"); font-weight: 700; }
+      @font-face { font-family: "Montserrat"; src: url("assets/fonts/montserrat-latin-800-normal.woff2"); font-weight: 800; }
+      @font-face { font-family: "Baskervville"; src: url("assets/fonts/baskervville-latin-400-normal.woff2"); font-weight: 400; }
+      @font-face { font-family: "Baskervville"; src: url("assets/fonts/baskervville-latin-500-normal.woff2"); font-weight: 500; }
+      @font-face { font-family: "Baskervville"; src: url("assets/fonts/baskervville-latin-400-italic.woff2"); font-weight: 400; font-style: italic; }
+      @font-face { font-family: "Baskervville"; src: url("assets/fonts/baskervville-latin-500-italic.woff2"); font-weight: 500; font-style: italic; }
+
+      :root {
+        --ground: #0a0a0b;
+        --ink: #f4ede1;
+        --gold: #c89733;
+        --gold-soft: #d9b46a;
+        --sans: "Montserrat", sans-serif;
+        --serif: "Baskervville", serif;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--ground); }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; color: var(--ink); font-family: var(--sans); }
+
+      .clip { position: absolute; inset: 0; overflow: hidden; }
+      .bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform-origin: 50% 50%; will-change: transform; }
+      .shade { position: absolute; inset: 0; }
+      .mask { display: block; overflow: hidden; padding-bottom: 0.14em; margin-bottom: -0.14em; }
+      .mask > span { display: block; will-change: transform; }
+
+      .eyebrow { font: 600 32px/1 var(--sans); letter-spacing: 0.32em; text-transform: uppercase; color: var(--gold-soft); text-shadow: 0 2px 18px rgba(0,0,0,0.9); }
+      .serif { font-family: var(--serif); font-weight: 400; }
+      .italic { font-style: italic; }
+      .gold { color: var(--gold); }
+      .center { text-align: center; }
+
+      /* S1 hook */
+      #s1 .txt { position: absolute; left: 90px; right: 90px; top: 320px; }
+      #s1 h1 { font: 400 128px/1.0 var(--serif); letter-spacing: -0.01em; margin-top: 30px; }
+
+      /* S2 tower */
+      #s2 .txt { position: absolute; left: 0; right: 0; top: 850px; text-align: center; }
+      #s2 .name { font: 300 76px/1 var(--sans); letter-spacing: 0.08em; }
+      #s2 .name b { font-weight: 700; }
+      #s2 .sub { font: italic 400 58px/1.2 var(--serif); color: var(--gold-soft); margin-top: 34px; }
+      #s2 .by { font: 500 30px/1 var(--sans); letter-spacing: 0.3em; text-transform: uppercase; margin-top: 34px; opacity: 0.85; }
+
+      /* S3 price */
+      #s3 .txt { position: absolute; left: 0; right: 0; top: 520px; text-align: center; }
+      #s3 .was { position: relative; display: inline-block; font: 400 120px/1 var(--serif); color: #cfc7b9; margin-top: 24px; }
+      #s3 .strike { position: absolute; left: -16px; right: -16px; top: 54%; height: 9px; background: var(--gold); transform-origin: 0 50%; }
+      #s3 .now { font: 400 230px/0.9 var(--serif); margin-top: 120px; }
+      #s3 .now em { font-style: italic; color: var(--gold); }
+      #s3 .million { font: 500 120px/1 var(--serif); letter-spacing: 0.02em; margin-top: 6px; }
+      #s3 .chip { display: inline-block; margin-top: 54px; padding: 22px 40px; border: 2px solid var(--gold); border-radius: 999px; font: 700 36px/1 var(--sans); letter-spacing: 0.14em; color: var(--ink); background: rgba(10,10,11,0.55); }
+
+      /* S4 compare */
+      #s4 .txt { position: absolute; left: 90px; right: 90px; top: 300px; }
+      #s4 .l1 { font: italic 400 92px/1.08 var(--serif); }
+      #s4 .l2 { font: 700 64px/1.1 var(--sans); margin-top: 16px; letter-spacing: -0.01em; }
+      #s4 .card { margin-top: 60px; border: 2px solid rgba(200,151,51,0.75); border-radius: 34px; background: rgba(12,12,13,0.78); padding: 48px 30px 40px; }
+      #s4 .cols { display: flex; }
+      #s4 .col { flex: 1; text-align: center; }
+      #s4 .col + .col { border-left: 1px solid rgba(244,237,225,0.25); }
+      #s4 .p { font: 400 96px/1 var(--serif); }
+      #s4 .lab { font: 600 28px/1 var(--sans); letter-spacing: 0.1em; margin-top: 22px; opacity: 0.9; }
+      #s4 .foot { text-align: center; font: 400 28px/1.3 var(--sans); margin-top: 34px; padding-top: 28px; border-top: 1px solid rgba(244,237,225,0.18); opacity: 0.9; }
+      #s4 .big { font: 400 116px/1 var(--serif); margin-top: 64px; }
+      #s4 .below { font: italic 400 72px/1.1 var(--serif); color: var(--gold); margin-top: 10px; }
+      #s4 .src { font: 600 28px/1 var(--sans); letter-spacing: 0.22em; margin-top: 30px; opacity: 0.6; }
+
+      /* S5 montage */
+      .shot .cap { position: absolute; left: 90px; right: 150px; top: 880px; }
+      .shot .k { font: 800 92px/1 var(--sans); letter-spacing: -0.02em; }
+      .shot .k2 { font: italic 400 60px/1.15 var(--serif); color: var(--gold-soft); margin-top: 18px; }
+      .shot .bar { width: 120px; height: 8px; background: var(--gold); margin-bottom: 34px; transform-origin: 0 50%; }
+      .tag { position: absolute; right: 150px; top: 290px; font: 600 28px/1 var(--sans); letter-spacing: 0.2em; text-transform: uppercase; padding: 12px 18px; background: rgba(0,0,0,0.55); color: #fff; }
+
+      /* S6 invite */
+      #s6 .txt { position: absolute; left: 80px; right: 80px; top: 250px; text-align: center; }
+      #s6 h2 { font: italic 400 150px/1 var(--serif); text-shadow: 0 6px 40px rgba(0,0,0,0.45); }
+      #s6 p { font: 700 54px/1.3 var(--sans); margin-top: 30px; text-shadow: 0 4px 24px rgba(0,0,0,0.6); }
+
+      /* S7 CTA */
+      #s7 .wrap { position: absolute; left: 0; right: 0; top: 260px; text-align: center; }
+      #s7 .avatar { width: 230px; height: 230px; border-radius: 50%; border: 5px solid var(--gold); object-fit: cover; object-position: 50% 18%; box-shadow: 0 0 90px rgba(200,151,51,0.45); }
+      #s7 .logo { width: 760px; margin-top: 50px; }
+      #s7 .dm { font: 800 150px/1 var(--sans); margin-top: 70px; letter-spacing: -0.02em; }
+      #s7 .dm span { color: var(--gold); display: inline-block; }
+      #s7 .for { font: italic 400 64px/1.1 var(--serif); margin-top: 18px; }
+      #s7 .contact { font: 500 40px/1.55 var(--sans); margin-top: 56px; }
+      #s7 .contact .ph { color: var(--gold); font-weight: 400; font-size: 56px; }
+      #s7 .legal { position: absolute; left: 110px; right: 110px; top: 1470px; font: 400 28px/1.4 var(--sans); color: rgba(244,237,225,0.78); text-align: center; text-wrap: balance; }
+
+      #flash { position: absolute; inset: 0; background: #fff; opacity: 0; pointer-events: none; z-index: 50; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="30" data-width="1080" data-height="1920">
+
+      <!-- S1 · Hook: Erik waves in -->
+      <section id="s1" class="clip" data-start="0" data-duration="3" data-track-index="0">
+        <img class="bg" src="assets/erik-wave.jpg" style="object-position: 50% 30%" />
+        <div class="shade" style="background: linear-gradient(180deg, rgba(0,0,0,0.92) 0%, rgba(0,0,0,0.7) 30%, rgba(0,0,0,0) 52%)"></div>
+        <div class="txt">
+          <div class="mask"><span class="eyebrow">Investors &amp; Agents</span></div>
+          <h1>
+            <span class="mask"><span>The price</span></span>
+            <span class="mask"><span class="italic gold">just dropped.</span></span>
+          </h1>
+        </div>
+      </section>
+
+      <!-- S2 · The tower -->
+      <section id="s2" class="clip" data-start="2.9" data-duration="3.1" data-track-index="1">
+        <img class="bg" src="assets/tower-up.jpg" style="object-position: 50% 0%" />
+        <div class="shade" style="background: linear-gradient(0deg, rgba(0,0,0,0.92) 0%, rgba(0,0,0,0.6) 42%, rgba(0,0,0,0) 66%)"></div>
+        <div class="txt">
+          <div class="name"><span class="mask"><span>ONE THOUSAND <b>MUSEUM</b></span></span></div>
+          <div class="sub"><span class="mask"><span>Residence 3901 · 39th floor</span></span></div>
+          <div class="by"><span class="mask"><span>Zaha Hadid Architects</span></span></div>
+        </div>
+      </section>
+
+      <!-- S3 · New price -->
+      <section id="s3" class="clip" data-start="5.9" data-duration="4.4" data-track-index="0">
+        <img class="bg" id="render" src="assets/tower-render.jpg" style="object-fit: contain; object-position: 50% 100%; opacity: 0.55" />
+        <div class="shade" style="background: radial-gradient(ellipse at 50% 45%, rgba(10,10,11,0.35) 0%, rgba(10,10,11,0.85) 70%)"></div>
+        <div class="txt">
+          <div class="eyebrow" id="s3-eb">Just under</div>
+          <div class="was" id="was">$7 Million<i class="strike" id="strike"></i></div>
+          <div class="now" id="now">Now <em>$6.5</em></div>
+          <div class="million" id="million">MILLION</div>
+          <div class="chip" id="chip">REDUCED $500,000</div>
+        </div>
+      </section>
+
+      <!-- S4 · Same floor comparison -->
+      <section id="s4" class="clip" data-start="10.2" data-duration="5.5" data-track-index="1">
+        <img class="bg" src="assets/corner-view.jpg" style="object-position: 30% 50%; filter: blur(6px) brightness(0.45)" />
+        <div class="shade" style="background: linear-gradient(180deg, rgba(10,10,11,0.55), rgba(10,10,11,0.8))"></div>
+        <div class="txt">
+          <div class="l1"><span class="mask"><span>Same floor.</span></span><span class="mask"><span>Same layout.</span></span></div>
+          <div class="l2"><span class="mask"><span>A very different number.</span></span></div>
+          <div class="card" id="card">
+            <div class="cols">
+              <div class="col" id="c1"><div class="p gold">$6.5M</div><div class="lab">3901 · NOW</div></div>
+              <div class="col" id="c2"><div class="p">$7.195M</div><div class="lab">3902 · CLOSED AUG.</div></div>
+            </div>
+          </div>
+          <div class="center">
+            <div class="big"><span class="mask"><span>Nearly $700,000</span></span></div>
+            <div class="below"><span class="mask"><span>below the sale across the hall.</span></span></div>
+            <div class="src" id="src">3902 SALE PER PUBLIC CLOSING RECORD</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- S5 · Montage -->
+      <section id="m1" class="clip shot" data-start="15.7" data-duration="1.4" data-track-index="0">
+        <img class="bg" src="assets/bay-view.jpg" style="object-position: 50% 50%" />
+        <div class="shade" style="background: linear-gradient(0deg, rgba(0,0,0,0) 22%, rgba(0,0,0,0.72) 40%, rgba(0,0,0,0.72) 58%, rgba(0,0,0,0) 78%)"></div>
+        <div class="cap"><div class="bar"></div><div class="k">Biscayne Bay</div><div class="k2">from floor 39</div></div>
+      </section>
+      <section id="m2" class="clip shot" data-start="17.1" data-duration="1.4" data-track-index="1">
+        <img class="bg" src="assets/living-bay.jpg" style="object-position: 50% 50%" />
+        <div class="shade" style="background: linear-gradient(0deg, rgba(0,0,0,0) 22%, rgba(0,0,0,0.72) 40%, rgba(0,0,0,0.72) 58%, rgba(0,0,0,0) 78%)"></div>
+        <div class="cap"><div class="bar"></div><div class="k">4,635 sq ft</div><div class="k2">open bay living</div></div>
+      </section>
+      <section id="m3" class="clip shot" data-start="18.5" data-duration="1.4" data-track-index="0">
+        <img class="bg" src="assets/kitchen-island.jpg" style="object-position: 50% 50%" />
+        <div class="shade" style="background: linear-gradient(0deg, rgba(0,0,0,0) 22%, rgba(0,0,0,0.72) 40%, rgba(0,0,0,0.72) 58%, rgba(0,0,0,0) 78%)"></div>
+        <div class="cap"><div class="bar"></div><div class="k">4 bed · 5 bath</div><div class="k2">+ 3 parking</div></div>
+      </section>
+      <section id="m4" class="clip shot" data-start="19.9" data-duration="1.4" data-track-index="1">
+        <img class="bg" src="assets/terrace-sunset.jpg" style="object-position: 50% 50%" />
+        <div class="shade" style="background: linear-gradient(0deg, rgba(0,0,0,0) 22%, rgba(0,0,0,0.72) 40%, rgba(0,0,0,0.72) 58%, rgba(0,0,0,0) 78%)"></div>
+        <div class="tag">Virtually staged</div>
+        <div class="cap"><div class="bar"></div><div class="k">Bay terraces</div><div class="k2">at golden hour</div></div>
+      </section>
+      <section id="m5" class="clip shot" data-start="21.3" data-duration="1.4" data-track-index="0">
+        <img class="bg" src="assets/primary-bath-tub.jpg" style="object-position: 50% 50%" />
+        <div class="shade" style="background: linear-gradient(0deg, rgba(0,0,0,0) 22%, rgba(0,0,0,0.72) 40%, rgba(0,0,0,0.72) 58%, rgba(0,0,0,0) 78%)"></div>
+        <div class="cap"><div class="bar"></div><div class="k">Spa primary bath</div><div class="k2">freestanding tub</div></div>
+      </section>
+
+      <!-- S6 · Erik's invitation -->
+      <section id="s6" class="clip" data-start="22.7" data-duration="3" data-track-index="1">
+        <img class="bg" src="assets/erik-point.jpg" style="object-position: 50% 50%" />
+        <div class="shade" style="background: linear-gradient(180deg, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.5) 32%, rgba(0,0,0,0) 50%)"></div>
+        <div class="txt">
+          <h2><span class="mask"><span>You're invited.</span></span></h2>
+          <p><span class="mask"><span>Come enjoy 3901</span></span><span class="mask"><span>at its <span style="color:#e2bd6e">new value.</span></span></span></p>
+        </div>
+      </section>
+
+      <!-- S7 · CTA -->
+      <section id="s7" class="clip" data-start="25.7" data-duration="4.3" data-track-index="0">
+        <img class="bg" src="assets/terrace-bay.jpg" style="object-position: 40% 50%; filter: blur(8px) brightness(0.32)" />
+        <div class="wrap">
+          <img class="avatar" id="avatar" src="assets/erik-2026.jpg" />
+          <div><img class="logo" id="logo" src="assets/header-erik-parsiani.png" /></div>
+          <div class="dm" id="dm">DM <span>“3901”</span></div>
+          <div class="for" id="for">for your private tour</div>
+          <div class="contact" id="contact">
+            <div class="ph">+1 (305) 902-0139</div>
+            <div>erikdavidg.com · erik@parsiani.com</div>
+          </div>
+        </div>
+        <div class="legal" id="legal">Deemed reliable, not guaranteed. Some images virtually staged.</div>
+      </section>
+
+      <div id="flash"></div>
+    </div>
+
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      const E = "power3.out";
+      const ups = (sel, t, step = 0.12, dur = 0.55) =>
+        tl.fromTo(sel, { yPercent: 110 }, { yPercent: 0, duration: dur, ease: "power4.out", stagger: step }, t);
+      const flash = (t, peak = 0.85) =>
+        tl.fromTo("#flash", { opacity: peak }, { opacity: 0, duration: 0.28, ease: "power2.out", immediateRender: false }, t);
+
+      // S1 — hook
+      tl.fromTo("#s1 .bg", { scale: 1.3, rotation: -1.5 }, { scale: 1.05, rotation: 0, duration: 3, ease: "power2.out" }, 0);
+      ups("#s1 .mask > span", 0.15, 0.22);
+      tl.fromTo("#s1 h1", { scale: 1.08 }, { scale: 1, duration: 0.9, ease: E, transformOrigin: "0% 50%" }, 0.35);
+
+      // S2 — tower
+      flash(2.9);
+      tl.fromTo("#s2 .bg", { scale: 1.35, yPercent: 6 }, { scale: 1.05, yPercent: 0, duration: 3.1, ease: "power2.out" }, 2.9);
+      ups("#s2 .mask > span", 3.2, 0.2, 0.6);
+      tl.fromTo("#s2 .name", { scale: 1.25, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.9, ease: E }, 3.2);
+
+      // S3 — price drop
+      flash(5.9, 0.6);
+      tl.fromTo("#render", { yPercent: 25, scale: 1.25 }, { yPercent: 0, scale: 1.05, duration: 4.4, ease: "power2.out" }, 5.9);
+      tl.fromTo(["#s3-eb", "#was"], { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.45, ease: E, stagger: 0.12 }, 6.05);
+      tl.fromTo("#strike", { scaleX: 0 }, { scaleX: 1, duration: 0.35, ease: "power2.inOut" }, 6.8);
+      tl.to(["#s3-eb", "#was"], { opacity: 0.45, duration: 0.3 }, 7.15);
+      tl.fromTo("#now", { opacity: 0, scale: 2.2 }, { opacity: 1, scale: 1, duration: 0.45, ease: "expo.out" }, 7.3);
+      tl.fromTo("#s3 .txt", { x: 0 }, { keyframes: [{ x: -14, duration: 0.05 }, { x: 12, duration: 0.05 }, { x: -6, duration: 0.05 }, { x: 0, duration: 0.05 }] }, 7.42);
+      tl.fromTo("#million", { opacity: 0, y: 40, scaleX: 1.4 }, { opacity: 1, y: 0, scaleX: 1, duration: 0.6, ease: E }, 7.65);
+      tl.fromTo("#chip", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.5, ease: "back.out(2)" }, 8.3);
+
+      // S4 — comparison
+      flash(10.2, 0.5);
+      tl.fromTo("#s4 .bg", { scale: 1.15 }, { scale: 1.02, duration: 5.5, ease: "none" }, 10.2);
+      ups("#s4 .l1 .mask > span", 10.35, 0.3);
+      ups("#s4 .l2 .mask > span", 11.0);
+      tl.fromTo("#card", { opacity: 0, y: 60, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.55, ease: E }, 11.6);
+      tl.fromTo("#c1", { x: -60, opacity: 0 }, { x: 0, opacity: 1, duration: 0.45, ease: E }, 11.8);
+      tl.fromTo("#c2", { x: 60, opacity: 0 }, { x: 0, opacity: 1, duration: 0.45, ease: E }, 11.95);
+      tl.fromTo("#c1 .p", { scale: 1 }, { scale: 1.12, duration: 0.25, yoyo: true, repeat: 1, ease: "power2.out" }, 12.5);
+      ups("#s4 .center .mask > span", 13.0, 0.3, 0.6);
+      tl.fromTo("#src", { opacity: 0 }, { opacity: 0.6, duration: 0.4 }, 13.7);
+
+      // S5 — montage (alternating push / pan)
+      const shots = [
+        ["#m1", 15.7, { scale: 1.35, xPercent: -8 }, { scale: 1.1, xPercent: 8 }],
+        ["#m2", 17.1, { scale: 1.1, xPercent: 10 }, { scale: 1.3, xPercent: -6 }],
+        ["#m3", 18.5, { scale: 1.4, xPercent: 0 }, { scale: 1.1, xPercent: 0 }],
+        ["#m4", 19.9, { scale: 1.15, xPercent: -10 }, { scale: 1.2, xPercent: 10 }],
+        ["#m5", 21.3, { scale: 1.4, xPercent: 6 }, { scale: 1.12, xPercent: -4 }],
+      ];
+      shots.forEach(([id, t, from, to]) => {
+        flash(t, 0.45);
+        tl.fromTo(id + " .bg", from, { ...to, duration: 1.4, ease: "power1.out" }, t);
+        tl.fromTo(id + " .bar", { scaleX: 0 }, { scaleX: 1, duration: 0.35, ease: E }, t + 0.08);
+        tl.fromTo(id + " .k", { opacity: 0, x: -50 }, { opacity: 1, x: 0, duration: 0.35, ease: E }, t + 0.12);
+        tl.fromTo(id + " .k2", { opacity: 0, x: -50 }, { opacity: 1, x: 0, duration: 0.35, ease: E }, t + 0.22);
+      });
+
+      // S6 — invitation
+      flash(22.7, 0.8);
+      tl.fromTo("#s6 .bg", { scale: 1.25, yPercent: 3 }, { scale: 1.04, yPercent: 0, duration: 3, ease: "power2.out" }, 22.7);
+      ups("#s6 h2 .mask > span", 22.95, 0.1, 0.65);
+      tl.fromTo("#s6 h2", { scale: 1.25 }, { scale: 1, duration: 0.8, ease: "expo.out" }, 22.95);
+      ups("#s6 p .mask > span", 23.6, 0.18);
+
+      // S7 — CTA
+      flash(25.7, 0.5);
+      tl.fromTo("#s7 .bg", { scale: 1.2 }, { scale: 1.05, duration: 4.3, ease: "none" }, 25.7);
+      tl.fromTo("#avatar", { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.5, ease: "back.out(1.8)" }, 25.8);
+      tl.fromTo("#logo", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.5, ease: E }, 26.05);
+      tl.fromTo("#dm", { opacity: 0, scale: 1.6 }, { opacity: 1, scale: 1, duration: 0.45, ease: "expo.out" }, 26.35);
+      tl.fromTo("#for", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.45, ease: E }, 26.65);
+      tl.fromTo("#contact", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.5, ease: E }, 26.9);
+      tl.fromTo("#legal", { opacity: 0 }, { opacity: 1, duration: 0.5 }, 27.1);
+      tl.fromTo("#dm span", { scale: 1 }, { scale: 1.08, duration: 0.3, yoyo: true, repeat: 3, ease: "sine.inOut", transformOrigin: "50% 50%" }, 27.5);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>
