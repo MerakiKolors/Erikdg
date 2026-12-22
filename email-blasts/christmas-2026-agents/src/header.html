@@ -1,0 +1,30 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>html,body{margin:0;background:#000}#s{position:relative;width:600px;height:230px;background:#000;overflow:hidden}
+#s img{position:absolute;left:80px;top:62px;width:440px}</style></head>
+<body><div id="s"><img src="thumb/logo04.png"></div>
+<script>
+const P=new URLSearchParams(location.search);const F=+(P.get('f')||0),N=+(P.get('n')||12);
+const G='#C89733',W='#FFFFFF';
+let seed=11;const rnd=()=>{seed=(seed*16807)%2147483647;return (seed-1)/2147483646;};
+const tw=ph=>0.5+0.5*Math.sin(2*Math.PI*(F/N+ph));
+let s='<svg width="600" height="230" style="position:absolute;left:0;top:0" xmlns="http://www.w3.org/2000/svg">';
+// light string: scallops across the top
+const sc=6, w=600/sc; let d='M0 6';
+for(let i=0;i<sc;i++){d+=` Q${i*w+w/2} 46 ${(i+1)*w} 6`;}
+s+=`<path d="${d}" stroke="${W}" stroke-width="1.2" fill="none" opacity=".6"/>`;
+for(let i=0;i<sc;i++){for(let k=1;k<8;k++){const t=k/8;const x0=i*w,x1=(i+1)*w,qx=i*w+w/2;
+  const x=(1-t)*(1-t)*x0+2*(1-t)*t*qx+t*t*x1;const y=(1-t)*(1-t)*6+2*(1-t)*t*46+t*t*6;
+  const o=tw(rnd());const col=(i*8+k)%3===0?G:W;
+  s+=`<rect x="${x-1.5}" y="${y-2}" width="3" height="4" fill="${W}" opacity=".7"/>`;
+  s+=`<circle cx="${x}" cy="${y+6}" r="${7+3*o}" fill="${col}" opacity="${(0.06+0.2*o).toFixed(2)}"/>`;
+  s+=`<ellipse cx="${x}" cy="${y+6}" rx="3.4" ry="4.6" fill="${col}" opacity="${(0.5+0.5*o).toFixed(2)}"/>`;}}
+// sparkles away from the logo
+seed=77;
+for(let k=0;k<34;k++){const x=rnd()*600,y=50+rnd()*175; if(x>70&&x<530&&y>55&&y<200) continue;
+  const o=tw(rnd());const col=rnd()<.4?G:W;
+  s+=`<circle cx="${x}" cy="${y}" r="${(0.8+1.4*o).toFixed(1)}" fill="${col}" opacity="${(0.15+0.8*o).toFixed(2)}"/>`;
+  if(o>.8) s+=`<path d="M${x-5} ${y}h10M${x} ${y-5}v10" stroke="${col}" stroke-width=".8" opacity="${(o-.6).toFixed(2)}"/>`;}
+s+='</svg>';
+document.getElementById('s').insertAdjacentHTML('afterbegin',s);
+</script></body></html>
