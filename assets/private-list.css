@@ -7,8 +7,8 @@
 .pl .pl-serif.pl-serif{font-family:var(--pl-serif)!important;font-size-adjust:none!important;word-spacing:normal!important;letter-spacing:-.005em}
 
 /* Home: misma cuadrícula que los demás módulos (contenido de 1200 px, márgenes de 25/35/60 px).
-   Parallax: private-list-parallax.js escribe en --pl-progress el avance del scroll, de 0 a 1. En móvil la foto se mueve
-   dentro de su marco; en escritorio se ve entera (16:9) y se mueve completa, para no recortarla. */
+   Parallax: private-list-parallax.js escribe en --pl-progress el avance del scroll, de 0 a 1, y la foto se mueve
+   dentro de su marco. En escritorio el módulo se divide por la mitad: texto a la izquierda y foto a todo el alto a la derecha. */
 #private-list{--pl-ink:#000;--pl-gutter:25px;padding:0;scroll-margin-top:0;background:#fff;color:var(--pl-ink)}
 .pl-photo{position:relative;margin:0;overflow:hidden;aspect-ratio:4/5}
 .pl-photo picture{position:absolute;inset:0 0 auto;height:124%;transform:translate3d(0,calc((var(--pl-progress,.5) - 1)*19.35%),0)}
@@ -36,11 +36,13 @@
   .pl .pl-lines li.pl-serif{font-size:clamp(25px,2.5vw,36px)!important;line-height:1.2!important}
 }
 @media(min-width:900px){
-  #private-list{--pl-gutter:35px;display:grid;grid-template-columns:minmax(0,39fr) minmax(0,61fr);gap:40px;align-items:center;padding:96px max(var(--pl-gutter),calc((100% - 1200px)/2))}
-  .pl-photo{order:2;transform:translate3d(0,calc((var(--pl-progress,.5) - .5)*120px),0)}
-  .pl-body{padding:0}
+  #private-list{--pl-gutter:35px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:clamp(560px,46vw,720px);padding:0 max(var(--pl-gutter),calc((100% - 1200px)/2))}
+  .pl-photo{order:2;aspect-ratio:auto}
+  .pl-photo picture{height:124%;transform:translate3d(0,calc((var(--pl-progress,.5) - 1)*19.35%),0)}
+  .pl-photo img{object-position:9% 50%}
+  .pl-body{align-content:center;padding:64px 40px 64px 0}
 }
-@media(min-width:1001px){#private-list{--pl-gutter:60px;gap:60px}}
+@media(min-width:1001px){#private-list{--pl-gutter:60px}.pl-body{padding-right:60px}}
 
 /* Invitación al final de cada listing */
 .pl-invite{border-top:1px solid #C8973366;padding:56px 24px}
