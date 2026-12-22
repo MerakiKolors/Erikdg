@@ -23,10 +23,10 @@
 #private-list .pl-cta:focus-visible{outline-color:var(--pl-ink)}
 
 @media(max-width:699px){
-  #private-list h2.pl-title{position:absolute;z-index:1;top:3.45vw;left:max(24px,6.2vw);margin:0;max-width:none;color:#000;font-size:12vw!important;font-weight:400!important;letter-spacing:.01em!important;line-height:1.33!important;text-wrap:initial;white-space:nowrap}
+  #private-list h2.pl-title{position:absolute;z-index:1;top:3.45vw;left:max(24px,6.2vw);margin:0;max-width:none;color:#000;font-size:12vw!important;font-weight:300!important;letter-spacing:.01em!important;line-height:1.33!important;text-wrap:initial;white-space:nowrap}
   .pl-title span{display:block;height:1.33em}
   #private-list .pl-title .editorial{height:calc(1.33em/1.12);color:inherit;font-size:1.12em!important;line-height:calc(1.33/1.12)!important}
-  /* En móvil LIST cae sobre la pared oscura de la terraza */
+  /* En móvil «List» cae sobre la pared oscura de la terraza */
   .pl-title span:last-child{color:#fff}
   .pl-cta.pl-cta{width:100%}
 }
