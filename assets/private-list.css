@@ -6,18 +6,18 @@
 .pl{--pl-gold:#C89733;--pl-serif:'Cormorant Garamond',Garamond,Georgia,serif;--pl-sans:Futura,'Jost',Arial,sans-serif;position:relative;background:#000;color:#fff;overflow:hidden}
 .pl .pl-serif.pl-serif{font-family:var(--pl-serif)!important;font-size-adjust:none!important;word-spacing:normal!important;letter-spacing:-.005em}
 
-/* Home: misma cuadrícula que los demás módulos (contenido de 1200 px, márgenes de 25/35/60 px y dos columnas iguales).
-   La foto ocupa todo el alto de la sección, con el crédito dentro; el desplazamiento lo hace private-list-parallax.js. */
+/* Home: misma cuadrícula que los demás módulos (contenido de 1200 px, márgenes de 25/35/60 px).
+   Parallax: private-list-parallax.js escribe en --pl-progress el avance del scroll, de 0 a 1. En móvil la foto se mueve
+   dentro de su marco; en escritorio se ve entera (16:9) y se mueve completa, para no recortarla. */
 #private-list{--pl-ink:#000;--pl-gutter:25px;padding:0;scroll-margin-top:0;background:#fff;color:var(--pl-ink)}
 .pl-photo{position:relative;margin:0;overflow:hidden;aspect-ratio:4/5}
-.pl-photo picture{position:absolute;inset:0 0 auto;height:124%;transform:translate3d(0,-9.7%,0)}
+.pl-photo picture{position:absolute;inset:0 0 auto;height:124%;transform:translate3d(0,calc((var(--pl-progress,.5) - 1)*19.35%),0)}
 .pl-photo img{display:block;width:100%;height:100%;object-fit:cover}
 .pl-photo::after{content:'';position:absolute;inset:auto 0 0;height:110px;background:linear-gradient(to top,#000000b3,#0000);pointer-events:none}
 .pl .pl-photo p.pl-credit{position:absolute;z-index:1;right:16px;bottom:12px;left:16px;margin:0;color:#fff;font-size:12px!important;line-height:1.4!important;text-align:right}
 .pl-body{padding:40px var(--pl-gutter) 60px;display:grid;gap:28px}
 /* Tamaño, peso e itálica del titular: los del resto de módulos (type-system.css) */
 #private-list h2.pl-title{margin:0;color:#000}
-.pl-title span{display:block}
 .pl .pl-title .editorial{color:inherit}
 .pl-lines{list-style:none;margin:0;padding:0}
 .pl .pl-lines li.pl-serif{color:var(--pl-ink);font-size:clamp(29px,7.9vw,36px)!important;font-weight:500!important;line-height:1.16!important;margin:0;padding:0}
@@ -32,15 +32,15 @@
 @media(max-width:699px){.pl-cta.pl-cta{width:100%}}
 @media(min-width:700px){
   .pl-photo{aspect-ratio:16/9}
-  .pl .pl-lines li.pl-serif{font-size:clamp(27px,2.5vw,36px)!important;line-height:1.2!important}
+  .pl-photo picture{height:100%;transform:none}
+  .pl .pl-lines li.pl-serif{font-size:clamp(25px,2.5vw,36px)!important;line-height:1.2!important}
 }
 @media(min-width:900px){
-  #private-list{--pl-gutter:35px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;min-height:clamp(600px,52vw,780px);padding:0 max(var(--pl-gutter),calc((100% - 1200px)/2))}
-  .pl-photo{order:2;aspect-ratio:auto}
-  .pl-photo img{object-position:9% 50%}
-  .pl-body{align-content:center;padding:64px 0}
+  #private-list{--pl-gutter:35px;display:grid;grid-template-columns:minmax(0,39fr) minmax(0,61fr);gap:40px;align-items:center;padding:96px max(var(--pl-gutter),calc((100% - 1200px)/2))}
+  .pl-photo{order:2;transform:translate3d(0,calc((var(--pl-progress,.5) - .5)*120px),0)}
+  .pl-body{padding:0}
 }
-@media(min-width:1001px){#private-list{--pl-gutter:60px;gap:70px}}
+@media(min-width:1001px){#private-list{--pl-gutter:60px;gap:60px}}
 
 /* Invitación al final de cada listing */
 .pl-invite{border-top:1px solid #C8973366;padding:56px 24px}

@@ -1,25 +1,25 @@
 // The Private List: la foto se desplaza más despacio que la página al hacer scroll.
-// La foto mide un 24 % más que su marco (private-list.css), así que nunca deja huecos.
-const EXTRA = 0.24;
-const frame = document.querySelector('#private-list [data-parallax]');
-const layer = frame?.querySelector('picture');
+// Aquí solo se mide el avance (0 = la foto entra por abajo, 1 = sale por arriba); el movimiento está en private-list.css.
+const section = document.getElementById('private-list');
+const frame = section?.querySelector('[data-parallax]');
 const still = matchMedia('(prefers-reduced-motion: reduce)');
 let visible = false;
 let queued = false;
 
 function move() {
   queued = false;
-  if (still.matches) { layer.style.transform = ''; return; }
-  const box = frame.getBoundingClientRect();
-  const progress = Math.min(1, Math.max(0, (innerHeight - box.top) / (innerHeight + box.height)));
-  layer.style.transform = `translate3d(0,${((progress - 1) * EXTRA * box.height).toFixed(1)}px,0)`;
+  if (still.matches) { frame.style.removeProperty('--pl-progress'); return; }
+  // offsetTop no incluye el desplazamiento de la propia foto, así que la medida no se retroalimenta.
+  const top = section.getBoundingClientRect().top + frame.offsetTop;
+  const progress = (innerHeight - top) / (innerHeight + frame.offsetHeight);
+  frame.style.setProperty('--pl-progress', Math.min(1, Math.max(0, progress)).toFixed(4));
 }
 function queue() {
   if (visible && !queued) { queued = true; requestAnimationFrame(move); }
 }
 
-if (layer) {
-  new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; queue(); }, { rootMargin: '100px 0px' }).observe(frame);
+if (frame) {
+  new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; queue(); }, { rootMargin: '100px 0px' }).observe(section);
   addEventListener('scroll', queue, { passive: true });
   addEventListener('resize', queue);
   still.addEventListener('change', queue);
