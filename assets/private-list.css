@@ -1,0 +1,47 @@
+/* The Private List · sección del Home e invitación en listings.
+   Futura (títulos, botones) + Playfair Display itálica («Private», el acento del sitio) + Cormorant Garamond (frases).
+   Home luminoso: foto diurna completa, texto azul casi negro #0B1B2B y botón dorado #C89733. */
+@font-face{font-family:'Cormorant Garamond';src:url('cormorant-garamond.ttf') format('truetype');font-weight:300 700;font-display:swap}
+
+.pl{--pl-gold:#C89733;--pl-serif:'Cormorant Garamond',Garamond,Georgia,serif;--pl-sans:Futura,'Jost',Arial,sans-serif;position:relative;background:#000;color:#fff;overflow:hidden}
+.pl .pl-serif.pl-serif{font-family:var(--pl-serif)!important;font-size-adjust:none!important;word-spacing:normal!important;letter-spacing:-.005em}
+
+/* Home: la foto se ve entera, sin velo; el titular va en el techo (móvil) o en el cielo (escritorio) */
+#private-list{--pl-ink:#0B1B2B;padding:0;scroll-margin-top:0;background:#fff;color:var(--pl-ink)}
+.pl-photo{position:relative;margin:0}
+.pl-photo img{display:block;width:100%;height:auto;aspect-ratio:9/16}
+#private-list h2.pl-title{position:absolute;z-index:1;top:6.4vw;left:24px;margin:0;max-width:none;color:var(--pl-ink);font-size:clamp(46px,16.2vw,113px)!important;font-weight:400!important;letter-spacing:.01em!important;line-height:.98!important;text-wrap:initial}
+.pl-title span{display:block}
+#private-list .pl-title .editorial{color:inherit;font-size:1.12em!important;line-height:1!important}
+.pl-body{padding:26px 24px 60px;display:grid;gap:28px}
+.pl-lines{list-style:none;margin:0;padding:0}
+.pl .pl-lines li.pl-serif{color:var(--pl-ink);font-size:clamp(29px,7.9vw,36px)!important;font-weight:500!important;line-height:1.16!important;margin:0;padding:0}
+.pl-side p{margin:0 0 14px!important;max-width:42ch;color:#33414f;font-size:16px!important;line-height:1.6!important}
+.pl .pl-side p.pl-by{color:var(--pl-ink)}
+.pl-cta.pl-cta{display:inline-flex;align-items:center;justify-content:space-between;gap:28px;min-height:54px;margin-top:14px;padding:14px 22px;border:0;border-radius:0;background:var(--pl-gold,#C89733);color:#000;font:400 16px/1.2 Futura,'Jost',Arial,sans-serif!important;text-decoration:none;cursor:pointer;transition:background .2s}
+.pl-cta:hover{background:#d8a744;color:#000}
+.pl-cta:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.pl-cta svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.5}
+.pl p.pl-credit{margin:0;padding:10px 24px 0;color:#4b5763;font-size:12px!important;line-height:1.4!important;text-align:right}
+#private-list .pl-cta:focus-visible{outline-color:var(--pl-ink)}
+
+@media(max-width:699px){.pl-cta.pl-cta{width:100%}}
+@media(min-width:700px){
+  .pl-photo img{aspect-ratio:16/9}
+  #private-list h2.pl-title{top:4.4vw;left:51.5%;font-size:clamp(50px,7.6vw,190px)!important;line-height:1!important;white-space:nowrap}
+  .pl-title span{display:inline}
+  .pl-title span:last-child{display:block;margin-top:-.08em}
+  .pl-body{padding:34px clamp(48px,6vw,96px) 76px clamp(48px,8vw,132px);grid-template-columns:minmax(0,1.25fr) minmax(280px,.75fr);align-items:end;gap:clamp(32px,7vw,120px)}
+  .pl .pl-lines li.pl-serif{font-size:clamp(34px,3.9vw,62px)!important;line-height:1.1!important}
+  .pl p.pl-credit{padding-right:clamp(48px,6vw,96px)}
+}
+
+/* Invitación al final de cada listing */
+.pl-invite{border-top:1px solid #C8973366;padding:56px 24px}
+.pl-invite-inner{max-width:1240px;margin:auto;display:grid;gap:26px}
+.pl-invite p.pl-name{margin:0 0 12px;color:var(--pl-gold);font:400 15px/1.3 var(--pl-sans)!important}
+.pl.pl-invite h2.pl-serif{margin:0;max-width:16ch;color:#fff;font-size:clamp(38px,5vw,66px)!important;font-weight:400!important;line-height:1.04!important;letter-spacing:-.01em!important}
+.pl-invite p.pl-text{margin:0;max-width:46ch;color:#dedede;font-size:16px!important;line-height:1.6!important}
+@media(min-width:900px){.pl-invite{padding:88px clamp(48px,6vw,96px) 88px clamp(86px,8vw,132px)}.pl-invite-inner{grid-template-columns:minmax(0,1.2fr) minmax(300px,.8fr);align-items:end;gap:80px}}
+
+@media(prefers-reduced-motion:reduce){.pl-cta{transition:none}}
