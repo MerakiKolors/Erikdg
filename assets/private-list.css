@@ -6,11 +6,19 @@
 .pl{--pl-gold:#C89733;--pl-serif:'Cormorant Garamond',Garamond,Georgia,serif;--pl-sans:Futura,'Jost',Arial,sans-serif;position:relative;background:#000;color:#fff;overflow:hidden}
 .pl .pl-serif.pl-serif{font-family:var(--pl-serif)!important;font-size-adjust:none!important;word-spacing:normal!important;letter-spacing:-.005em}
 
-/* Home. Móvil: apilado, con el titular en el techo de la foto. Desde 700 px el titular sale de la foto; desde 900 px, mitad texto y mitad foto. */
-#private-list{--pl-ink:#000;padding:0;scroll-margin-top:0;background:#fff;color:var(--pl-ink)}
-.pl-photo{position:relative;margin:0}
-.pl-photo img{display:block;width:100%;height:auto;aspect-ratio:4/5}
-.pl-body{padding:26px 24px 60px;display:grid;gap:28px}
+/* Home: misma cuadrícula que los demás módulos (contenido de 1200 px, márgenes de 25/35/60 px).
+   Parallax: private-list-parallax.js escribe en --pl-progress el avance del scroll, de 0 a 1, y la foto se mueve
+   dentro de su marco. En escritorio el módulo se divide por la mitad: texto a la izquierda y foto a todo el alto a la derecha. */
+#private-list{--pl-ink:#000;--pl-gutter:25px;padding:0;scroll-margin-top:0;background:#fff;color:var(--pl-ink)}
+.pl-photo{position:relative;margin:0;overflow:hidden;aspect-ratio:4/5}
+.pl-photo picture{position:absolute;inset:0 0 auto;height:124%;transform:translate3d(0,calc((var(--pl-progress,.5) - 1)*19.35%),0)}
+.pl-photo img{display:block;width:100%;height:100%;object-fit:cover}
+.pl-photo::after{content:'';position:absolute;inset:auto 0 0;height:110px;background:linear-gradient(to top,#000000b3,#0000);pointer-events:none}
+.pl .pl-photo p.pl-credit{position:absolute;z-index:1;right:16px;bottom:12px;left:16px;margin:0;color:#fff;font-size:12px!important;line-height:1.4!important;text-align:right}
+.pl-body{padding:40px var(--pl-gutter) 60px;display:grid;gap:28px}
+/* Tamaño, peso e itálica del titular: los del resto de módulos (type-system.css) */
+#private-list h2.pl-title{margin:0;color:#000}
+.pl .pl-title .editorial{color:inherit}
 .pl-lines{list-style:none;margin:0;padding:0}
 .pl .pl-lines li.pl-serif{color:var(--pl-ink);font-size:clamp(29px,7.9vw,36px)!important;font-weight:500!important;line-height:1.16!important;margin:0;padding:0}
 .pl-side p{margin:0 0 14px!important;max-width:42ch;color:#333;font-size:16px!important;line-height:1.6!important}
@@ -19,37 +27,22 @@
 .pl-cta:hover{background:#d8a744;color:#000}
 .pl-cta:focus-visible,.pl-close:focus-visible{outline:2px solid #fff;outline-offset:3px}
 .pl-cta svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.5}
-.pl p.pl-credit{margin:0;padding:10px 24px 0;color:#555;font-size:12px!important;line-height:1.4!important;text-align:right}
 #private-list .pl-cta:focus-visible{outline-color:var(--pl-ink)}
 
-@media(max-width:699px){
-  #private-list h2.pl-title{position:absolute;z-index:1;top:3.45vw;left:max(24px,6.2vw);margin:0;max-width:none;color:#000;font-size:12vw!important;font-weight:300!important;letter-spacing:.01em!important;line-height:1.33!important;text-wrap:initial;white-space:nowrap}
-  .pl-title span{display:block;height:1.33em}
-  #private-list .pl-title .editorial{height:calc(1.33em/1.12);color:inherit;font-size:1.12em!important;line-height:calc(1.33/1.12)!important}
-  /* En móvil «List» cae sobre la pared oscura de la terraza */
-  .pl-title span:last-child{color:#fff}
-  .pl-cta.pl-cta{width:100%}
-}
+@media(max-width:699px){.pl-cta.pl-cta{width:100%}}
 @media(min-width:700px){
-  #private-list{--pl-x:6.2vw;display:grid}
-  .pl-photo{display:contents}
-  .pl-photo img{aspect-ratio:16/9}
-  /* Tamaño, peso e itálica del titular: los del resto de módulos (type-system.css) */
-  #private-list h2.pl-title{order:2;margin:0;padding:40px var(--pl-x) 0;color:#000}
-  .pl-title span{display:block}
-  .pl .pl-title .editorial{color:inherit}
-  .pl p.pl-credit{order:1;padding:10px var(--pl-x) 0}
-  .pl-body{order:3;padding:32px var(--pl-x) 64px;gap:28px}
-  .pl .pl-lines li.pl-serif{font-size:clamp(27px,2.5vw,44px)!important;line-height:1.2!important}
+  .pl-photo{aspect-ratio:16/9}
+  .pl-photo picture{height:100%;transform:none}
+  .pl .pl-lines li.pl-serif{font-size:clamp(25px,2.5vw,36px)!important;line-height:1.2!important}
 }
 @media(min-width:900px){
-  #private-list{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:1fr auto auto 1fr auto;min-height:clamp(600px,52vw,1000px)}
-  .pl-photo picture{grid-area:1/2/5/3;position:relative;min-height:0}
-  .pl-photo img{position:absolute;inset:0;height:100%;aspect-ratio:auto;object-fit:cover;object-position:9% 50%}
-  #private-list h2.pl-title{grid-area:2/1;padding:56px clamp(32px,4vw,72px) 0 var(--pl-x)}
-  .pl-body{grid-area:3/1;padding:32px clamp(32px,4vw,72px) 56px var(--pl-x)}
-  .pl p.pl-credit{grid-area:5/2;padding:10px 24px 12px}
+  #private-list{--pl-gutter:35px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:clamp(560px,46vw,720px);padding:0 max(var(--pl-gutter),calc((100% - 1200px)/2))}
+  .pl-photo{order:2;aspect-ratio:auto}
+  .pl-photo picture{height:124%;transform:translate3d(0,calc((var(--pl-progress,.5) - 1)*19.35%),0)}
+  .pl-photo img{object-position:9% 50%}
+  .pl-body{align-content:center;padding:64px 40px 64px 0}
 }
+@media(min-width:1001px){#private-list{--pl-gutter:60px}.pl-body{padding-right:60px}}
 
 /* Invitación al final de cada listing */
 .pl-invite{border-top:1px solid #C8973366;padding:56px 24px}
